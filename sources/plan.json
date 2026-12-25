@@ -744,6 +744,26 @@
  ],
  "projects": [
   {
+   "id": "metro1",
+   "name_en": "Metro Line 1, Bến Thành to Suối Tiên",
+   "name_vi": "Metro số 1, Bến Thành – Suối Tiên",
+   "status": "open",
+   "date": "2024-12",
+   "text_en": "The city's first metro line, 19.7 km with 14 stations. It opened on 22 December 2024.",
+   "text_vi": "Tuyến metro đầu tiên của Thành phố, dài 19,7 km với 14 ga. Khai trương ngày 22/12/2024.",
+   "at": [
+    106.7083,
+    10.7819
+   ],
+   "sources": [
+    {
+     "label": "Wikipedia, HCMC Metro Line 1",
+     "url": "https://en.wikipedia.org/wiki/HCMC_Metro_Line_1"
+    }
+   ],
+   "line_key": "m1"
+  },
+  {
    "id": "footbridge",
    "name_en": "Saigon River footbridge",
    "name_vi": "Cầu đi bộ qua sông Sài Gòn",
@@ -916,8 +936,8 @@
    "name_vi": "Metro số 2, Bến Thành – Thủ Thiêm",
    "status": "building",
    "date": "2030",
-   "text_en": "About 6 km underground with six new stations. Work started in April 2026 and opening is targeted for 2030.",
-   "text_vi": "Khoảng 6 km đi ngầm với sáu ga mới. Khởi công tháng 4/2026, dự kiến khai thác năm 2030.",
+   "text_en": "About 6 km from Bến Thành to Thủ Thiêm, with six new stations. Work started in April 2026 and opening is targeted for 2030.",
+   "text_vi": "Khoảng 6 km từ Bến Thành đến Thủ Thiêm, với sáu ga mới. Khởi công tháng 4/2026, dự kiến khai thác năm 2030.",
    "at": [
     106.7228,
     10.7736
@@ -934,8 +954,17 @@
     {
      "label": "Wikipedia, HCMC Metro Line 2",
      "url": "https://en.wikipedia.org/wiki/Ho_Chi_Minh_City_Metro_Line_2"
+    },
+    {
+     "label": "Tuổi Trẻ, station locations, 8 Apr 2026",
+     "url": "https://tuoitre.vn/nha-ga-metro-so-2-doan-ben-thanh-thu-thiem-se-ket-noi-cac-khu-vuc-ra-sao-20260408140339315.htm"
+    },
+    {
+     "label": "Thư viện Nhà đất, citing the environmental permit",
+     "url": "https://thuviennhadat.vn/phap-luat/khoang-cach-giua-6-nha-ga-tuyen-metro-so-2-doan-ben-thanh-thu-thiem-735290.html"
     }
-   ]
+   ],
+   "line_key": "m2"
   },
   {
    "id": "lotte",
@@ -1116,43 +1145,181 @@
    "circle": 1000
   }
  ],
- "stations": [
-  {
-   "name": "Tố Hữu",
-   "at": [
-    106.7167,
-    10.77195
-   ]
-  },
-  {
-   "name": "Cung Thiếu nhi",
-   "at": [
-    106.7226,
-    10.7734
-   ]
-  },
-  {
-   "name": "Bệnh viện Quốc tế",
-   "at": [
-    106.728,
-    10.7759
-   ]
-  },
-  {
-   "name": "Bình Khánh",
-   "at": [
-    106.7365,
-    10.7803
-   ]
-  },
-  {
-   "name": "Thủ Thiêm",
-   "at": [
-    106.7449,
-    10.7866
-   ]
-  }
- ],
+ "stations": {
+  "m1": [
+   {
+    "name": "Bến Thành",
+    "at": [
+     106.69766,
+     10.77088
+    ],
+    "note_en": "Underground",
+    "note_vi": "Đi ngầm"
+   },
+   {
+    "name": "Nhà hát Thành phố",
+    "at": [
+     106.70202,
+     10.77534
+    ],
+    "note_en": "Underground",
+    "note_vi": "Đi ngầm"
+   },
+   {
+    "name": "Ba Son",
+    "at": [
+     106.70827,
+     10.78188
+    ],
+    "note_en": "Underground",
+    "note_vi": "Đi ngầm"
+   },
+   {
+    "name": "Công viên Văn Thánh",
+    "at": [
+     106.71551,
+     10.79605
+    ],
+    "note_en": "Elevated",
+    "note_vi": "Trên cao"
+   },
+   {
+    "name": "Tân Cảng",
+    "at": [
+     106.72324,
+     10.79859
+    ],
+    "note_en": "Elevated",
+    "note_vi": "Trên cao"
+   },
+   {
+    "name": "Thảo Điền",
+    "at": [
+     106.73365,
+     10.80049
+    ],
+    "note_en": "Elevated",
+    "note_vi": "Trên cao"
+   },
+   {
+    "name": "An Phú",
+    "at": [
+     106.74225,
+     10.80213
+    ],
+    "note_en": "Elevated",
+    "note_vi": "Trên cao"
+   },
+   {
+    "name": "Rạch Chiếc",
+    "at": null,
+    "note_en": "Elevated",
+    "note_vi": "Trên cao"
+   },
+   {
+    "name": "Phước Long",
+    "at": null,
+    "note_en": "Elevated",
+    "note_vi": "Trên cao"
+   },
+   {
+    "name": "Bình Thái",
+    "at": null,
+    "note_en": "Elevated",
+    "note_vi": "Trên cao"
+   },
+   {
+    "name": "Thủ Đức",
+    "at": null,
+    "note_en": "Elevated",
+    "note_vi": "Trên cao"
+   },
+   {
+    "name": "Khu Công nghệ cao",
+    "at": null,
+    "note_en": "Elevated",
+    "note_vi": "Trên cao"
+   },
+   {
+    "name": "Đại học Quốc gia",
+    "at": null,
+    "note_en": "Elevated",
+    "note_vi": "Trên cao"
+   },
+   {
+    "name": "Bến xe Suối Tiên",
+    "at": null,
+    "note_en": "Elevated",
+    "note_vi": "Trên cao"
+   }
+  ],
+  "m2": [
+   {
+    "name": "Bến Thành",
+    "at": [
+     106.69766,
+     10.77088
+    ],
+    "note_en": "Underground. Change here for Line 1",
+    "note_vi": "Đi ngầm. Trung chuyển với tuyến số 1",
+    "open": 1
+   },
+   {
+    "name": "Hàm Nghi",
+    "at": [
+     106.7057,
+     10.7707
+    ],
+    "note_en": "Underground, at Tôn Đức Thắng street",
+    "note_vi": "Đi ngầm, tại đường Tôn Đức Thắng"
+   },
+   {
+    "name": "Tố Hữu",
+    "at": [
+     106.7157,
+     10.772
+    ],
+    "note_en": "Underground, planned change for Line 7",
+    "note_vi": "Đi ngầm, dự kiến trung chuyển với tuyến số 7"
+   },
+   {
+    "name": "Cung Thiếu nhi",
+    "at": [
+     106.7228,
+     10.7734
+    ],
+    "note_en": "Underground, where Mai Chí Thọ meets Nguyễn Cơ Thạch",
+    "note_vi": "Đi ngầm, tại giao lộ Mai Chí Thọ và Nguyễn Cơ Thạch"
+   },
+   {
+    "name": "Bệnh viện Quốc tế",
+    "at": [
+     106.728,
+     10.7759
+    ],
+    "note_en": "Underground, along Mai Chí Thọ",
+    "note_vi": "Đi ngầm, dọc đường Mai Chí Thọ"
+   },
+   {
+    "name": "Bình Khánh",
+    "at": [
+     106.735,
+     10.7797
+    ],
+    "note_en": "Underground, by the Cá Trê Lớn bridges",
+    "note_vi": "Đi ngầm, cạnh cầu Cá Trê Lớn"
+   },
+   {
+    "name": "Thủ Thiêm",
+    "at": [
+     106.7449,
+     10.7866
+    ],
+    "note_en": "End of the line, beside the planned high-speed rail station",
+    "note_vi": "Ga cuối, cạnh ga đường sắt tốc độ cao dự kiến"
+   }
+  ]
+ },
  "keep_open": [
   [
    106.71317,

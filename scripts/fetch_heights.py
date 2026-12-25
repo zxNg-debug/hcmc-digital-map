@@ -3,7 +3,7 @@ import sys, json, numpy as np, rasterio
 from rasterio.windows import from_bounds
 from pyproj import Transformer
 m = json.load(open(sys.argv[1])); t = Transformer.from_crs(4326, 32648, always_xy=True)
-x0, y0 = t.transform(106.703, 10.758); x1, y1 = t.transform(106.746, 10.797)
+x0, y0 = t.transform(106.695, 10.757); x1, y1 = t.transform(106.7465, 10.804)
 W, H = int((x1 - x0) * 2), int((y1 - y0) * 2); acc = None
 base = m["uriPrefix"].replace("gs://", "/vsicurl/https://storage.googleapis.com/")
 for ts in m["tilesets"]:

@@ -5,29 +5,29 @@ const T = {
  en: { title: "Thủ Thiêm today and planned", now: "Today", both: "Compare", plan: "Planned", loading: "Loading the map", failed: "The map could not load. Reload the page to try again.",
   intro: "Drag the divider to compare. Tap a zone, building or project for its details.", residents: "planned residents", workers: "planned workers", area: "hectares",
   key: "What is certain", k1: "Standing today", k2: "Announced project. Its position can be approximate.", k3: "Sample volume. Drawn from the zone's average density and height limit, not a real design.", showSample: "Show sample volumes",
-  projects: "Projects by target date", nodate: "No date", all: "All projects", source: "Sources", status: "Status", finish: "Target", floors: "Floors", height: "Height", maxf: "Maximum floors", res: "Planned residents", wrk: "Planned workers", far: "Average floor-area ratio", zone: "Zone", building: "Building", none: "None planned",
-  s: { building: "Under construction", approved: "Allowed by plan, not started", planned: "Planned, not started", proposed: "Proposed, not approved", draft: "Draft in consultation" },
+  projects: "Projects by date", nodate: "No date", all: "All projects", source: "Sources", status: "Status", finish: "Target", opened: "Opened", floors: "Floors", height: "Height", maxf: "Maximum floors", res: "Planned residents", wrk: "Planned workers", far: "Average floor-area ratio", zone: "Zone", building: "Building", none: "None planned", stops: "Stations", stopNote: "Tap a station to find it. Station points are approximate.", off: "Outside this map",
+  s: { open: "Open", building: "Under construction", approved: "Allowed by plan, not started", planned: "Planned, not started", proposed: "Proposed, not approved", draft: "Draft in consultation" },
   approx: "The position on this map is approximate. No public drawing with exact coordinates was found.", hnote: "Height is estimated from the floor count.",
   zoneNote: "Limits come from the 2012 zoning plan. Many lots have changed since, so check the current lot decision. The outline was traced and is approximate.",
   z2: "These totals cover zones 2a, 2b and 2c together.", lakeNote: "This 33 ha site holds the administrative centre, theatre and central lake. Its detailed plan was approved in April 2026. The lake outline is a sketch at the published 12 ha.",
   h: { osm: "Height from OpenStreetMap", est: "Height estimated from 2023 satellite data", none: "Height unknown, drawn at 4 m" }, sampleT: "Sample volume", sampleP: "This shows how much building the zone's average limits would allow here. No design for this block is shown.",
-  about: "About the data", aboutP: "Buildings, roads and water come from Overture Maps and OpenStreetMap (Dec 2026). Missing heights are estimated from Google Open Buildings 2.5D (2023). Zones were traced by hand. This is not an official planning document.", checked: "Plan sources checked", central: "Central lake", station: "Metro Line 2 station, approximate" },
+  about: "About the data", aboutP: "Buildings, roads and water come from Overture Maps and OpenStreetMap (Dec 2026). Missing heights are estimated from Google Open Buildings 2.5D (2023). Zones were traced by hand. This is not an official planning document.", checked: "Plan sources checked", central: "Central lake" },
  vi: { title: "Thủ Thiêm hôm nay và quy hoạch", now: "Hiện trạng", both: "So sánh", plan: "Quy hoạch", loading: "Đang tải bản đồ", failed: "Không tải được bản đồ. Hãy tải lại trang.",
   intro: "Kéo thanh chia để so sánh. Chạm vào khu, tòa nhà hoặc dự án để xem chi tiết.", residents: "dân cư dự kiến", workers: "người làm việc dự kiến", area: "hecta",
   key: "Mức độ chắc chắn", k1: "Đang có hôm nay", k2: "Dự án đã công bố. Vị trí có thể chỉ gần đúng.", k3: "Khối minh họa. Vẽ theo mật độ trung bình và giới hạn tầng của khu, không phải thiết kế thật.", showSample: "Hiện khối minh họa",
-  projects: "Dự án theo mốc dự kiến", nodate: "Chưa rõ", all: "Tất cả dự án", source: "Nguồn", status: "Tình trạng", finish: "Dự kiến", floors: "Số tầng", height: "Chiều cao", maxf: "Số tầng tối đa", res: "Dân cư dự kiến", wrk: "Người làm việc dự kiến", far: "Hệ số sử dụng đất trung bình", zone: "Khu", building: "Công trình", none: "Không bố trí",
-  s: { building: "Đang xây dựng", approved: "Có trong quy hoạch, chưa khởi công", planned: "Dự kiến, chưa khởi công", proposed: "Đề xuất, chưa được duyệt", draft: "Dự thảo đang lấy ý kiến" },
+  projects: "Dự án theo thời gian", nodate: "Chưa rõ", all: "Tất cả dự án", source: "Nguồn", status: "Tình trạng", finish: "Dự kiến", opened: "Khai trương", floors: "Số tầng", height: "Chiều cao", maxf: "Số tầng tối đa", res: "Dân cư dự kiến", wrk: "Người làm việc dự kiến", far: "Hệ số sử dụng đất trung bình", zone: "Khu", building: "Công trình", none: "Không bố trí", stops: "Các ga", stopNote: "Chạm vào ga để tìm trên bản đồ. Vị trí ga chỉ gần đúng.", off: "Ngoài phạm vi bản đồ",
+  s: { open: "Đang khai thác", building: "Đang xây dựng", approved: "Có trong quy hoạch, chưa khởi công", planned: "Dự kiến, chưa khởi công", proposed: "Đề xuất, chưa được duyệt", draft: "Dự thảo đang lấy ý kiến" },
   approx: "Vị trí trên bản đồ chỉ gần đúng. Chưa tìm thấy bản vẽ công khai có tọa độ chính xác.", hnote: "Chiều cao ước tính theo số tầng.",
   zoneNote: "Chỉ tiêu theo quy hoạch phân khu năm 2012. Nhiều lô đã điều chỉnh, cần kiểm tra quyết định hiện hành của từng lô. Ranh giới được vẽ lại gần đúng.",
   z2: "Số liệu tính chung cho các khu 2a, 2b và 2c.", lakeNote: "Khu đất 33 ha gồm trung tâm hành chính, nhà hát và hồ trung tâm. Quy hoạch chi tiết được duyệt tháng 4/2026. Hình hồ là phác họa theo diện tích công bố 12 ha.",
   h: { osm: "Chiều cao theo OpenStreetMap", est: "Chiều cao ước tính từ ảnh vệ tinh năm 2023", none: "Chưa rõ chiều cao, vẽ tạm 4 m" }, sampleT: "Khối minh họa", sampleP: "Khối này cho thấy lượng xây dựng mà chỉ tiêu trung bình của khu cho phép tại đây. Đây không phải thiết kế của lô đất.",
-  about: "Về dữ liệu", aboutP: "Nhà, đường và mặt nước lấy từ Overture Maps và OpenStreetMap (12/2026). Chiều cao còn thiếu được ước tính từ Google Open Buildings 2.5D (2023). Ranh giới khu được vẽ tay. Đây không phải tài liệu quy hoạch chính thức.", checked: "Ngày kiểm tra nguồn quy hoạch", central: "Hồ trung tâm", station: "Ga metro số 2, vị trí gần đúng" } };
+  about: "Về dữ liệu", aboutP: "Nhà, đường và mặt nước lấy từ Overture Maps và OpenStreetMap (12/2026). Chiều cao còn thiếu được ước tính từ Google Open Buildings 2.5D (2023). Ranh giới khu được vẽ tay. Đây không phải tài liệu quy hoạch chính thức.", checked: "Ngày kiểm tra nguồn quy hoạch", central: "Hồ trung tâm" } };
 const ZC = { 1: "#f08a7b", "2a": "#d96fa8", "2b": "#c58ad0", "2c": "#eeb0c8", 3: "#8f7fd1", 4: "#8ea4e0", 5: "#f2a65a", 6: "#f5cf7a", 7: "#a9b0b5", 8: "#8fc58a", lake: "#bfe0c0" };
 let lang = "en", mode = "both", dim = 3, split = .34, sel = null, D = {}, A, B, sample = true;
 try { lang = localStorage.getItem("lang") || (/^vi/.test(navigator.language) ? "vi" : "en"); } catch { }
 const t = k => T[lang][k], nf = n => n.toLocaleString(lang === "vi" ? "vi-VN" : "en-US");
 const esc = s => String(s).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
-const FILES = ["water", "parks", "roads", "names", "rail", "zones", "buildings", "future", "open", "lines", "plan"];
+const FILES = ["water", "parks", "roads", "names", "rail", "stations", "zones", "buildings", "future", "open", "lines", "plan"];
 
 // ---- map styles
 const fc = n => ({ type: "geojson", data: D[n] });
@@ -43,11 +43,19 @@ const roads = () => [road("r3", 3, "#fff", .6, 12), road("r2", 2, "#fff", 1.2, 1
 const names = () => [[1, 13.8, 14, 17], [2, 14.8, 13, 16], [3, 15.8, 13, 15]].map(([r, z, a, b]) => ({ id: "name" + r, type: "symbol", source: "names", minzoom: z, filter: ["==", ["get", "r"], r],
   layout: { "symbol-placement": "line", "symbol-spacing": 320, "text-field": ["get", "n"], "text-font": ["Be Vietnam Pro", "sans-serif"], "text-size": ["interpolate", ["linear"], ["zoom"], z, a, 18, b], "text-max-angle": 40, "text-pitch-alignment": "viewport", "text-rotation-alignment": "map", "text-padding": 6 },
   paint: { "text-color": "#22343c", "text-halo-color": "#fff", "text-halo-width": 2 } })).reverse();
+// The selected project is redrawn on top of everything, on both maps. Its filters are set in light().
+const NONE = ["==", ["literal", 1], 2], RED = "#d7263d", BLUE = "#0b4f6c", GLOW = "#ffd23f";
+const line = (id, source, color, width) => ({ id, type: "line", source, filter: NONE, layout: { "line-cap": "round", "line-join": "round" }, paint: { "line-color": color, "line-width": width } });
+const lcol = ["match", ["get", "l"], "m1", BLUE, RED];
+const top = all => [line("g-rail", "rail", GLOW, 14), line("g-line", "lines", GLOW, 14), line("g-open", "open", GLOW, 9),
+  line("h-rail", "rail", ["match", ["get", "k"], "m1", BLUE, RED], 6), line("h-line", "lines", RED, 6), line("h-open", "open", RED, 3), ...names(),
+  { id: "stop", type: "circle", source: "stations", minzoom: 13.6, filter: all ? ["has", "l"] : ["==", ["get", "l"], "m1"], paint: { "circle-radius": 5, "circle-color": "#fff", "circle-stroke-color": lcol, "circle-stroke-width": 3 } },
+  { id: "stopname", type: "symbol", source: "stations", minzoom: 14.9, filter: all ? ["has", "l"] : ["==", ["get", "l"], "m1"], layout: { "text-field": ["get", "n"], "text-font": ["Be Vietnam Pro", "sans-serif"], "text-size": 14, "text-variable-anchor": ["top", "bottom", "left", "right"], "text-radial-offset": .8, "text-justify": "auto" }, paint: { "text-color": lcol, "text-halo-color": "#fff", "text-halo-width": 2.5 } }];
 const rail = f => ({ id: "rail" + (f ? "p" : ""), type: "line", source: "rail", filter: ["==", ["get", "k"], f ? "m2" : "m1"], paint: { "line-color": f ? "#d7263d" : "#0b4f6c", "line-width": 3, "line-dasharray": f ? [2, 1.4] : [1] } });
 const src = l => ({ version: 8, sources: Object.fromEntries(FILES.filter(f => f !== "plan").map(f => [f, fc(f)])), light: { anchor: "map", position: [1.3, 210, 40], intensity: .35 }, layers: l });
 const nowStyle = () => src([...base(), poly("water", "water", "#9cc9dc"), ...roads(), rail(0),
   { id: "area", type: "line", source: "zones", paint: { "line-color": "#0b4f6c", "line-width": 1, "line-opacity": .35 } },
-  ...block("bld", "buildings", ["case", ["has", "t"], "#c9b8a3", "#dcd8d0"], ["has", "h"], .95), ...names()]);
+  ...block("bld", "buildings", ["case", ["has", "t"], "#c9b8a3", "#dcd8d0"], ["has", "h"], .95), ...top(false)]);
 const planStyle = () => src([...base(), poly("zones", "zones", zcol, { op: .5 }), poly("water", "water", "#9cc9dc"),
   poly("open", "open", ["match", ["get", "k"], "park", "#a9d3a0", "wetland", "#8fc58a", "square", "#f7efe0", "#a9d3a0"], { f: ["!=", ["get", "k"], "lake"] }), poly("creek", "water", "#9cc9dc"), poly("lake", "open", "#7fb9d3", { f: ["==", ["get", "k"], "lake"] }),
   ...roads(), { id: "zline", type: "line", source: "zones", paint: { "line-color": "#fff", "line-width": 2 } }, rail(0), rail(1),
@@ -55,13 +63,14 @@ const planStyle = () => src([...base(), poly("zones", "zones", zcol, { op: .5 })
   { id: "bridge", type: "line", source: "lines", filter: ["==", ["get", "k"], "bridge"], paint: { "line-color": "#d7263d", "line-width": 6 } },
   ...block("bld", "buildings", ["case", ["has", "t"], "#c9b8a3", "#dcd8d0"], ["!", ["has", "x"]], .95),
   ...block("smp", "future", ["match", ["get", "z"], ...Object.entries(ZC).flat(), "#ccc"], ["==", ["get", "k"], "sample"], .5),
-  ...block("prj", "future", "#d7263d", ["==", ["get", "k"], "project"], .95), ...names()]);
+  ...block("prj", "future", "#d7263d", ["==", ["get", "k"], "project"], .95), ...top(true)]);
 
 // ---- panel
 const when = d => { if (!d) return t("nodate"); const [y, m] = d.split("-"); return m ? `${m}/${y}` : y; };
 const row = (k, v) => v == null ? "" : `<dt>${t(k)}</dt><dd>${esc(v)}</dd>`;
 const pname = p => p["name_" + lang];
 const law = q => lang === "vi" ? "Quyết định 3165/QĐ-UBND (19/6/2012)" : q.source;
+const stops = p => `<h3>${t("stops")}</h3><p class="mute">${t("stopNote")}</p><ol class="stops ${p.line_key}">${D.plan.stations[p.line_key].map(s => `<li><button data-s="${esc(s.name)}" ${s.at ? "" : "disabled"} aria-current="${sel.stop === s.name}"><b>${esc(s.name)}</b><small>${esc(s["note_" + lang])}${s.at ? "" : ". " + t("off")}</small></button></li>`).join("")}</ol>`;
 function panel() {
   const s = $("#side"), back = `<button class="back" id="back">← ${t("all")}</button>`; let h;
   if (!sel) {
@@ -73,17 +82,49 @@ function panel() {
     <h3>${t("projects")}</h3><ul class="pr">${P.map(p => `<li><button data-p="${p.id}"><time>${when(p.date)}</time><span><b>${esc(pname(p))}</b><small>${t("s")[p.status]}</small></span></button></li>`).join("")}</ul>
     <h3>${t("about")}</h3><p class="mute">${t("aboutP")}</p><p class="mute">${t("checked")}: ${new Date(D.plan.checked + "T12:00").toLocaleDateString(lang === "vi" ? "vi-VN" : "en-GB", { day: "numeric", month: "long", year: "numeric" })}</p>`;
   } else if (sel.p) {
-    const p = sel.p; h = back + `<h2>${esc(pname(p))}</h2><p>${esc(p["text_" + lang])}</p><dl>${row("status", t("s")[p.status])}${row("finish", when(p.date))}${row("floors", p.floors)}${row("height", p.height && nf(p.height) + " m")}</dl>
-    ${p.approx || p.height_note ? `<p class="note">${p.approx ? t("approx") : ""} ${p.height_note ? t("hnote") : ""}</p>` : ""}<h3>${t("source")}</h3>${p.sources.map(x => `<p><a href="${esc(x.url)}">${esc(x.label)}</a></p>`).join("")}`;
+    const p = sel.p; h = back + `<h2>${esc(pname(p))}</h2><p>${esc(p["text_" + lang])}</p><dl>${row("status", t("s")[p.status])}${row(p.status === "open" ? "opened" : "finish", when(p.date))}${row("floors", p.floors)}${row("height", p.height && nf(p.height) + " m")}</dl>
+    ${p.approx || p.height_note ? `<p class="note">${p.approx ? t("approx") : ""} ${p.height_note ? t("hnote") : ""}</p>` : ""}${p.line_key ? stops(p) : ""}<h3>${t("source")}</h3>${p.sources.map(x => `<p><a href="${esc(x.url)}">${esc(x.label)}</a></p>`).join("")}`;
   } else if (sel.z) {
     const z = sel.z; h = back + `<h2>${z.id === "lake" ? "" : t("zone") + " " + z.id + ": "}${esc(z["name_" + lang])}</h2>` + (z.max_floors ? `<dl>${row("maxf", z.max_floors)}${row("far", nf(z.far))}${row("res", z.residents ? nf(z.residents) : t("none"))}${row("wrk", nf(z.workers))}</dl>${/^2/.test(z.id) ? `<p>${t("z2")}</p>` : ""}<p class="note">${t("zoneNote")}</p><h3>${t("source")}</h3><p><a href="${esc(D.plan.plan.url)}">${esc(law(D.plan.plan))}</a></p>` : `<p>${t("lakeNote")}</p>`);
   } else if (sel.s) h = back + `<h2>${t("sampleT")}</h2><p>${t("sampleP")}</p><dl>${row("zone", sel.s.z)}${row("height", "~" + Math.round(sel.s.h) + " m")}</dl><p class="note">${t("k3")}</p>`;
   else { const b = sel.b; h = back + `<h2>${esc(b.n || t("building"))}</h2><dl>${row("height", (b.s === "osm" ? "" : "~") + Math.round(b.h) + " m")}${row("floors", b.f)}</dl><p class="note">${t("h")[b.s]}</p>`; }
   s.innerHTML = h; s.scrollTop = 0;
 }
-const pick = (v, fly) => { sel = v; panel(); if (fly) { if (mode === "now") set("mode", "plan"); A.flyTo({ center: fly, zoom: Math.max(A.getZoom(), 15.4), duration: matchMedia("(prefers-reduced-motion:reduce)").matches ? 0 : 1200 }); } };
-const pickP = (id, fly) => { const p = D.plan.projects.find(x => x.id === id); if (p) pick({ p }, fly && p.at); };
-$("#side").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; b.id === "back" ? pick(null) : pickP(b.dataset.p, true); });
+// ---- highlight
+function light() {
+  const p = sel && sel.p, id = p ? p.id : "", key = p && p.line_key, stop = sel && sel.stop;
+  for (const m of [A, B]) {
+    for (const h of ["g", "h"]) { m.setFilter(h + "-rail", key ? ["==", ["get", "k"], key] : NONE); m.setFilter(h + "-line", p ? ["==", ["get", "id"], id] : NONE); m.setFilter(h + "-open", p ? ["==", ["get", "id"], id] : NONE); }
+    const f = key ? ["==", ["get", "l"], key] : m === B ? ["has", "l"] : ["==", ["get", "l"], "m1"];
+    for (const l of ["stop", "stopname"]) { m.setFilter(l, f); m.setLayerZoomRange(l, key ? 0 : l === "stop" ? 13.6 : 14.9, 24); }
+    m.setPaintProperty("stop", "circle-radius", key ? ["case", ["==", ["get", "n"], stop || ""], 11, 7] : 5);
+    m.setPaintProperty("stop", "circle-color", ["case", ["==", ["get", "n"], stop || ""], GLOW, "#fff"]);
+  }
+  B.setPaintProperty("zones", "fill-opacity", p ? .22 : .5);
+  for (const d of [2, 3]) { const t = d === 2 ? "fill" : "fill-extrusion"; B.setPaintProperty("smp" + d, t + "-opacity", !p ? .5 : id === "lotte" ? .4 : .12); B.setPaintProperty("prj" + d, t + "-color", p ? ["case", ["==", ["get", "id"], id], RED, "#e3b3b8"] : RED); }
+  $("#stage").classList.toggle("metro", !!key);
+  $$(".pin").forEach(e => { e.classList.toggle("on", e.dataset.id === id); e.classList.toggle("dim", !!p && e.dataset.id !== id); });
+}
+const calm = () => matchMedia("(prefers-reduced-motion:reduce)").matches;
+function frame(p) { // bring a line or outline fully into view
+  const src = p.line_key ? D.rail.features.filter(f => f.properties.k === p.line_key) : [...D.lines.features, ...D.open.features].filter(f => f.properties.id === p.id);
+  if (!src.length) return false;
+  const b = new maplibregl.LngLatBounds(); src.forEach(f => f.geometry.coordinates.flat(9).forEach((v, i, a) => i % 2 || b.extend([v, a[i + 1]])));
+  A.fitBounds(b, { padding: Math.min(70, $("#stage").clientWidth / 8), pitch: A.getPitch(), bearing: A.getBearing(), maxZoom: 16, duration: calm() ? 0 : 1200 }); return true;
+}
+function goStop(n) {
+  const s = D.plan.stations[sel.p.line_key].find(x => x.name === n); if (!s || !s.at) return;
+  sel.stop = n; light(); $$(".stops button").forEach(b => b.setAttribute("aria-current", b.dataset.s === n));
+  A.easeTo({ center: s.at, zoom: Math.max(A.getZoom(), 15.4), duration: calm() ? 0 : 900 });
+}
+const pick = v => { sel = v; panel(); light(); };
+function pickP(id, stop) {
+  const p = D.plan.projects.find(x => x.id === id); if (!p) return;
+  if (mode === "now" && p.status !== "open") set("mode", "plan");
+  pick({ p });
+  if (stop) goStop(stop); else if (!frame(p)) A.flyTo({ center: p.at, zoom: Math.max(A.getZoom(), 15.4), duration: calm() ? 0 : 1200 });
+}
+$("#side").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; b.id === "back" ? pick(null) : b.dataset.s ? goStop(b.dataset.s) : pickP(b.dataset.p); });
 $("#side").addEventListener("change", e => { if (e.target.id === "smp") { sample = e.target.checked; layers(); } });
 
 // ---- controls
@@ -110,9 +151,9 @@ function marks() {
   const at = { 1: [106.7125, 10.7807], "2b": [106.7118, 10.7662], "2c": [106.7160, 10.7655], 3: [106.7180, 10.7832], 4: [106.7259, 10.7814], 5: [106.7232, 10.7683], 6: [106.7305, 10.7768], 7: [106.7365, 10.7845], 8: [106.7225, 10.7628] };
   for (const f of D.zones.features) { const z = f.properties; if (at[z.id]) put(B, at[z.id], lab(`${z.id}. ${z["name_" + lang]}`, "lab minor")); }
   const names = { en: { square: "Central square", admin: "Administrative centre", ifc99: "99-storey tower", bridge4: "Thủ Thiêm 4 bridge" }, vi: { square: "Quảng trường", admin: "Trung tâm hành chính", ifc99: "Tháp 99 tầng", bridge4: "Cầu Thủ Thiêm 4" } }[lang];
-  for (const p of D.plan.projects) { if (p.id === "metro2") continue; const e = document.createElement("button"); e.className = `pin ${p.status}${names[p.id] ? " main" : ""}`; e.textContent = names[p.id] || pname(p).split(",")[0]; e.addEventListener("click", v => { v.stopPropagation(); pickP(p.id); }); put(B, p.at, e, { anchor: { admin: "left", ifc99: "right", square: "top" }[p.id] || "bottom" }); }
-  for (const s of D.plan.stations) { const e = lab("M " + s.name, "lab minor"); e.style.color = "#a5152a"; e.title = t("station"); put(B, s.at, e, { anchor: "top" }); }
+  for (const p of D.plan.projects) { if (p.line_key) continue; const e = document.createElement("button"); e.className = `pin ${p.status}${names[p.id] ? " main" : ""}`; e.dataset.id = p.id; e.textContent = names[p.id] || pname(p).split(",")[0]; e.addEventListener("click", v => { v.stopPropagation(); pickP(p.id); }); put(B, p.at, e, { anchor: { admin: "left", ifc99: "right", square: "top" }[p.id] || "bottom" }); }
   for (const [s, c] of [["Sala", [106.7225, 10.7690]], ["Empire City", [106.7124, 10.7676]], ["The Metropole", [106.7129, 10.7785]], [lang === "vi" ? "Quận 1 cũ" : "Former District 1", [106.7052, 10.7760]]]) put(A, c, lab(s));
+  light();
 }
 for (const k of ["mode", "dim", "lang"]) $("#" + k).addEventListener("click", e => e.target.dataset.v && A && set(k, e.target.dataset.v));
 const bar = $("#bar");
@@ -130,18 +171,24 @@ async function start() {
   words(); await document.fonts.load("400 16px 'Be Vietnam Pro'", "Đường Hữu").catch(() => 0); let got = 0; const tick = n => { got += n; $("#pct").textContent = (got / 1048576).toFixed(1) + " MB"; };
   await Promise.all(FILES.map(n => get(n, tick)));
   const wide = $("#stage").clientWidth > 640;
-  const o = { center: [106.7195, 10.7735], zoom: wide ? 14.35 : 13.3, pitch: 55, bearing: -18, minZoom: 12.5, maxZoom: 18.5, maxPitch: 70, maxBounds: [[106.690, 10.745], [106.760, 10.810]], attributionControl: false };
+  const o = { center: [106.7195, 10.7735], zoom: wide ? 14.35 : 13.3, pitch: 55, bearing: -18, minZoom: 11.5, maxZoom: 18.5, maxPitch: 70, maxBounds: [[106.690, 10.745], [106.760, 10.810]], attributionControl: false };
   A = new maplibregl.Map({ container: "a", style: nowStyle(), ...o }); B = new maplibregl.Map({ container: "b", style: planStyle(), ...o });
   let busy = false; const sync = (x, y) => x.on("move", () => { if (busy) return; busy = true; y.jumpTo({ center: x.getCenter(), zoom: x.getZoom(), pitch: x.getPitch(), bearing: x.getBearing() }); busy = false; $("#stage").classList.toggle("far", x.getZoom() < 14.9); });
   sync(A, B); sync(B, A); $("#stage").classList.toggle("far", o.zoom < 14.9);
   for (const m of [A, B]) m.addControl(new maplibregl.NavigationControl({ visualizePitch: true }), "bottom-right");
-  A.on("click", e => { const f = A.queryRenderedFeatures(e.point, { layers: [`bld${dim}`] })[0]; if (f) pick({ b: f.properties }); });
+  // Lines and stations are thin, so accept a tap within a few pixels of them.
+  const near = (m, e) => { const r = 9, box = [[e.point.x - r, e.point.y - r], [e.point.x + r, e.point.y + r]], has = l => l.filter(x => m.getLayer(x));
+    const s = m.queryRenderedFeatures(box, { layers: ["stop", "stopname"] })[0]; if (s) return pickP(s.properties.l === "m1" ? "metro1" : "metro2", s.properties.n), true;
+    const q = m.queryRenderedFeatures(box, { layers: has(["h-rail", "rail", "railp", "h-line", "bridge"]) })[0]; if (q) return pickP(q.properties.k === "m1" ? "metro1" : q.properties.k === "m2" ? "metro2" : q.properties.id), true; };
+  A.on("click", e => { if (near(A, e)) return; const f = A.queryRenderedFeatures(e.point, { layers: [`bld${dim}`] })[0]; if (f) pick({ b: f.properties }); });
   B.on("click", e => {
-    const f = B.queryRenderedFeatures(e.point, { layers: [`prj${dim}`, `smp${dim}`, `bld${dim}`, "bridge", "railp", "open", "lake", "zones"] })[0]; if (!f) return; const q = f.properties, l = f.layer.id;
+    if (near(B, e)) return;
+    const f = B.queryRenderedFeatures(e.point, { layers: [`prj${dim}`, `smp${dim}`, `bld${dim}`, "open", "lake", "zones"] })[0]; if (!f) return; const q = f.properties, l = f.layer.id;
     const zone = id => pick({ z: D.zones.features.find(x => x.properties.id === id).properties });
-    if (l === "railp") pickP("metro2"); else if (l === "lake") zone("lake"); else if (q.id && D.plan.projects.some(p => p.id === q.id)) pickP(q.id); else if (/^smp/.test(l)) pick({ s: q }); else if (/^bld/.test(l)) pick({ b: q });
+    if (l === "lake") zone("lake"); else if (q.id && D.plan.projects.some(p => p.id === q.id)) pickP(q.id); else if (/^smp/.test(l)) pick({ s: q }); else if (/^bld/.test(l)) pick({ b: q });
     else { const z = B.queryRenderedFeatures(e.point, { layers: ["zones"] })[0]; if (z) zone(z.properties.id); }
   });
+  for (const m of [A, B]) for (const l of ["stop", "rail", "railp", "bridge"]) if (m === B || !/railp|bridge/.test(l)) { m.on("mouseenter", l, () => m.getCanvas().style.cursor = "pointer"); m.on("mouseleave", l, () => m.getCanvas().style.cursor = ""); }
   await Promise.all([A, B].map(m => m.loaded() ? 0 : new Promise(r => m.once("load", r))));
   layers(); wipe(); words(); $("#load").remove(); window.maps = [A, B];
 }

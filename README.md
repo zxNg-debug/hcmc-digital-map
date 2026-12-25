@@ -50,7 +50,7 @@ Overture keeps only recent releases, so use a current release name if that one i
 
 - Zone limits are the 2012 figures from Decision 3165/QĐ-UBND. Many lots have been adjusted since.
 - The traced zones cover about 621 ha of the official 657 ha.
-- Of about 1,200 buildings inside the zones, 72 have a mapped height, 779 have a 2023 satellite estimate and 350 have none and are drawn at 4 m.
+- Of about 1,200 buildings inside the zones, 72 have a mapped height, 781 have a 2023 satellite estimate and 348 have none and are drawn at 4 m.
 - No official GIS files were used. The Department of Planning and Architecture would need to supply exact lot outlines.
 
 ## Data licences

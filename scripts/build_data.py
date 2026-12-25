@@ -23,7 +23,8 @@ utm, ll = tr(_f), tr(_i)
 load = lambda n: json.load(open(raw / f"{n}.geojson"))["features"]
 name = lambda p: (p.get("names") or {}).get("primary")
 polys = lambda g: [p for p in getattr(g, "geoms", [g]) if p.geom_type == "Polygon"]
-AREA = utm(box(106.7035, 10.7585, 106.7455, 10.7965))
+AREA = utm(box(106.6955, 10.7575, 106.7460, 10.8035))
+WIDE = utm(box(106.690, 10.745, 106.760, 10.810))  # metro lines run past the building area
 def feat(g, simp=.4, **p):
     return {"type": "Feature", "properties": {k: v for k, v in p.items() if v is not None},
             "geometry": json.loads(json.dumps(mapping(shapely.set_precision(ll(g.simplify(simp)), 1e-6))))}
@@ -40,7 +41,7 @@ save("parks", [feat(g, 1, n=name(f["properties"])) for f in load("land_use") if 
 W = {"motorway": 8, "trunk": 8, "primary": 7, "secondary": 7, "tertiary": 6, "residential": 5, "unclassified": 5, "living_street": 4, "unknown": 4}
 rf, carve, rail, named = [], [], [], {}
 for f in load("segment"):
-    p, g = f["properties"], utm(shape(f["geometry"])).intersection(AREA)
+    p = f["properties"]; g = utm(shape(f["geometry"])); g = g.intersection(WIDE if p["subtype"] == "rail" else AREA)
     if g.is_empty: continue
     if p["subtype"] == "road" and p["class"] in W:
         rank = 1 if W[p["class"]] >= 7 else 2 if p["class"] == "tertiary" else 3
@@ -53,7 +54,15 @@ for f in load("segment"):
 # join the short map segments of each street so that its name has room to follow the line
 nf = [feat(l, 1.5, r=r, n=n) for (n, r), gs in named.items() for m in [shapely.line_merge(unary_union(gs))]
       for l in getattr(m, "geoms", [m]) if l.geom_type == "LineString" and l.length > 40]
-save("names", nf); save("roads", rf); save("rail", rail); roads = unary_union(carve)
+save("names", nf); save("roads", rf); save("rail", rail)
+track = {k: unary_union([utm(shape(f["geometry"])) for f in rail if f["properties"]["k"] == k]) for k in ("m1", "m2")}
+stops = []
+for k, ss in plan["stations"].items():
+    for i, s in enumerate(ss):  # stations are placed on their line
+        if s["at"]:
+            q = utm(Point(s["at"])); q = track[k].interpolate(track[k].project(q)); s["at"] = [round(c, 6) for c in ll(q).coords[0]]
+            stops.append(feat(q, .1, l=k, i=i, n=s["name"]))
+save("stations", stops); roads = unary_union(carve)
 
 # ---------- plan zones, cut to the river bank, no overlaps
 zones, used = {}, Polygon()
@@ -77,7 +86,7 @@ for f in load("building"):
     p, g = f["properties"], utm(shape(f["geometry"])).buffer(0)
     if not AREA.contains(g.centroid) or p.get("is_underground"): continue
     inside = used.contains(g.centroid)
-    if g.area < (20 if inside else 45): continue
+    if g.area < (20 if inside else 60): continue
     h, s, fl = p.get("height"), "osm", p.get("num_floors")
     if not h and fl: h = fl * FLOOR
     if not h: h, s = estimate(g), "est"
