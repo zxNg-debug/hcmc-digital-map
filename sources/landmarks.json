@@ -1,0 +1,481 @@
+[
+ {
+  "id": "landmark81",
+  "icon": "tower",
+  "rank": 1,
+  "at": [
+   106.72175,
+   10.79484
+  ],
+  "name_en": "Landmark 81",
+  "name_vi": "Landmark 81",
+  "text_en": "Vietnam's tallest building since 2018: 81 floors and 461 m.",
+  "text_vi": "Tòa nhà cao nhất Việt Nam từ năm 2018: 81 tầng, 461 m.",
+  "sources": [
+   {
+    "label": "Wikipedia, Landmark 81",
+    "url": "https://en.wikipedia.org/wiki/Landmark_81"
+   }
+  ],
+  "building": 1
+ },
+ {
+  "id": "bitexco",
+  "icon": "tower",
+  "rank": 1,
+  "at": [
+   106.70444,
+   10.77186
+  ],
+  "name_en": "Bitexco Financial Tower",
+  "name_vi": "Tháp Bitexco",
+  "text_en": "A 68-floor tower, 262.5 m high, opened in October 2010.",
+  "text_vi": "Tòa tháp 68 tầng, cao 262,5 m, khai trương tháng 10/2010.",
+  "sources": [
+   {
+    "label": "Wikipedia, Bitexco Financial Tower",
+    "url": "https://en.wikipedia.org/wiki/Bitexco_Financial_Tower"
+   }
+  ],
+  "building": 1,
+  "height": 262.5,
+  "floors": 68
+ },
+ {
+  "id": "benthanh",
+  "icon": "shop",
+  "rank": 1,
+  "at": [
+   106.69801,
+   10.77257
+  ],
+  "name_en": "Bến Thành Market",
+  "name_vi": "Chợ Bến Thành",
+  "text_en": "The city's best-known market, next to the metro interchange.",
+  "text_vi": "Ngôi chợ nổi tiếng nhất Thành phố, cạnh ga metro trung tâm.",
+  "sources": [
+   {
+    "label": "Wikipedia, historic buildings in Ho Chi Minh City",
+    "url": "https://en.wikipedia.org/wiki/List_of_historic_buildings_in_Ho_Chi_Minh_City"
+   }
+  ],
+  "building": 1
+ },
+ {
+  "id": "notredame",
+  "icon": "church",
+  "rank": 1,
+  "at": [
+   106.69903,
+   10.77975
+  ],
+  "name_en": "Notre-Dame Cathedral",
+  "name_vi": "Nhà thờ Đức Bà",
+  "text_en": "Red-brick Catholic cathedral from the French colonial period.",
+  "text_vi": "Nhà thờ Công giáo xây bằng gạch đỏ từ thời Pháp thuộc.",
+  "sources": [
+   {
+    "label": "Wikipedia, historic buildings in Ho Chi Minh City",
+    "url": "https://en.wikipedia.org/wiki/List_of_historic_buildings_in_Ho_Chi_Minh_City"
+   }
+  ],
+  "building": 1
+ },
+ {
+  "id": "postoffice",
+  "icon": "civic",
+  "rank": 2,
+  "at": [
+   106.70004,
+   10.78
+  ],
+  "name_en": "Central Post Office",
+  "name_vi": "Bưu điện Trung tâm Sài Gòn",
+  "text_en": "Colonial-era post office beside the cathedral.",
+  "text_vi": "Bưu điện từ thời Pháp thuộc, nằm cạnh Nhà thờ Đức Bà.",
+  "sources": [
+   {
+    "label": "Wikipedia, historic buildings in Ho Chi Minh City",
+    "url": "https://en.wikipedia.org/wiki/List_of_historic_buildings_in_Ho_Chi_Minh_City"
+   }
+  ],
+  "building": 1
+ },
+ {
+  "id": "opera",
+  "icon": "civic",
+  "rank": 2,
+  "at": [
+   106.70321,
+   10.7767
+  ],
+  "name_en": "Saigon Opera House",
+  "name_vi": "Nhà hát Thành phố",
+  "text_en": "Historic theatre on Đồng Khởi street, with a metro station beside it.",
+  "text_vi": "Nhà hát cổ trên đường Đồng Khởi, có ga metro bên cạnh.",
+  "sources": [
+   {
+    "label": "Wikipedia, historic buildings in Ho Chi Minh City",
+    "url": "https://en.wikipedia.org/wiki/List_of_historic_buildings_in_Ho_Chi_Minh_City"
+   }
+  ],
+  "building": 1
+ },
+ {
+  "id": "cityhall",
+  "icon": "civic",
+  "rank": 2,
+  "at": [
+   106.70096,
+   10.7766
+  ],
+  "name_en": "City Hall",
+  "name_vi": "Trụ sở UBND Thành phố",
+  "text_en": "Seat of the city government, at the top of Nguyễn Huệ street.",
+  "text_vi": "Trụ sở chính quyền Thành phố, ở đầu đường Nguyễn Huệ.",
+  "sources": [
+   {
+    "label": "Wikipedia, historic buildings in Ho Chi Minh City",
+    "url": "https://en.wikipedia.org/wiki/List_of_historic_buildings_in_Ho_Chi_Minh_City"
+   }
+  ],
+  "building": 1
+ },
+ {
+  "id": "nguyenhue",
+  "icon": "walk",
+  "rank": 2,
+  "at": [
+   106.70421,
+   10.77356
+  ],
+  "name_en": "Nguyễn Huệ walking street",
+  "name_vi": "Phố đi bộ Nguyễn Huệ",
+  "text_en": "Pedestrian boulevard from City Hall towards the river.",
+  "text_vi": "Đại lộ đi bộ từ trụ sở UBND Thành phố ra phía bờ sông.",
+  "sources": []
+ },
+ {
+  "id": "nharong",
+  "icon": "museum",
+  "rank": 1,
+  "at": [
+   106.70675,
+   10.76807
+  ],
+  "name_en": "Nhà Rồng Wharf, Hồ Chí Minh Museum",
+  "name_vi": "Bến Nhà Rồng, Bảo tàng Hồ Chí Minh",
+  "text_en": "Riverside museum at the wharf Hồ Chí Minh left from in 1911.",
+  "text_vi": "Bảo tàng bên sông, nơi Chủ tịch Hồ Chí Minh ra đi tìm đường cứu nước năm 1911.",
+  "sources": [],
+  "building": 1
+ },
+ {
+  "id": "bachdang",
+  "icon": "walk",
+  "rank": 1,
+  "at": [
+   106.70664,
+   10.77252
+  ],
+  "name_en": "Bạch Đằng Wharf park",
+  "name_vi": "Công viên Bến Bạch Đằng",
+  "text_en": "Riverside park and waterbus pier facing Thủ Thiêm. The new footbridge lands here.",
+  "text_vi": "Công viên và bến tàu buýt sông đối diện Thủ Thiêm. Cầu đi bộ mới sẽ nối vào đây.",
+  "sources": []
+ },
+ {
+  "id": "flagpole",
+  "icon": "flag",
+  "rank": 3,
+  "at": [
+   106.70634,
+   10.76987
+  ],
+  "name_en": "Thủ Ngữ flagpole",
+  "name_vi": "Cột cờ Thủ Ngữ",
+  "text_en": "Historic signal mast where the canal meets the Saigon River.",
+  "text_vi": "Cột tín hiệu lịch sử, nơi kênh Bến Nghé gặp sông Sài Gòn.",
+  "sources": []
+ },
+ {
+  "id": "zoo",
+  "icon": "park",
+  "rank": 1,
+  "at": [
+   106.70654,
+   10.78789
+  ],
+  "name_en": "Saigon Zoo and Botanical Garden",
+  "name_vi": "Thảo Cầm Viên Sài Gòn",
+  "text_en": "The city's zoo and historic botanical garden.",
+  "text_vi": "Vườn thú và vườn bách thảo lâu đời của Thành phố.",
+  "sources": []
+ },
+ {
+  "id": "history",
+  "icon": "museum",
+  "rank": 2,
+  "at": [
+   106.70491,
+   10.78798
+  ],
+  "name_en": "Museum of History",
+  "name_vi": "Bảo tàng Lịch sử",
+  "text_en": "Vietnamese history museum at the zoo entrance.",
+  "text_vi": "Bảo tàng lịch sử Việt Nam, ngay cổng Thảo Cầm Viên.",
+  "sources": [
+   {
+    "label": "Wikipedia, historic buildings in Ho Chi Minh City",
+    "url": "https://en.wikipedia.org/wiki/List_of_historic_buildings_in_Ho_Chi_Minh_City"
+   }
+  ],
+  "building": 1
+ },
+ {
+  "id": "jade",
+  "icon": "temple",
+  "rank": 2,
+  "at": [
+   106.69769,
+   10.79153
+  ],
+  "name_en": "Jade Emperor Pagoda",
+  "name_vi": "Chùa Ngọc Hoàng",
+  "text_en": "Well-known temple in the Đa Kao area.",
+  "text_vi": "Ngôi chùa nổi tiếng ở khu Đa Kao.",
+  "sources": [],
+  "building": 1
+ },
+ {
+  "id": "basonbridge",
+  "icon": "bridge",
+  "rank": 1,
+  "at": [
+   106.7098,
+   10.7798
+  ],
+  "name_en": "Ba Son Bridge",
+  "name_vi": "Cầu Ba Son",
+  "text_en": "Cable-stayed bridge to the old centre, opened in 2022.",
+  "text_vi": "Cầu dây văng nối trung tâm cũ, thông xe năm 2022.",
+  "sources": [
+   {
+    "label": "Thanh Niên, Dec 2026",
+    "url": "https://thanhnien.vn/thu-thiem-30-nam-quy-hoach-va-tam-nhin-100-nam-18526120315103955.htm"
+   }
+  ]
+ },
+ {
+  "id": "ttbridge",
+  "icon": "bridge",
+  "rank": 1,
+  "at": [
+   106.718,
+   10.7866
+  ],
+  "name_en": "Thủ Thiêm Bridge",
+  "name_vi": "Cầu Thủ Thiêm",
+  "text_en": "The first bridge to Thủ Thiêm, opened in 2008.",
+  "text_vi": "Cây cầu đầu tiên sang Thủ Thiêm, thông xe năm 2008.",
+  "sources": [
+   {
+    "label": "Thanh Niên, Dec 2026",
+    "url": "https://thanhnien.vn/thu-thiem-30-nam-quy-hoach-va-tam-nhin-100-nam-18526120315103955.htm"
+   }
+  ]
+ },
+ {
+  "id": "tunnel",
+  "icon": "bridge",
+  "rank": 2,
+  "at": [
+   106.7093,
+   10.7697
+  ],
+  "name_en": "Saigon River Tunnel",
+  "name_vi": "Hầm sông Sài Gòn",
+  "text_en": "Road tunnel under the river, 1,490 m long, opened in 2011.",
+  "text_vi": "Hầm đường bộ dưới sông, dài 1.490 m, thông xe năm 2011.",
+  "sources": [
+   {
+    "label": "Thanh Niên, Dec 2026",
+    "url": "https://thanhnien.vn/thu-thiem-30-nam-quy-hoach-va-tam-nhin-100-nam-18526120315103955.htm"
+   }
+  ]
+ },
+ {
+  "id": "ttchurch",
+  "icon": "church",
+  "rank": 1,
+  "at": [
+   106.71044,
+   10.77299
+  ],
+  "name_en": "Thủ Thiêm Church and Convent",
+  "name_vi": "Nhà thờ và Tu viện Thủ Thiêm",
+  "text_en": "The convent dates from 1840 and the parish church from 1859. The city listed them as a historic relic in 2019.",
+  "text_vi": "Tu viện có từ năm 1840, nhà thờ giáo xứ từ năm 1859. Được Thành phố xếp hạng di tích năm 2019.",
+  "sources": [
+   {
+    "label": "VnExpress, 28 Dec 2019",
+    "url": "https://e.vnexpress.net/news/travel/places/hcmc-church-recognized-as-historic-relic-4034450.html"
+   }
+  ],
+  "building": 1
+ },
+ {
+  "id": "riverpark",
+  "icon": "park",
+  "rank": 1,
+  "at": [
+   106.70995,
+   10.7752
+  ],
+  "name_en": "Saigon River Park",
+  "name_vi": "Công viên bờ sông Sài Gòn",
+  "text_en": "Riverside park of about 20 ha facing the old centre, known for its sunflowers. Opened in December 2023.",
+  "text_vi": "Công viên ven sông khoảng 20 ha, nổi tiếng với vườn hoa hướng dương. Mở cửa tháng 12/2023.",
+  "sources": [
+   {
+    "label": "Wikipedia, Saigon River Park",
+    "url": "https://en.wikipedia.org/wiki/Saigon_River_Park"
+   }
+  ]
+ },
+ {
+  "id": "creative",
+  "icon": "park",
+  "rank": 1,
+  "at": [
+   106.71253,
+   10.78045
+  ],
+  "name_en": "Creative Park",
+  "name_vi": "Công viên Sáng tạo",
+  "text_en": "Ten-hectare park with a large event stage, skate park and sports courts. Opened in January 2025.",
+  "text_vi": "Công viên 10 ha có sân khấu lớn, sân trượt ván và sân thể thao. Khánh thành tháng 1/2025.",
+  "sources": [
+   {
+    "label": "Nông nghiệp và Môi trường, Jan 2025",
+    "url": "https://nongnghiepmoitruong.vn/khanh-thanh-cong-vien-sang-tao-rong-hon-10ha-d417151.html"
+   }
+  ]
+ },
+ {
+  "id": "metropole",
+  "icon": "tower",
+  "rank": 2,
+  "at": [
+   106.7132,
+   10.7786
+  ],
+  "name_en": "The Metropole Thủ Thiêm",
+  "name_vi": "The Metropole Thủ Thiêm",
+  "text_en": "Homes, offices and shops beside Ba Son Bridge.",
+  "text_vi": "Khu căn hộ, văn phòng và thương mại cạnh cầu Ba Son.",
+  "sources": []
+ },
+ {
+  "id": "empire",
+  "icon": "tower",
+  "rank": 2,
+  "at": [
+   106.71285,
+   10.7691
+  ],
+  "name_en": "Empire City",
+  "name_vi": "Empire City",
+  "text_en": "Riverside towers. The planned 88-storey tower would stand in this area.",
+  "text_vi": "Khu cao tầng ven sông. Tháp 88 tầng dự kiến nằm trong khu này.",
+  "sources": []
+ },
+ {
+  "id": "thiso",
+  "icon": "shop",
+  "rank": 1,
+  "at": [
+   106.72191,
+   10.77209
+  ],
+  "name_en": "Thiso Mall Sala",
+  "name_vi": "Thiso Mall Sala",
+  "text_en": "The main shopping mall in the Sala area.",
+  "text_vi": "Trung tâm thương mại chính của khu Sala.",
+  "sources": [],
+  "building": 1
+ },
+ {
+  "id": "sala",
+  "icon": "walk",
+  "rank": 3,
+  "at": [
+   106.7232,
+   10.769
+  ],
+  "name_en": "Sala",
+  "name_vi": "Khu đô thị Sala",
+  "text_en": "The largest finished neighbourhood in Thủ Thiêm.",
+  "text_vi": "Khu dân cư hoàn thiện lớn nhất tại Thủ Thiêm.",
+  "sources": []
+ },
+ {
+  "id": "ankhanh",
+  "icon": "temple",
+  "rank": 3,
+  "at": [
+   106.71071,
+   10.77565
+  ],
+  "name_en": "An Khánh communal house",
+  "name_vi": "Đình An Khánh",
+  "text_en": "Traditional communal house by the riverside park.",
+  "text_vi": "Ngôi đình truyền thống cạnh công viên bờ sông.",
+  "sources": [],
+  "building": 1
+ },
+ {
+  "id": "binhkhanh",
+  "icon": "temple",
+  "rank": 2,
+  "at": [
+   106.73356,
+   10.78681
+  ],
+  "name_en": "Bình Khánh communal house",
+  "name_vi": "Đình Bình Khánh",
+  "text_en": "Traditional communal house on Lương Định Của street.",
+  "text_vi": "Ngôi đình truyền thống gần đường Lương Định Của.",
+  "sources": [],
+  "building": 1
+ },
+ {
+  "id": "huenghiem",
+  "icon": "temple",
+  "rank": 2,
+  "at": [
+   106.73896,
+   10.78885
+  ],
+  "name_en": "Huê Nghiêm 2 Pagoda",
+  "name_vi": "Chùa Huê Nghiêm 2",
+  "text_en": "Buddhist pagoda north-east of Thủ Thiêm.",
+  "text_vi": "Ngôi chùa ở phía đông bắc Thủ Thiêm.",
+  "sources": [],
+  "building": 1
+ },
+ {
+  "id": "vinpark",
+  "icon": "park",
+  "rank": 2,
+  "at": [
+   106.7243,
+   10.79343
+  ],
+  "name_en": "Vinhomes Central Park",
+  "name_vi": "Công viên Vinhomes Central Park",
+  "text_en": "Riverside park at the foot of Landmark 81.",
+  "text_vi": "Công viên ven sông dưới chân Landmark 81.",
+  "sources": []
+ }
+]

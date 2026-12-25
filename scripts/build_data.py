@@ -92,6 +92,15 @@ for f in load("building"):
     if not h: h, s = estimate(g), "est"
     if not h or h < 2: h, s = 4, "none"
     today.append(dict(g=g, h=round(min(h, 480), 1), s=s, n=name(p), f=fl, inside=inside))
+marks = json.load(open(root / "sources/landmarks.json"))
+alltree = shapely.STRtree([b["g"] for b in today])
+for m in marks:  # tie each landmark to its building so that it stands out, and use published heights where the map has none
+    if m.pop("building", None):
+        b = today[alltree.nearest(utm(Point(m["at"])))]
+        if b["g"].distance(utm(Point(m["at"]))) > 15: print("no building for", m["id"]); continue
+        b["l"] = m["id"]
+        if "height" in m: b["h"], b["s"], b["f"] = m["height"], "pub", m["floors"]
+save("landmarks", [feat(utm(Point(m["at"])), .1, **{k: v for k, v in m.items() if k in ("id", "icon", "rank", "name_en", "name_vi")}) for m in marks])
 ext = [b for b in today if b["inside"]]
 tree = shapely.STRtree([b["g"] for b in ext])
 
@@ -172,11 +181,11 @@ for k, g in blocks:
 print("sample blocks", filled)
 gone = unary_union(sites + [shapely.union_all([utm(shape(f["geometry"])) for f in open_space if f["properties"]["k"] in ("square", "lake")])])
 shapely.prepare(gone)
-save("buildings", [feat(b["g"], .3, h=b["h"], s=b["s"], n=b["n"], f=b["f"], t=1 if b["inside"] else None, x=1 if b["inside"] and gone.contains(b["g"].centroid) else None) for b in today])
+save("buildings", [feat(b["g"], .3, h=b["h"], s=b["s"], l=b.get("l"), n=b["n"], f=b["f"], t=1 if b["inside"] else None, x=1 if b["inside"] and gone.contains(b["g"].centroid) else None) for b in today])
 save("future", future); save("open", open_space)
 lines = [feat(utm(LineString(p["line"])), .1, k="bridge", id=p["id"], s=p["status"]) for p in plan["projects"] if "line" in p]
 lines += [feat(LineString(utm(Point(p["at"])).buffer(p["circle"], 48).exterior.coords), .5, k="limit", id=p["id"]) for p in plan["projects"] if "circle" in p]
 save("lines", lines)
-(out / "plan.json").write_text(json.dumps({"checked": plan["checked"], "plan": plan["plan"], "stations": plan["stations"],
+(out / "plan.json").write_text(json.dumps({"checked": plan["checked"], "plan": plan["plan"], "stations": plan["stations"], "landmarks": [{k: v for k, v in m.items() if k not in ("icon", "rank", "height", "floors")} for m in marks],
     "projects": [{k: v for k, v in p.items() if k not in ("line", "box", "circle", "kind")} for p in plan["projects"]]}, ensure_ascii=False, separators=(",", ":")))
 import collections; c = collections.Counter(b["s"] for b in ext); print("heights inside:", dict(c), "all:", dict(collections.Counter(b["s"] for b in today)))
