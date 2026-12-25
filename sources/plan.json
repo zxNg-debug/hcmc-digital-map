@@ -1075,13 +1075,13 @@
    "name_vi": "Bốn lô đấu giá tại khu số 3",
    "status": "approved",
    "date": null,
-   "text_en": "Lots 3-5 (6 floors), 3-8 and 3-9 (10 floors) and 3-12 (25 floors, 100 m). The auction was set for 27 November 2026. Exact lot outlines are not drawn.",
-   "text_vi": "Lô 3-5 (6 tầng), 3-8 và 3-9 (10 tầng), 3-12 (25 tầng, 100 m). Lịch đấu giá ngày 27/11/2026. Chưa vẽ ranh chính xác từng lô.",
+   "text_en": "Lots 3-5 (6 floors), 3-8 and 3-9 (10 floors) and 3-12 (25 floors, 100 m). On 27 November 2026 lot 3-9 was sold at auction and the other three were not. Exact lot outlines are not drawn.",
+   "text_vi": "Lô 3-5 (6 tầng), 3-8 và 3-9 (10 tầng), 3-12 (25 tầng, 100 m). Ngày 27/11/2026, lô 3-9 đấu giá thành công, ba lô còn lại không thành. Chưa vẽ ranh chính xác từng lô.",
    "at": [
     106.7192,
     10.78
    ],
-   "sources": [
+   "sources": [{"label": "Znews, auction results", "url": "https://znews.vn/mot-khung-hinh-quy-tu-loat-du-an-ty-usd-o-thu-thiem-post1698242.html"}, 
     {
      "label": "Znews, auction day",
      "url": "https://znews.vn/hom-nay-dau-gia-truc-tuyen-4-lo-dat-vang-o-thu-thiem-post1699231.html"

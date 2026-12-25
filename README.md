@@ -28,7 +28,7 @@ The year slider sets the planned side to now, 2027, 2028, 2030 or the full plan.
 Search covers house numbers, lot codes, streets, landmarks, projects, metro stations, zones and named buildings, with or without Vietnamese accents.
 
 - **House numbers** (`data/addresses.json`) come from the addresses and map pins of businesses in Overture Maps, because no open house-number register was found. Positions can be tens of metres off and many homes are missing. When a number is missing, search offers the nearest known numbers on that street.
-- **Lot codes** (`sources/lots.json`) are the Thủ Thiêm lots named in press reports and on project sites. Lots with a known building or project get a point; the others highlight their zone. No lot outlines are drawn, and cadastral sheet and plot numbers are not included.
+- **Lot codes** (`sources/lots.json`) are the Thủ Thiêm lots named in press reports and on project sites. Points come from known buildings or were matched by eye from published zone drawings to street blocks, so they are approximate. Lots without a position highlight their zone. No lot outlines are drawn, and cadastral sheet and plot numbers are not included.
 
 Blocks that are already built on or lived in (over 8% covered) get no sample volume.
 
