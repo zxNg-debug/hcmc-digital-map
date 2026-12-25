@@ -27,7 +27,7 @@ let lang = "en", mode = "both", dim = 3, split = .34, sel = null, D = {}, A, B, 
 try { lang = localStorage.getItem("lang") || (/^vi/.test(navigator.language) ? "vi" : "en"); } catch { }
 const t = k => T[lang][k], nf = n => n.toLocaleString(lang === "vi" ? "vi-VN" : "en-US");
 const esc = s => String(s).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
-const FILES = ["water", "parks", "roads", "rail", "zones", "buildings", "future", "open", "lines", "plan"];
+const FILES = ["water", "parks", "roads", "names", "rail", "zones", "buildings", "future", "open", "lines", "plan"];
 
 // ---- map styles
 const fc = n => ({ type: "geojson", data: D[n] });
@@ -39,11 +39,15 @@ const block = (id, source, color, f, o = 1) => [
 const zcol = ["match", ["get", "id"], ...Object.entries(ZC).flat(), "#ccc"];
 const base = () => [{ id: "bg", type: "background", paint: { "background-color": "#f3f1ec" } }, poly("parks", "parks", "#cfe3c4")];
 const roads = () => [road("r3", 3, "#fff", .6, 12), road("r2", 2, "#fff", 1.2, 18), road("r1", 1, "#fff", 2, 26)];
+// Main roads are named first, then local streets, then alleys as the reader zooms in. No glyph server: the browser's own font draws the text.
+const names = () => [[1, 13.8, 14, 17], [2, 14.8, 13, 16], [3, 15.8, 13, 15]].map(([r, z, a, b]) => ({ id: "name" + r, type: "symbol", source: "names", minzoom: z, filter: ["==", ["get", "r"], r],
+  layout: { "symbol-placement": "line", "symbol-spacing": 320, "text-field": ["get", "n"], "text-font": ["Be Vietnam Pro", "sans-serif"], "text-size": ["interpolate", ["linear"], ["zoom"], z, a, 18, b], "text-max-angle": 40, "text-pitch-alignment": "viewport", "text-rotation-alignment": "map", "text-padding": 6 },
+  paint: { "text-color": "#22343c", "text-halo-color": "#fff", "text-halo-width": 2 } })).reverse();
 const rail = f => ({ id: "rail" + (f ? "p" : ""), type: "line", source: "rail", filter: ["==", ["get", "k"], f ? "m2" : "m1"], paint: { "line-color": f ? "#d7263d" : "#0b4f6c", "line-width": 3, "line-dasharray": f ? [2, 1.4] : [1] } });
 const src = l => ({ version: 8, sources: Object.fromEntries(FILES.filter(f => f !== "plan").map(f => [f, fc(f)])), light: { anchor: "map", position: [1.3, 210, 40], intensity: .35 }, layers: l });
 const nowStyle = () => src([...base(), poly("water", "water", "#9cc9dc"), ...roads(), rail(0),
   { id: "area", type: "line", source: "zones", paint: { "line-color": "#0b4f6c", "line-width": 1, "line-opacity": .35 } },
-  ...block("bld", "buildings", ["case", ["has", "t"], "#c9b8a3", "#dcd8d0"], ["has", "h"], .95)]);
+  ...block("bld", "buildings", ["case", ["has", "t"], "#c9b8a3", "#dcd8d0"], ["has", "h"], .95), ...names()]);
 const planStyle = () => src([...base(), poly("zones", "zones", zcol, { op: .5 }), poly("water", "water", "#9cc9dc"),
   poly("open", "open", ["match", ["get", "k"], "park", "#a9d3a0", "wetland", "#8fc58a", "square", "#f7efe0", "#a9d3a0"], { f: ["!=", ["get", "k"], "lake"] }), poly("creek", "water", "#9cc9dc"), poly("lake", "open", "#7fb9d3", { f: ["==", ["get", "k"], "lake"] }),
   ...roads(), { id: "zline", type: "line", source: "zones", paint: { "line-color": "#fff", "line-width": 2 } }, rail(0), rail(1),
@@ -51,7 +55,7 @@ const planStyle = () => src([...base(), poly("zones", "zones", zcol, { op: .5 })
   { id: "bridge", type: "line", source: "lines", filter: ["==", ["get", "k"], "bridge"], paint: { "line-color": "#d7263d", "line-width": 6 } },
   ...block("bld", "buildings", ["case", ["has", "t"], "#c9b8a3", "#dcd8d0"], ["!", ["has", "x"]], .95),
   ...block("smp", "future", ["match", ["get", "z"], ...Object.entries(ZC).flat(), "#ccc"], ["==", ["get", "k"], "sample"], .5),
-  ...block("prj", "future", "#d7263d", ["==", ["get", "k"], "project"], .95)]);
+  ...block("prj", "future", "#d7263d", ["==", ["get", "k"], "project"], .95), ...names()]);
 
 // ---- panel
 const when = d => { if (!d) return t("nodate"); const [y, m] = d.split("-"); return m ? `${m}/${y}` : y; };
@@ -123,7 +127,7 @@ async function get(n, tick) {
   D[n] = JSON.parse(await new Blob(parts).text());
 }
 async function start() {
-  words(); let got = 0; const tick = n => { got += n; $("#pct").textContent = (got / 1048576).toFixed(1) + " MB"; };
+  words(); await document.fonts.load("400 16px 'Be Vietnam Pro'", "Đường Hữu").catch(() => 0); let got = 0; const tick = n => { got += n; $("#pct").textContent = (got / 1048576).toFixed(1) + " MB"; };
   await Promise.all(FILES.map(n => get(n, tick)));
   const wide = $("#stage").clientWidth > 640;
   const o = { center: [106.7195, 10.7735], zoom: wide ? 14.35 : 13.3, pitch: 55, bearing: -18, minZoom: 12.5, maxZoom: 18.5, maxPitch: 70, maxBounds: [[106.690, 10.745], [106.760, 10.810]], attributionControl: false };

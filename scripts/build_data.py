@@ -38,18 +38,22 @@ save("water", [feat(g, 1) for g in polys(water.intersection(AREA)) if g.area > 2
 save("parks", [feat(g, 1, n=name(f["properties"])) for f in load("land_use") if f["properties"]["class"] in ("park", "garden", "grass", "recreation_ground", "pitch")
                for g in polys(utm(shape(f["geometry"])).buffer(0).intersection(AREA)) if g.area > 400])
 W = {"motorway": 8, "trunk": 8, "primary": 7, "secondary": 7, "tertiary": 6, "residential": 5, "unclassified": 5, "living_street": 4, "unknown": 4}
-rf, carve, rail = [], [], []
+rf, carve, rail, named = [], [], [], {}
 for f in load("segment"):
     p, g = f["properties"], utm(shape(f["geometry"])).intersection(AREA)
     if g.is_empty: continue
     if p["subtype"] == "road" and p["class"] in W:
         rank = 1 if W[p["class"]] >= 7 else 2 if p["class"] == "tertiary" else 3
-        rf.append(feat(g, .8, r=rank, n=name(p))); carve.append(g.buffer(W[p["class"]]))
+        if name(p): named.setdefault((name(p), rank), []).append(g)
+        rf.append(feat(g, .8, r=rank)); carve.append(g.buffer(W[p["class"]]))
     elif p["subtype"] == "rail":
         n = name(p) or ""
         k = "m2" if "Bến Thành - Thủ Thiêm" in n else "m1" if p["class"] == "subway" else None
         if k: rail.append(feat(g, 1, k=k))
-save("roads", rf); save("rail", rail); roads = unary_union(carve)
+# join the short map segments of each street so that its name has room to follow the line
+nf = [feat(l, 1.5, r=r, n=n) for (n, r), gs in named.items() for m in [shapely.line_merge(unary_union(gs))]
+      for l in getattr(m, "geoms", [m]) if l.geom_type == "LineString" and l.length > 40]
+save("names", nf); save("roads", rf); save("rail", rail); roads = unary_union(carve)
 
 # ---------- plan zones, cut to the river bank, no overlaps
 zones, used = {}, Polygon()
