@@ -1,0 +1,1194 @@
+{
+ "checked": "2026-12-25",
+ "plan": {
+  "area_ha": 657,
+  "residents": 145400,
+  "workers": 219200,
+  "source": "Decision 3165/QĐ-UBND (19 June 2012)",
+  "url": "https://thuvienphapluat.vn/van-ban/Bat-dong-san/Quyet-dinh-3165-QD-UBND-2012-phe-duyet-do-an-dieu-chinh-cuc-bo-quy-hoach-188711.aspx"
+ },
+ "zones": [
+  {
+   "id": "1",
+   "name_en": "Financial and commercial core",
+   "name_vi": "Lõi tài chính và thương mại",
+   "residents": 14900,
+   "workers": 81700,
+   "far": 6.94,
+   "max_floors": 50,
+   "outline": [
+    [
+     106.71487,
+     10.78424
+    ],
+    [
+     106.71509,
+     10.7814
+    ],
+    [
+     106.71653,
+     10.77987
+    ],
+    [
+     106.71776,
+     10.77842
+    ],
+    [
+     106.71834,
+     10.77729
+    ],
+    [
+     106.71711,
+     10.77587
+    ],
+    [
+     106.71676,
+     10.77502
+    ],
+    [
+     106.71538,
+     10.77476
+    ],
+    [
+     106.71357,
+     10.77495
+    ],
+    [
+     106.71133,
+     10.77509
+    ],
+    [
+     106.70787,
+     10.7753
+    ],
+    [
+     106.70787,
+     10.7814
+    ],
+    [
+     106.71133,
+     10.78424
+    ]
+   ]
+  },
+  {
+   "id": "2a",
+   "name_en": "Mixed-use core and central square",
+   "name_vi": "Khu phức hợp và quảng trường trung tâm",
+   "residents": 32600,
+   "workers": 60400,
+   "far": 4.89,
+   "max_floors": 50,
+   "outline": [
+    [
+     106.70787,
+     10.7753
+    ],
+    [
+     106.71133,
+     10.77509
+    ],
+    [
+     106.71357,
+     10.77495
+    ],
+    [
+     106.71538,
+     10.77476
+    ],
+    [
+     106.71676,
+     10.77502
+    ],
+    [
+     106.71646,
+     10.7736
+    ],
+    [
+     106.71671,
+     10.77218
+    ],
+    [
+     106.71694,
+     10.7714
+    ],
+    [
+     106.71379,
+     10.77076
+    ],
+    [
+     106.70989,
+     10.77005
+    ],
+    [
+     106.70787,
+     10.77005
+    ]
+   ]
+  },
+  {
+   "id": "2b",
+   "name_en": "Observation tower complex (Empire City)",
+   "name_vi": "Khu phức hợp tháp quan sát (Empire City)",
+   "residents": 32600,
+   "workers": 60400,
+   "far": 4.89,
+   "max_floors": 86,
+   "outline": [
+    [
+     106.70787,
+     10.77005
+    ],
+    [
+     106.70989,
+     10.77005
+    ],
+    [
+     106.71379,
+     10.77076
+    ],
+    [
+     106.71694,
+     10.7714
+    ],
+    [
+     106.71733,
+     10.76977
+    ],
+    [
+     106.71516,
+     10.76806
+    ],
+    [
+     106.71307,
+     10.76565
+    ],
+    [
+     106.71061,
+     10.76437
+    ],
+    [
+     106.70844,
+     10.76721
+    ]
+   ]
+  },
+  {
+   "id": "2c",
+   "name_en": "Southern mixed-use area",
+   "name_vi": "Khu phức hợp phía nam",
+   "residents": 32600,
+   "workers": 60400,
+   "far": 4.89,
+   "max_floors": 50,
+   "outline": [
+    [
+     106.71733,
+     10.76977
+    ],
+    [
+     106.71776,
+     10.76821
+    ],
+    [
+     106.71762,
+     10.76721
+    ],
+    [
+     106.71743,
+     10.76657
+    ],
+    [
+     106.7161,
+     10.76442
+    ],
+    [
+     106.7148,
+     10.76281
+    ],
+    [
+     106.71249,
+     10.76295
+    ],
+    [
+     106.71061,
+     10.76437
+    ],
+    [
+     106.71307,
+     10.76565
+    ],
+    [
+     106.71516,
+     10.76806
+    ]
+   ]
+  },
+  {
+   "id": "3",
+   "name_en": "Northern mixed residential",
+   "name_vi": "Dân cư phức hợp phía bắc",
+   "residents": 30300,
+   "workers": 2545,
+   "far": 4.06,
+   "max_floors": 25,
+   "outline": [
+    [
+     106.71487,
+     10.78424
+    ],
+    [
+     106.71509,
+     10.7814
+    ],
+    [
+     106.71653,
+     10.77987
+    ],
+    [
+     106.71776,
+     10.77842
+    ],
+    [
+     106.71834,
+     10.77729
+    ],
+    [
+     106.71957,
+     10.77793
+    ],
+    [
+     106.72217,
+     10.77849
+    ],
+    [
+     106.72426,
+     10.77892
+    ],
+    [
+     106.72231,
+     10.78282
+    ],
+    [
+     106.72116,
+     10.78538
+    ],
+    [
+     106.71856,
+     10.78495
+    ]
+   ]
+  },
+  {
+   "id": "4",
+   "name_en": "Residential and community services",
+   "name_vi": "Dân cư và dịch vụ cộng đồng",
+   "residents": 23800,
+   "workers": 8110,
+   "far": 3.23,
+   "max_floors": 20,
+   "outline": [
+    [
+     106.72116,
+     10.78538
+    ],
+    [
+     106.72231,
+     10.78282
+    ],
+    [
+     106.72426,
+     10.77892
+    ],
+    [
+     106.72578,
+     10.77928
+    ],
+    [
+     106.72751,
+     10.78041
+    ],
+    [
+     106.72867,
+     10.78197
+    ],
+    [
+     106.72924,
+     10.78382
+    ],
+    [
+     106.72932,
+     10.78495
+    ],
+    [
+     106.72751,
+     10.78545
+    ],
+    [
+     106.72578,
+     10.78595
+    ],
+    [
+     106.72361,
+     10.78708
+    ]
+   ]
+  },
+  {
+   "id": "5",
+   "name_en": "Public buildings and low-rise homes",
+   "name_vi": "Công trình công cộng và nhà thấp tầng",
+   "residents": 10400,
+   "workers": 9200,
+   "far": 1.47,
+   "max_floors": 10,
+   "outline": [
+    [
+     106.72253,
+     10.77771
+    ],
+    [
+     106.72419,
+     10.77779
+    ],
+    [
+     106.72383,
+     10.77644
+    ],
+    [
+     106.72498,
+     10.7748
+    ],
+    [
+     106.72542,
+     10.77275
+    ],
+    [
+     106.72621,
+     10.77062
+    ],
+    [
+     106.72794,
+     10.77019
+    ],
+    [
+     106.72722,
+     10.76863
+    ],
+    [
+     106.727,
+     10.76707
+    ],
+    [
+     106.72635,
+     10.76622
+    ],
+    [
+     106.72433,
+     10.76572
+    ],
+    [
+     106.72202,
+     10.7665
+    ],
+    [
+     106.72058,
+     10.76835
+    ],
+    [
+     106.72051,
+     10.77033
+    ],
+    [
+     106.72007,
+     10.77062
+    ],
+    [
+     106.72007,
+     10.7719
+    ],
+    [
+     106.72267,
+     10.77324
+    ],
+    [
+     106.72231,
+     10.77488
+    ],
+    [
+     106.72246,
+     10.77644
+    ]
+   ]
+  },
+  {
+   "id": "6",
+   "name_en": "Hospital, offices and homes",
+   "name_vi": "Bệnh viện, văn phòng và nhà ở",
+   "residents": 9400,
+   "workers": 54800,
+   "far": 3.34,
+   "max_floors": 40,
+   "outline": [
+    [
+     106.72419,
+     10.77779
+    ],
+    [
+     106.72578,
+     10.77871
+    ],
+    [
+     106.72765,
+     10.77885
+    ],
+    [
+     106.72867,
+     10.77928
+    ],
+    [
+     106.73011,
+     10.77956
+    ],
+    [
+     106.73184,
+     10.77871
+    ],
+    [
+     106.733,
+     10.77928
+    ],
+    [
+     106.73517,
+     10.77885
+    ],
+    [
+     106.73444,
+     10.77573
+    ],
+    [
+     106.73155,
+     10.77417
+    ],
+    [
+     106.7304,
+     10.77388
+    ],
+    [
+     106.7291,
+     10.77147
+    ],
+    [
+     106.72924,
+     10.77076
+    ],
+    [
+     106.72794,
+     10.77019
+    ],
+    [
+     106.72621,
+     10.77062
+    ],
+    [
+     106.72542,
+     10.77275
+    ],
+    [
+     106.72498,
+     10.7748
+    ],
+    [
+     106.72383,
+     10.77644
+    ]
+   ]
+  },
+  {
+   "id": "7",
+   "name_en": "Eastern residential and marina",
+   "name_vi": "Dân cư phía đông và bến du thuyền",
+   "residents": 24000,
+   "workers": 360,
+   "far": 2.75,
+   "max_floors": 25,
+   "outline": [
+    [
+     106.7334,
+     10.7795
+    ],
+    [
+     106.7345,
+     10.7828
+    ],
+    [
+     106.7333,
+     10.7871
+    ],
+    [
+     106.735,
+     10.788
+    ],
+    [
+     106.7415,
+     10.7905
+    ],
+    [
+     106.7437,
+     10.7885
+    ],
+    [
+     106.74,
+     10.7821
+    ],
+    [
+     106.737,
+     10.779
+    ],
+    [
+     106.7352,
+     10.7785
+    ]
+   ]
+  },
+  {
+   "id": "8",
+   "name_en": "Southern wetland park",
+   "name_vi": "Lâm viên sinh thái phía nam",
+   "residents": 0,
+   "workers": 300,
+   "far": 0.34,
+   "max_floors": 4,
+   "outline": [
+    [
+     106.72007,
+     10.7719
+    ],
+    [
+     106.72007,
+     10.77062
+    ],
+    [
+     106.72051,
+     10.77033
+    ],
+    [
+     106.72058,
+     10.76835
+    ],
+    [
+     106.72202,
+     10.7665
+    ],
+    [
+     106.72433,
+     10.76572
+    ],
+    [
+     106.72635,
+     10.76622
+    ],
+    [
+     106.727,
+     10.76707
+    ],
+    [
+     106.72722,
+     10.76863
+    ],
+    [
+     106.72794,
+     10.77019
+    ],
+    [
+     106.72924,
+     10.77076
+    ],
+    [
+     106.7291,
+     10.77147
+    ],
+    [
+     106.7304,
+     10.77388
+    ],
+    [
+     106.73155,
+     10.77417
+    ],
+    [
+     106.73444,
+     10.77573
+    ],
+    [
+     106.73372,
+     10.77005
+    ],
+    [
+     106.733,
+     10.76579
+    ],
+    [
+     106.73155,
+     10.76295
+    ],
+    [
+     106.72867,
+     10.76012
+    ],
+    [
+     106.72433,
+     10.75941
+    ],
+    [
+     106.71856,
+     10.76083
+    ],
+    [
+     106.7148,
+     10.76281
+    ],
+    [
+     106.7161,
+     10.76442
+    ],
+    [
+     106.71743,
+     10.76657
+    ],
+    [
+     106.71776,
+     10.76821
+    ],
+    [
+     106.71733,
+     10.76977
+    ],
+    [
+     106.71694,
+     10.7714
+    ],
+    [
+     106.71856,
+     10.77161
+    ]
+   ]
+  },
+  {
+   "id": "lake",
+   "name_en": "Central lake and civic centre",
+   "name_vi": "Hồ trung tâm và khu hành chính",
+   "residents": null,
+   "workers": null,
+   "far": null,
+   "max_floors": null,
+   "outline": [
+    [
+     106.71834,
+     10.77729
+    ],
+    [
+     106.71957,
+     10.77793
+    ],
+    [
+     106.72217,
+     10.77849
+    ],
+    [
+     106.72253,
+     10.77771
+    ],
+    [
+     106.72246,
+     10.77644
+    ],
+    [
+     106.72231,
+     10.77488
+    ],
+    [
+     106.72267,
+     10.77324
+    ],
+    [
+     106.72007,
+     10.7719
+    ],
+    [
+     106.71856,
+     10.77161
+    ],
+    [
+     106.71694,
+     10.7714
+    ],
+    [
+     106.71671,
+     10.77218
+    ],
+    [
+     106.71646,
+     10.7736
+    ],
+    [
+     106.71676,
+     10.77502
+    ],
+    [
+     106.71711,
+     10.77587
+    ]
+   ]
+  }
+ ],
+ "projects": [
+  {
+   "id": "footbridge",
+   "name_en": "Saigon River footbridge",
+   "name_vi": "Cầu đi bộ qua sông Sài Gòn",
+   "status": "building",
+   "date": "2027",
+   "text_en": "Walking link from Bạch Đằng wharf to the Thủ Thiêm riverfront. Opening is targeted for Tết 2027.",
+   "text_vi": "Nối bến Bạch Đằng với bờ sông Thủ Thiêm. Dự kiến hoàn thành dịp Tết 2027.",
+   "at": [
+    106.7081,
+    10.7737
+   ],
+   "sources": [
+    {
+     "label": "Thanh Niên, Dec 2026",
+     "url": "https://thanhnien.vn/thu-thiem-30-nam-quy-hoach-va-tam-nhin-100-nam-18526120315103955.htm"
+    }
+   ],
+   "line": [
+    [
+     106.7066,
+     10.77385
+    ],
+    [
+     106.7081,
+     10.77375
+    ],
+    [
+     106.7098,
+     10.77365
+    ]
+   ],
+   "kind": "bridge"
+  },
+  {
+   "id": "square",
+   "name_en": "Central square",
+   "name_vi": "Quảng trường trung tâm",
+   "status": "building",
+   "date": "2027-11",
+   "text_en": "Public square for up to 500,000 people, running from the river to the central lake. Finish is planned for November 2027.",
+   "text_vi": "Quảng trường sức chứa 500.000 người, kéo từ bờ sông vào hồ trung tâm. Dự kiến hoàn thành tháng 11/2027.",
+   "at": [
+    106.7148,
+    10.7745
+   ],
+   "sources": [
+    {
+     "label": "Tiền Phong, 18 Nov 2026",
+     "url": "https://tienphong.vn/duyet-quy-hoach-quang-truong-va-trung-tam-hanh-chinh-tphcm-o-thu-thiem-post1895572.tpo"
+    },
+    {
+     "label": "The Megapolis, schedule citing VietnamBiz and CafeF",
+     "url": "https://themegapolisthuthiem.net/trung-tam-hanh-chinh-thu-thiem-2028/"
+    }
+   ],
+   "approx": 1
+  },
+  {
+   "id": "theatre",
+   "name_en": "Conference and performance centre",
+   "name_vi": "Trung tâm hội nghị và biểu diễn",
+   "status": "building",
+   "date": "2028-02",
+   "text_en": "Ten-storey theatre and conference hall with about 2,000 seats. Finish is planned for February 2028.",
+   "text_vi": "Nhà hát và trung tâm hội nghị 10 tầng, khoảng 2.000 chỗ. Dự kiến hoàn thành tháng 2/2028.",
+   "at": [
+    106.7173,
+    10.7744
+   ],
+   "sources": [
+    {
+     "label": "Dân trí, 5 Apr 2026",
+     "url": "https://dantri.com.vn/bat-dong-san/duyet-quy-hoach-1500-trung-tam-chinh-tri-hanh-chinh-o-thu-thiem-20260405180805161.htm"
+    },
+    {
+     "label": "The Megapolis, schedule citing VietnamBiz and CafeF",
+     "url": "https://themegapolisthuthiem.net/trung-tam-hanh-chinh-thu-thiem-2028/"
+    }
+   ],
+   "approx": 1,
+   "floors": 10,
+   "box": [
+    70,
+    90,
+    20
+   ],
+   "height_note": 1
+  },
+  {
+   "id": "admin",
+   "name_en": "City administrative centre",
+   "name_vi": "Trung tâm hành chính Thành phố",
+   "status": "building",
+   "date": "2028-09",
+   "text_en": "Thirty floors above ground and 178.9 m high, on 7.8 ha beside Tố Hữu street. Work started on 29 April 2026 and opening is planned for September 2028.",
+   "text_vi": "Cao 30 tầng, 178,9 m, trên khu đất 7,8 ha dọc đường Tố Hữu. Khởi công ngày 29/4/2026, dự kiến vận hành tháng 9/2028.",
+   "at": [
+    106.7189,
+    10.7768
+   ],
+   "sources": [
+    {
+     "label": "Tiền Phong, 18 Nov 2026",
+     "url": "https://tienphong.vn/duyet-quy-hoach-quang-truong-va-trung-tam-hanh-chinh-tphcm-o-thu-thiem-post1895572.tpo"
+    },
+    {
+     "label": "The Megapolis, schedule citing VietnamBiz and CafeF",
+     "url": "https://themegapolisthuthiem.net/trung-tam-hanh-chinh-thu-thiem-2028/"
+    },
+    {
+     "label": "Znews, 16 Apr 2026",
+     "url": "https://znews.vn/ha-tang-ty-usd-o-khu-vuc-xay-trung-tam-hanh-chinh-moi-cua-tphcm-post1643194.html"
+    }
+   ],
+   "approx": 1,
+   "floors": 30,
+   "height": 178.9,
+   "box": [
+    95,
+    42,
+    28
+   ]
+  },
+  {
+   "id": "bridge4",
+   "name_en": "Thủ Thiêm 4 bridge",
+   "name_vi": "Cầu Thủ Thiêm 4",
+   "status": "planned",
+   "date": "2028-12",
+   "text_en": "Link to the former District 7, about 2.16 km long. It has not started; finish is targeted for the end of 2028.",
+   "text_vi": "Nối sang Quận 7 cũ, dài khoảng 2,16 km. Chưa khởi công, dự kiến hoàn thành cuối năm 2028.",
+   "at": [
+    106.7272,
+    10.761
+   ],
+   "sources": [
+    {
+     "label": "Thanh Niên, Dec 2026",
+     "url": "https://thanhnien.vn/thu-thiem-30-nam-quy-hoach-va-tam-nhin-100-nam-18526120315103955.htm"
+    },
+    {
+     "label": "Smart Realtors, citing Báo Xây dựng and SGGP",
+     "url": "https://smartrealtors.vn/cau-thu-thiem-4/"
+    }
+   ],
+   "line": [
+    [
+     106.72665,
+     10.7649
+    ],
+    [
+     106.7271,
+     10.7625
+    ],
+    [
+     106.7274,
+     10.76
+    ],
+    [
+     106.7273,
+     10.7575
+    ]
+   ],
+   "kind": "bridge",
+   "approx": 1
+  },
+  {
+   "id": "metro2",
+   "name_en": "Metro Line 2, Bến Thành to Thủ Thiêm",
+   "name_vi": "Metro số 2, Bến Thành – Thủ Thiêm",
+   "status": "building",
+   "date": "2030",
+   "text_en": "About 6 km underground with six new stations. Work started in April 2026 and opening is targeted for 2030.",
+   "text_vi": "Khoảng 6 km đi ngầm với sáu ga mới. Khởi công tháng 4/2026, dự kiến khai thác năm 2030.",
+   "at": [
+    106.7228,
+    10.7736
+   ],
+   "sources": [
+    {
+     "label": "Thanh Niên, Dec 2026",
+     "url": "https://thanhnien.vn/thu-thiem-30-nam-quy-hoach-va-tam-nhin-100-nam-18526120315103955.htm"
+    },
+    {
+     "label": "Báo Đầu tư, Dec 2026",
+     "url": "https://baodautu.vn/thu-thiem-tang-toc-quy-dat-ra-dau-gia-ha-tang-va-du-an-lon-cung-trien-khai-d749147.html"
+    },
+    {
+     "label": "Wikipedia, HCMC Metro Line 2",
+     "url": "https://en.wikipedia.org/wiki/Ho_Chi_Minh_City_Metro_Line_2"
+    }
+   ]
+  },
+  {
+   "id": "lotte",
+   "name_en": "Lotte Eco Smart City",
+   "name_vi": "Lotte Eco Smart City",
+   "status": "building",
+   "date": null,
+   "text_en": "Six lots of 7.45 ha for offices and shops. Work started on 23 October 2026. No tower heights or finish date were found.",
+   "text_vi": "Sáu lô đất 7,45 ha gồm văn phòng và thương mại. Khởi công ngày 23/10/2026. Chưa tìm thấy chiều cao tháp và ngày hoàn thành.",
+   "at": [
+    106.715,
+    10.7722
+   ],
+   "sources": [
+    {
+     "label": "Báo Đầu tư, 23 Oct 2026",
+     "url": "https://baodautu.vn/du-an-60000-ty-dong-cua-lotte-va-phat-dat-duoc-khoi-cong-xay-dung-d729429.html"
+    },
+    {
+     "label": "Báo Đầu tư, Dec 2026",
+     "url": "https://baodautu.vn/thu-thiem-tang-toc-quy-dat-ra-dau-gia-ha-tang-va-du-an-lon-cung-trien-khai-d749147.html"
+    }
+   ],
+   "approx": 1
+  },
+  {
+   "id": "empire88",
+   "name_en": "Empire 88 tower",
+   "name_vi": "Tháp Empire 88",
+   "status": "approved",
+   "date": null,
+   "text_en": "An 88-storey tower in Empire City. The tower has not started because land paperwork is incomplete.",
+   "text_vi": "Tháp 88 tầng trong khu Empire City. Chưa khởi công do chưa đủ hồ sơ đất đai.",
+   "at": [
+    106.7117,
+    10.7694
+   ],
+   "sources": [
+    {
+     "label": "Nhà đầu tư, 6 Aug 2026",
+     "url": "https://nhadautu.vn/thap-empire-city-88-tang-se-di-ve-dau-khi-keppel-rut-lui-d106816.html"
+    }
+   ],
+   "approx": 1,
+   "floors": 88,
+   "box": [
+    44,
+    44,
+    10
+   ],
+   "height_note": 1
+  },
+  {
+   "id": "ifc99",
+   "name_en": "99-storey financial tower",
+   "name_vi": "Tháp tài chính 99 tầng",
+   "status": "proposed",
+   "date": null,
+   "text_en": "About 500 m high on lot 1.K1.8.HH (1.26 ha). A design was chosen in 2026, but the September report says the tower itself still needed approval.",
+   "text_vi": "Cao khoảng 500 m trên lô 1.K1.8.HH (1,26 ha). Đã chọn phương án kiến trúc năm 2026; theo bài báo tháng 9, dự án vẫn chờ chấp thuận.",
+   "at": [
+    106.71686,
+    10.77656
+   ],
+   "sources": [
+    {
+     "label": "Thương hiệu & Công luận, 2 Sep 2026",
+     "url": "https://thuonghieucongluan.com.vn/thu-thiem-sap-co-thap-tai-chinh-99-tang-phuong-an-kien-truc-hon-1-000-ty-dong-duoc-chon-a332675.html"
+    },
+    {
+     "label": "Znews, 16 Apr 2026",
+     "url": "https://znews.vn/ha-tang-ty-usd-o-khu-vuc-xay-trung-tam-hanh-chinh-moi-cua-tphcm-post1643194.html"
+    }
+   ],
+   "approx": 1,
+   "floors": 99,
+   "height": 500,
+   "box": [
+    56,
+    56,
+    25
+   ]
+  },
+  {
+   "id": "lot112",
+   "name_en": "Lot 1-12, services",
+   "name_vi": "Lô 1-12, dịch vụ đô thị",
+   "status": "approved",
+   "date": null,
+   "text_en": "A 3.2 ha service lot limited to 20 floors and 80 m, listed for auction in 2026.",
+   "text_vi": "Lô đất dịch vụ 3,2 ha, tối đa 20 tầng và 80 m, đưa ra đấu giá năm 2026.",
+   "at": [
+    106.71494,
+    10.78007
+   ],
+   "sources": [
+    {
+     "label": "Znews, lots for auction",
+     "url": "https://znews.vn/can-canh-5-lo-dat-vang-o-thu-thiem-sap-duoc-dau-gia-post1678496.html"
+    }
+   ],
+   "floors": 20,
+   "height": 80
+  },
+  {
+   "id": "lots3",
+   "name_en": "Four auctioned lots in zone 3",
+   "name_vi": "Bốn lô đấu giá tại khu số 3",
+   "status": "approved",
+   "date": null,
+   "text_en": "Lots 3-5 (6 floors), 3-8 and 3-9 (10 floors) and 3-12 (25 floors, 100 m). The auction was set for 27 November 2026. Exact lot outlines are not drawn.",
+   "text_vi": "Lô 3-5 (6 tầng), 3-8 và 3-9 (10 tầng), 3-12 (25 tầng, 100 m). Lịch đấu giá ngày 27/11/2026. Chưa vẽ ranh chính xác từng lô.",
+   "at": [
+    106.7192,
+    10.78
+   ],
+   "sources": [
+    {
+     "label": "Znews, auction day",
+     "url": "https://znews.vn/hom-nay-dau-gia-truc-tuyen-4-lo-dat-vang-o-thu-thiem-post1699231.html"
+    }
+   ],
+   "approx": 1
+  },
+  {
+   "id": "bridge3",
+   "name_en": "Thủ Thiêm 3 bridge",
+   "name_vi": "Cầu Thủ Thiêm 3",
+   "status": "planned",
+   "date": null,
+   "text_en": "Link to the former District 4. It is in the plan, but no reliable start or finish date was found.",
+   "text_vi": "Nối sang Quận 4 cũ. Có trong quy hoạch nhưng chưa có mốc thời gian đáng tin cậy.",
+   "at": [
+    106.7139,
+    10.7617
+   ],
+   "sources": [
+    {
+     "label": "Thanh Niên, Dec 2026",
+     "url": "https://thanhnien.vn/thu-thiem-30-nam-quy-hoach-va-tam-nhin-100-nam-18526120315103955.htm"
+    }
+   ],
+   "line": [
+    [
+     106.716,
+     10.7646
+    ],
+    [
+     106.7143,
+     10.7622
+    ],
+    [
+     106.7126,
+     10.7598
+    ]
+   ],
+   "kind": "bridge",
+   "approx": 1
+  },
+  {
+   "id": "station",
+   "name_en": "Thủ Thiêm station area",
+   "name_vi": "Khu vực ga Thủ Thiêm",
+   "status": "draft",
+   "date": null,
+   "text_en": "A 246 ha plan around the future rail hub, with buildings up to 90 floors. Public consultation was under way in December 2026, so it is not approved.",
+   "text_vi": "Quy hoạch 246 ha quanh đầu mối đường sắt, công trình cao tối đa 90 tầng. Đang lấy ý kiến cộng đồng tháng 12/2026, chưa được duyệt.",
+   "at": [
+    106.7449,
+    10.7866
+   ],
+   "sources": [
+    {
+     "label": "Vinhome.com.vn, 8 Dec 2026",
+     "url": "https://vinhome.com.vn/news/quy-hoach-1-2000-tod-ga-thu-thiem/"
+    }
+   ],
+   "circle": 1000
+  }
+ ],
+ "stations": [
+  {
+   "name": "Tố Hữu",
+   "at": [
+    106.7167,
+    10.77195
+   ]
+  },
+  {
+   "name": "Cung Thiếu nhi",
+   "at": [
+    106.7226,
+    10.7734
+   ]
+  },
+  {
+   "name": "Bệnh viện Quốc tế",
+   "at": [
+    106.728,
+    10.7759
+   ]
+  },
+  {
+   "name": "Bình Khánh",
+   "at": [
+    106.7365,
+    10.7803
+   ]
+  },
+  {
+   "name": "Thủ Thiêm",
+   "at": [
+    106.7449,
+    10.7866
+   ]
+  }
+ ],
+ "keep_open": [
+  [
+   106.71317,
+   10.78113
+  ],
+  [
+   106.71013,
+   10.7767
+  ],
+  [
+   106.70972,
+   10.77264
+  ],
+  [
+   106.71709,
+   10.78254
+  ],
+  [
+   106.72041,
+   10.78461
+  ],
+  [
+   106.71149,
+   10.76746
+  ],
+  [
+   106.71153,
+   10.77299
+  ],
+  [
+   106.71738,
+   10.77867
+  ],
+  [
+   106.71193,
+   10.77056
+  ]
+ ]
+}

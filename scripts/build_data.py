@@ -1,0 +1,169 @@
+"""Turn the raw downloads and sources/plan.json into the files the map loads.
+Usage: build_data.py RAW_DIR HEIGHTS.npz [OUT_DIR]
+
+Every height carries its origin: osm (mapped), est (satellite estimate, 2023), none (no value, drawn at 4 m).
+Every planned volume carries its kind: project (announced) or sample (drawn from the zone limits)."""
+import json, math, sys, pathlib
+import numpy as np, shapely
+from shapely.geometry import shape, mapping, Polygon, Point, LineString, box
+from shapely.ops import unary_union
+from shapely import affinity
+from pyproj import Transformer
+
+root = pathlib.Path(__file__).resolve().parent.parent
+raw, npz = pathlib.Path(sys.argv[1]), np.load(sys.argv[2])
+out = pathlib.Path(sys.argv[3]) if len(sys.argv) > 3 else root / "data"
+plan = json.load(open(root / "sources/plan.json"))
+FLOOR = 3.6  # metres per storey where only a floor count is known
+_f = Transformer.from_crs(4326, 32648, always_xy=True); _i = Transformer.from_crs(32648, 4326, always_xy=True)
+def tr(t):
+    def f(c): x, y = t.transform(c[:, 0], c[:, 1]); return np.column_stack([x, y])
+    return lambda g: shapely.transform(g, f)
+utm, ll = tr(_f), tr(_i)
+load = lambda n: json.load(open(raw / f"{n}.geojson"))["features"]
+name = lambda p: (p.get("names") or {}).get("primary")
+polys = lambda g: [p for p in getattr(g, "geoms", [g]) if p.geom_type == "Polygon"]
+AREA = utm(box(106.7035, 10.7585, 106.7455, 10.7965))
+def feat(g, simp=.4, **p):
+    return {"type": "Feature", "properties": {k: v for k, v in p.items() if v is not None},
+            "geometry": json.loads(json.dumps(mapping(shapely.set_precision(ll(g.simplify(simp)), 1e-6))))}
+def save(n, fs):
+    (out / f"{n}.json").write_text(json.dumps({"type": "FeatureCollection", "features": fs}, ensure_ascii=False, separators=(",", ":")))
+    print(n, len(fs), (out / f"{n}.json").stat().st_size // 1024, "KB")
+
+# ---------- water, parks, roads, rail
+water = [utm(shape(f["geometry"])).buffer(0) for f in load("water") if f["geometry"]["type"].endswith("Polygon") and f["properties"]["class"] != "swimming_pool"]
+water = unary_union(water); river = max(polys(water), key=lambda g: g.area)
+save("water", [feat(g, 1) for g in polys(water.intersection(AREA)) if g.area > 200])
+save("parks", [feat(g, 1, n=name(f["properties"])) for f in load("land_use") if f["properties"]["class"] in ("park", "garden", "grass", "recreation_ground", "pitch")
+               for g in polys(utm(shape(f["geometry"])).buffer(0).intersection(AREA)) if g.area > 400])
+W = {"motorway": 8, "trunk": 8, "primary": 7, "secondary": 7, "tertiary": 6, "residential": 5, "unclassified": 5, "living_street": 4, "unknown": 4}
+rf, carve, rail = [], [], []
+for f in load("segment"):
+    p, g = f["properties"], utm(shape(f["geometry"])).intersection(AREA)
+    if g.is_empty: continue
+    if p["subtype"] == "road" and p["class"] in W:
+        rank = 1 if W[p["class"]] >= 7 else 2 if p["class"] == "tertiary" else 3
+        rf.append(feat(g, .8, r=rank, n=name(p))); carve.append(g.buffer(W[p["class"]]))
+    elif p["subtype"] == "rail":
+        n = name(p) or ""
+        k = "m2" if "Bến Thành - Thủ Thiêm" in n else "m1" if p["class"] == "subway" else None
+        if k: rail.append(feat(g, 1, k=k))
+save("roads", rf); save("rail", rail); roads = unary_union(carve)
+
+# ---------- plan zones, cut to the river bank, no overlaps
+zones, used = {}, Polygon()
+for z in plan["zones"]:
+    g = utm(Polygon(z["outline"])).buffer(0).difference(river if z["id"] != "lake" else Polygon()).difference(used)
+    g = max(polys(g), key=lambda q: q.area); used = used.union(g); zones[z["id"]] = g
+info = {z["id"]: z for z in plan["zones"]}
+save("zones", [feat(g, 1, id=k, **{a: info[k][a] for a in ("name_en", "name_vi", "residents", "workers", "far", "max_floors")}) for k, g in zones.items()])
+print("traced zones", round(used.area / 1e4), "ha of", plan["plan"]["area_ha"])
+
+# ---------- today's buildings
+a, x0, y1 = npz["a"], float(npz["x0"]), float(npz["y1"])
+def estimate(g):
+    bx = g.bounds; c0, c1 = int((bx[0] - x0) * 2), int((bx[2] - x0) * 2) + 1; r0, r1 = int((y1 - bx[3]) * 2), int((y1 - bx[1]) * 2) + 1
+    if c0 < 0 or r0 < 0 or c1 > a.shape[2] or r1 > a.shape[1]: return None
+    X, Y = np.meshgrid(x0 + (np.arange(c0, c1) + .5) / 2, y1 - (np.arange(r0, r1) + .5) / 2)
+    m = shapely.contains_xy(g, X, Y) & (a[2, r0:r1, c0:c1] > .4)
+    return float(np.percentile(a[1, r0:r1, c0:c1][m], 80)) if m.sum() >= 12 else None
+today = []
+for f in load("building"):
+    p, g = f["properties"], utm(shape(f["geometry"])).buffer(0)
+    if not AREA.contains(g.centroid) or p.get("is_underground"): continue
+    inside = used.contains(g.centroid)
+    if g.area < (20 if inside else 45): continue
+    h, s, fl = p.get("height"), "osm", p.get("num_floors")
+    if not h and fl: h = fl * FLOOR
+    if not h: h, s = estimate(g), "est"
+    if not h or h < 2: h, s = 4, "none"
+    today.append(dict(g=g, h=round(min(h, 480), 1), s=s, n=name(p), f=fl, inside=inside))
+ext = [b for b in today if b["inside"]]
+tree = shapely.STRtree([b["g"] for b in ext])
+
+# ---------- tomorrow: announced projects, then sample volumes on empty blocks
+future, sites, open_space = [], [], []
+P = {p["id"]: p for p in plan["projects"]}
+at = lambda p: utm(Point(p["at"]))
+lakearea = zones["lake"]
+def block_at(blocks, pt): return next((b for b in blocks if b[1].contains(pt)), None)
+blocks = []
+for k, z in zones.items():
+    if k in ("8", "lake"): continue
+    for g in polys(z.difference(roads).difference(water).buffer(-3).buffer(3)):
+        if g.area > 2500: blocks.append((k, g))
+keep = [utm(Point(c)) for c in plan["keep_open"]]
+def ybox(g, lo, hi):  # slice a block between two shares of its north-south extent
+    b = g.bounds; h = b[3] - b[1]; return g.intersection(box(b[0], b[1] + h * lo, b[2], b[1] + h * hi))
+b19 = block_at(blocks, at(P["lotte"]))[1]; b21 = block_at(blocks, utm(Point(106.71153, 10.77299)))[1]; b22 = block_at(blocks, utm(Point(106.70972, 10.77264)))[1]
+sq = ybox(b19, .5, 1); y0s, y1s = sq.bounds[1], sq.bounds[3]
+strip = box(b22.bounds[0], y0s + 50, b19.bounds[2], y1s - 25)
+for g in (sq, b21.intersection(strip), b22.intersection(strip)):
+    for q in polys(g): open_space.append(feat(q, 1, k="square", id="square"))
+lotte = ybox(b19, 0, .48); sites.append(lotte)
+lake = lakearea.buffer(-25); c = utm(Point(106.7203, 10.7748)); lo, hi = 0, 1
+for _ in range(30):  # shrink the site outline around its centre to the published 12 ha
+    m = (lo + hi) / 2; t = affinity.scale(lakearea, m, m, origin=c).intersection(lake); lo, hi = (m, hi) if t.area < 120000 else (lo, m)
+lakeg = max(polys(t.buffer(-20).buffer(40).buffer(-20)), key=lambda q: q.area)
+open_space += [feat(lakearea.difference(roads), 1, k="park"), feat(zones["8"], 1, k="wetland"), feat(lakeg, 2, k="lake")]
+for c in keep:
+    b = block_at(blocks, c)
+    if b and not b[1].equals(b21): open_space.append(feat(b[1], 1, k="park"))
+def slab(pt, w, d, deg): return affinity.translate(affinity.rotate(box(-w / 2, -d / 2, w / 2, d / 2), deg), pt.x, pt.y)
+def add(g, h, base=0, **p): future.append(feat(g, .2, h=round(h, 1), b=round(base, 1) or None, **p))
+for p in plan["projects"]:
+    if "box" in p:
+        g = slab(at(p), *p["box"]); H = p.get("height") or p["floors"] * FLOOR
+        if p["id"] == "ifc99":
+            for i, s in enumerate((1, .88, .74, .56)): add(affinity.scale(g, s, s), H * (.35, .65, .88, 1)[i], H * (0, .35, .65, .88)[i], k="project", id=p["id"])
+        else: add(g, H, k="project", id=p["id"])
+        sites.append(g.buffer(12))
+def cells(g):
+    """Cut a very large empty block into roughly 110 m plots so that one sample base does not cover hectares."""
+    if g.area < 22000: return [g]
+    r = g.minimum_rotated_rectangle; cs = list(r.exterior.coords); ang = math.degrees(math.atan2(cs[1][1] - cs[0][1], cs[1][0] - cs[0][0]))
+    q = affinity.rotate(g, -ang, origin=r.centroid); b = q.bounds; nx, ny = max(1, round((b[2] - b[0]) / 110)), max(1, round((b[3] - b[1]) / 110)); w, h = (b[2] - b[0]) / nx, (b[3] - b[1]) / ny
+    cut = [q.intersection(box(b[0] + i * w + 5, b[1] + j * h + 5, b[0] + (i + 1) * w - 5, b[1] + (j + 1) * h - 5)) for i in range(nx) for j in range(ny)]
+    return [affinity.rotate(o, ang, origin=r.centroid) for c in cut for o in polys(c) if o.area > 3500]
+def volumes(g, far, cap, target=.72, **p):
+    """A four-storey base plus as few towers as the zone cap allows, sized to the zone's average floor-area ratio."""
+    base = g.buffer(-7); base = max(polys(base), key=lambda q: q.area, default=None)
+    if base is None or base.area < 700: return
+    gfa = far * g.area; low = min(4, gfa / (base.area * .8)); base = affinity.scale(base, .9, .9)
+    add(base, low * FLOOR, **p); rest = gfa - low * base.area
+    if rest < 1500 or cap <= 6: return
+    fp = 1150; n = max(1, math.ceil(rest / (fp * cap * target))); floors = min(cap, 4 + rest / (n * fp))
+    r = g.minimum_rotated_rectangle; cs = list(r.exterior.coords); e = [(math.dist(cs[i], cs[i + 1]), i) for i in (0, 1)]; L, i = max(e); S = min(e)[0]
+    ang = math.degrees(math.atan2(cs[i + 1][1] - cs[i][1], cs[i + 1][0] - cs[i][0])); cx, cy = r.centroid.x, r.centroid.y
+    rows = 1 if S < 95 or n < 3 else max(1, min(round(S / 75), round(math.sqrt(n * S / L)))); cols = math.ceil(n / rows); put = 0; ux, uy = math.cos(math.radians(ang)), math.sin(math.radians(ang))
+    for a_ in range(rows):
+        for b_ in range(cols):
+            if put == n: break
+            u, v = ((b_ + .5) / cols - .5) * L * .86, ((a_ + .5) / rows - .5) * S * .86
+            t = slab(Point(cx + u * ux - v * uy, cy + u * uy + v * ux), 36, 32, ang).intersection(base)
+            if t.area > 600: add(t, floors * FLOOR, low * FLOOR, **p)
+            put += 1
+for c in cells(lotte): volumes(c, info["2a"]["far"], info["2a"]["max_floors"], k="sample", z="2a", id="lotte")
+blk12 = block_at(blocks, at(P["lot112"]))[1]; volumes(blk12, 3.5, 20, 1, k="project", id="lot112"); sites.append(blk12)
+filled = 0
+for k, g in blocks:
+    if any(g.contains(c) for c in keep) or g is b19 or g is blk12: continue
+    if k in ("2b",) and g.contains(at(P["empire88"])): continue
+    if g.contains(at(P["ifc99"])): sites.append(g); continue
+    if g.area < 4000 or g.area > 80000 or 4 * math.pi * g.area / g.length ** 2 < .32: continue
+    cover = sum(ext[i]["g"].intersection(g).area for i in tree.query(g, "intersects")) / g.area
+    if cover > .08: continue  # already built or lived in: leave as it is today
+    for c in cells(g): volumes(c, info[k]["far"], 50 if k == "2b" else info[k]["max_floors"], k="sample", z=k)  # 86 floors is for the tower only
+    sites.append(g); filled += 1
+print("sample blocks", filled)
+gone = unary_union(sites + [shapely.union_all([utm(shape(f["geometry"])) for f in open_space if f["properties"]["k"] in ("square", "lake")])])
+shapely.prepare(gone)
+save("buildings", [feat(b["g"], .3, h=b["h"], s=b["s"], n=b["n"], f=b["f"], t=1 if b["inside"] else None, x=1 if b["inside"] and gone.contains(b["g"].centroid) else None) for b in today])
+save("future", future); save("open", open_space)
+lines = [feat(utm(LineString(p["line"])), .1, k="bridge", id=p["id"], s=p["status"]) for p in plan["projects"] if "line" in p]
+lines += [feat(LineString(utm(Point(p["at"])).buffer(p["circle"], 48).exterior.coords), .5, k="limit", id=p["id"]) for p in plan["projects"] if "circle" in p]
+save("lines", lines)
+(out / "plan.json").write_text(json.dumps({"checked": plan["checked"], "plan": plan["plan"], "stations": plan["stations"],
+    "projects": [{k: v for k, v in p.items() if k not in ("line", "box", "circle", "kind")} for p in plan["projects"]]}, ensure_ascii=False, separators=(",", ":")))
+import collections; c = collections.Counter(b["s"] for b in ext); print("heights inside:", dict(c), "all:", dict(collections.Counter(b["s"] for b in today)))
