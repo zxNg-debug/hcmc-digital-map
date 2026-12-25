@@ -23,6 +23,10 @@ Then open http://localhost:8000.
 | Red | Announced project with a cited source |
 | Translucent zone colour | Sample volume drawn from the zone's average floor-area ratio and floor limit. It is not a real design |
 
+The year slider sets the planned side to now, 2027, 2028, 2030 or the full plan. A project turns red at the end of its target year (`date` in `sources/plan.json`), and until then a project under construction is pale red. Projects without a date and sample volumes appear only in the full plan. No project has a target date after 2030, so there are no later stops. The central lake and its park are shown from 2027, an assumption based on the May 2027 infrastructure target.
+
+Search covers streets, landmarks, projects, metro stations, zones and named buildings, with or without Vietnamese accents.
+
 Blocks that are already built on or lived in (over 8% covered) get no sample volume.
 
 ## Files

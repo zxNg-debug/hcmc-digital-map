@@ -128,7 +128,7 @@ lake = lakearea.buffer(-25); c = utm(Point(106.7203, 10.7748)); lo, hi = 0, 1
 for _ in range(30):  # shrink the site outline around its centre to the published 12 ha
     m = (lo + hi) / 2; t = affinity.scale(lakearea, m, m, origin=c).intersection(lake); lo, hi = (m, hi) if t.area < 120000 else (lo, m)
 lakeg = max(polys(t.buffer(-20).buffer(40).buffer(-20)), key=lambda q: q.area)
-open_space += [feat(lakearea.difference(roads), 1, k="park"), feat(zones["8"], 1, k="wetland"), feat(lakeg, 2, k="lake")]
+open_space += [feat(lakearea.difference(roads), 1, k="park", due=2027), feat(zones["8"], 1, k="wetland"), feat(lakeg, 2, k="lake", due=2027)]
 for c in keep:
     b = block_at(blocks, c)
     if b and not b[1].equals(b21): open_space.append(feat(b[1], 1, k="park"))

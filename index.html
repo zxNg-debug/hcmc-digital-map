@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Thủ Thiêm today and planned</title>
-<meta name="claude:search" content="Interactive 2D and 3D map of Thủ Thiêm in Ho Chi Minh City. Drag a divider to compare today's buildings with the planned future, tap a zone, building or project for its limits, dates and sources, and switch between English and Vietnamese. Pale street map with coloured planning zones; also an urban planning viewer or before-and-after swipe map.">
+<meta name="claude:search" content="Interactive 2D and 3D map of Thủ Thiêm in Ho Chi Minh City. Drag a divider to compare today's buildings with the planned future, move a year slider to see what is due by then, search for a street, landmark, station or project, tap a zone, building or project for its limits, dates and sources, and switch between English and Vietnamese. Pale street map with coloured planning zones; also an urban planning viewer or before-and-after swipe map.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/maplibre-gl@5.24.1/dist/maplibre-gl.css" integrity="sha384-uTttxo/aOKbdE5RlD/SPzSDoDmNvGlUYPjONi2MN/b7c9HPSvW07OIuyP7uL6jxK" crossorigin="anonymous">
@@ -26,10 +26,21 @@
     <div id="b" class="map"></div>
     <div id="bar" role="slider" tabindex="0" aria-label="Compare today and planned" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50"><i></i></div>
     <b class="tag l" data-t="now">Today</b><b class="tag r" data-t="plan">Planned</b>
+    <div id="foot">
+    <div id="time" hidden>
+      <input type="range" id="year" min="0" max="4" step="1" value="4" data-a="year">
+      <div id="ticks"></div>
+      <p id="count" role="status"></p>
+    </div>
     <p id="credit">© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>, <a href="https://overturemaps.org">Overture</a>, Microsoft, <a href="https://sites.research.google/gr/open-buildings/temporal/">Google Open Buildings</a></p>
+    </div>
     <p id="load" role="status"><span data-t="loading">Loading the map</span> <span id="pct"></span></p>
   </section>
-  <aside id="side" aria-live="polite"></aside>
+  <aside>
+    <div id="find"><input type="search" id="q" data-a="find" disabled autocomplete="off" spellcheck="false" role="combobox" aria-expanded="false" aria-controls="hits" aria-autocomplete="list"></div>
+    <ul id="hits" role="listbox" data-a="results" hidden></ul>
+    <div id="side" aria-live="polite"></div>
+  </aside>
 </main>
 <script src="https://cdn.jsdelivr.net/npm/maplibre-gl@5.24.1/dist/maplibre-gl.js" integrity="sha384-nXMl9YiLoSG5KBPTFgvxVuIqQQcqIvo0bFrvoEaGJC6r7IibIzF1S36Zbf/sKBtL" crossorigin="anonymous"></script>
 <script src="app.js"></script>

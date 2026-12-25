@@ -3,7 +3,9 @@
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const T = {
  en: { title: "Thủ Thiêm today and planned", now: "Today", both: "Compare", plan: "Planned", loading: "Loading the map", failed: "The map could not load. Reload the page to try again.",
-  intro: "Drag the divider to compare. Tap a zone, building or project for its details.", residents: "planned residents", workers: "planned workers", area: "hectares",
+  intro: "Drag the divider to compare, and move the year slider to see what is due by then. Tap a zone, building or project for its details.", residents: "planned residents", workers: "planned workers", area: "hectares",
+  year: "Year shown on the planned side", full: "Full plan", y0: "Now", by: "End of", sites: "Under way now", count: (d, u) => `${d} finished, ${u} being built (target dates)`, countFull: "All projects, with or without a date", k4: "Under construction in the year shown",
+  find: "Search a street, landmark or project", results: "Search results", nohit: "Nothing found on this map. Try a shorter name.", street: "Street", near: "near", landmark: "Landmark", project: "Project", station: "Station",
   key: "What is certain", k1: "Standing today", k2: "Announced project. Its position can be approximate.", k3: "Sample volume. Drawn from the zone's average density and height limit, not a real design.", showSample: "Show sample volumes",
   projects: "Projects by date", nodate: "No date", all: "Back to the list", lms: "Landmarks", showLm: "Show landmarks", k0: "Landmark", source: "Sources", status: "Status", finish: "Target", opened: "Opened", floors: "Floors", height: "Height", maxf: "Maximum floors", res: "Planned residents", wrk: "Planned workers", far: "Average floor-area ratio", zone: "Zone", building: "Building", none: "None planned", stops: "Stations", stopNote: "Tap a station to find it. Station points are approximate.", off: "Outside this map",
   s: { open: "Open", building: "Under construction", approved: "Allowed by plan, not started", planned: "Planned, not started", proposed: "Proposed, not approved", draft: "Draft in consultation" },
@@ -13,7 +15,9 @@ const T = {
   h: { pub: "Published height", osm: "Height from OpenStreetMap", est: "Height estimated from 2023 satellite data", none: "Height unknown, drawn at 4 m" }, sampleT: "Sample volume", sampleP: "This shows how much building the zone's average limits would allow here. No design for this block is shown.",
   about: "About the data", aboutP: "Buildings, roads and water come from Overture Maps and OpenStreetMap (Dec 2026). Missing heights are estimated from Google Open Buildings 2.5D (2023). Zones were traced by hand. This is not an official planning document.", checked: "Plan sources checked", central: "Central lake" },
  vi: { title: "Thủ Thiêm hôm nay và quy hoạch", now: "Hiện trạng", both: "So sánh", plan: "Quy hoạch", loading: "Đang tải bản đồ", failed: "Không tải được bản đồ. Hãy tải lại trang.",
-  intro: "Kéo thanh chia để so sánh. Chạm vào khu, tòa nhà hoặc dự án để xem chi tiết.", residents: "dân cư dự kiến", workers: "người làm việc dự kiến", area: "hecta",
+  intro: "Kéo thanh chia để so sánh, và kéo thanh năm để xem dự án nào xong khi đó. Chạm vào khu, tòa nhà hoặc dự án để xem chi tiết.", residents: "dân cư dự kiến", workers: "người làm việc dự kiến", area: "hecta",
+  year: "Năm hiển thị ở phía quy hoạch", full: "Toàn bộ", y0: "Nay", by: "Cuối năm", sites: "Đang thi công", count: (d, u) => `${d} xong, ${u} đang xây (mốc dự kiến)`, countFull: "Mọi dự án, kể cả chưa rõ thời gian", k4: "Đang xây dựng ở năm được chọn",
+  find: "Tìm đường, địa danh hoặc dự án", results: "Kết quả tìm kiếm", nohit: "Không tìm thấy trên bản đồ này. Hãy thử tên ngắn hơn.", street: "Đường", near: "gần", landmark: "Địa danh", project: "Dự án", station: "Ga",
   key: "Mức độ chắc chắn", k1: "Đang có hôm nay", k2: "Dự án đã công bố. Vị trí có thể chỉ gần đúng.", k3: "Khối minh họa. Vẽ theo mật độ trung bình và giới hạn tầng của khu, không phải thiết kế thật.", showSample: "Hiện khối minh họa",
   projects: "Dự án theo thời gian", nodate: "Chưa rõ", all: "Về danh sách", lms: "Địa danh", showLm: "Hiện địa danh", k0: "Địa danh", source: "Nguồn", status: "Tình trạng", finish: "Dự kiến", opened: "Khai trương", floors: "Số tầng", height: "Chiều cao", maxf: "Số tầng tối đa", res: "Dân cư dự kiến", wrk: "Người làm việc dự kiến", far: "Hệ số sử dụng đất trung bình", zone: "Khu", building: "Công trình", none: "Không bố trí", stops: "Các ga", stopNote: "Chạm vào ga để tìm trên bản đồ. Vị trí ga chỉ gần đúng.", off: "Ngoài phạm vi bản đồ",
   s: { open: "Đang khai thác", building: "Đang xây dựng", approved: "Có trong quy hoạch, chưa khởi công", planned: "Dự kiến, chưa khởi công", proposed: "Đề xuất, chưa được duyệt", draft: "Dự thảo đang lấy ý kiến" },
@@ -23,7 +27,9 @@ const T = {
   h: { pub: "Chiều cao đã công bố", osm: "Chiều cao theo OpenStreetMap", est: "Chiều cao ước tính từ ảnh vệ tinh năm 2023", none: "Chưa rõ chiều cao, vẽ tạm 4 m" }, sampleT: "Khối minh họa", sampleP: "Khối này cho thấy lượng xây dựng mà chỉ tiêu trung bình của khu cho phép tại đây. Đây không phải thiết kế của lô đất.",
   about: "Về dữ liệu", aboutP: "Nhà, đường và mặt nước lấy từ Overture Maps và OpenStreetMap (12/2026). Chiều cao còn thiếu được ước tính từ Google Open Buildings 2.5D (2023). Ranh giới khu được vẽ tay. Đây không phải tài liệu quy hoạch chính thức.", checked: "Ngày kiểm tra nguồn quy hoạch", central: "Hồ trung tâm" } };
 const ZC = { 1: "#f08a7b", "2a": "#d96fa8", "2b": "#c58ad0", "2c": "#eeb0c8", 3: "#8f7fd1", 4: "#8ea4e0", 5: "#f2a65a", 6: "#f5cf7a", 7: "#a9b0b5", 8: "#8fc58a", lake: "#bfe0c0" };
-let lang = "en", mode = "both", dim = 3, split = .34, sel = null, D = {}, A, B, sample = true, showLm = true;
+let lang = "en", mode = "both", dim = 3, split = .34, sel = null, D = {}, A, B, sample = true, showLm = true, step = 4;
+// Stops on the year slider. No project has a target date after 2030, so the last stop is the whole plan.
+const YEARS = [2026, 2027, 2028, 2030, 9999], FULL = 9999;
 try { lang = localStorage.getItem("lang") || (/^vi/.test(navigator.language) ? "vi" : "en"); } catch { }
 const t = k => T[lang][k], nf = n => n.toLocaleString(lang === "vi" ? "vi-VN" : "en-US");
 const esc = s => String(s).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
@@ -44,10 +50,11 @@ const names = () => [[1, 13.8, 14, 17], [2, 14.8, 13, 16], [3, 15.8, 13, 15]].ma
   layout: { "symbol-placement": "line", "symbol-spacing": 320, "text-field": ["get", "n"], "text-font": ["Be Vietnam Pro", "sans-serif"], "text-size": ["interpolate", ["linear"], ["zoom"], z, a, 18, b], "text-max-angle": 40, "text-pitch-alignment": "viewport", "text-rotation-alignment": "map", "text-padding": 6 },
   paint: { "text-color": "#22343c", "text-halo-color": "#fff", "text-halo-width": 2 } })).reverse();
 // The selected project is redrawn on top of everything, on both maps. Its filters are set in light().
-const NONE = ["==", ["literal", 1], 2], RED = "#d7263d", BLUE = "#0b4f6c", GLOW = "#ffd23f";
+const NONE = ["==", ["literal", 1], 2], RED = "#d7263d", BLUE = "#0b4f6c", GLOW = "#ffd23f", SITE = "#eda3ac";
 const line = (id, source, color, width) => ({ id, type: "line", source, filter: NONE, layout: { "line-cap": "round", "line-join": "round" }, paint: { "line-color": color, "line-width": width } });
 const lcol = ["match", ["get", "l"], "m1", BLUE, RED];
 const top = all => [line("g-rail", "rail", GLOW, 14), line("g-line", "lines", GLOW, 14), line("g-open", "open", GLOW, 9),
+  line("g-hit", "hit", GLOW, 12), line("h-hit", "hit", BLUE, 4),
   line("h-rail", "rail", ["match", ["get", "k"], "m1", BLUE, RED], 6), line("h-line", "lines", RED, 6), line("h-open", "open", RED, 3), ...names(), lmLayer(3), lmLayer(2), lmLayer(1),
   { id: "stop", type: "circle", source: "stations", minzoom: 13.6, filter: all ? ["has", "l"] : ["==", ["get", "l"], "m1"], paint: { "circle-radius": 5, "circle-color": "#fff", "circle-stroke-color": lcol, "circle-stroke-width": 3 } },
   { id: "stopname", type: "symbol", source: "stations", minzoom: 14.9, filter: all ? ["has", "l"] : ["==", ["get", "l"], "m1"], layout: { "text-field": ["get", "n"], "text-font": ["Be Vietnam Pro", "sans-serif"], "text-size": 14, "text-variable-anchor": ["top", "bottom", "left", "right"], "text-radial-offset": .8, "text-justify": "auto" }, paint: { "text-color": lcol, "text-halo-color": "#fff", "text-halo-width": 2.5 } }];
@@ -62,7 +69,8 @@ const icons = () => Promise.all(Object.keys(ICON).flatMap(k => [[k, GOLD], [k + 
 const lmLayer = r => ({ id: "lm" + r, type: "symbol", source: "landmarks", minzoom: [0, 11, 14.3, 15.3][r], filter: ["==", ["get", "rank"], r],
   layout: { "visibility": "none", "icon-image": ["get", "icon"], "icon-allow-overlap": r === 1, "text-field": ["get", "name_" + lang], "text-font": ["Be Vietnam Pro", "sans-serif"], "text-size": 13, "text-variable-anchor": ["left", "right", "top", "bottom"], "text-radial-offset": 1.35, "text-justify": "auto", "text-optional": true, "text-max-width": 9 },
   paint: { "text-color": GOLD, "text-halo-color": "#fff", "text-halo-width": 2.5 } });
-const src = l => ({ version: 8, sources: Object.fromEntries(FILES.filter(f => f !== "plan").map(f => [f, fc(f)])), light: { anchor: "map", position: [1.3, 210, 40], intensity: .35 }, layers: l });
+const EMPTY = { type: "FeatureCollection", features: [] };
+const src = l => ({ version: 8, sources: Object.fromEntries(FILES.filter(f => f !== "plan").map(f => [f, fc(f)]).concat([["hit", { type: "geojson", data: EMPTY }]])), light: { anchor: "map", position: [1.3, 210, 40], intensity: .35 }, layers: l });
 const nowStyle = () => src([...base(), poly("water", "water", "#9cc9dc"), ...roads(), rail(0),
   { id: "area", type: "line", source: "zones", paint: { "line-color": "#0b4f6c", "line-width": 1, "line-opacity": .35 } },
   ...block("bld", "buildings", ["case", ["has", "l"], "#e0a030", ["has", "t"], "#c9b8a3", "#dcd8d0"], ["has", "h"], .95), ...top(false)]);
@@ -73,7 +81,7 @@ const planStyle = () => src([...base(), poly("zones", "zones", zcol, { op: .5 })
   { id: "bridge", type: "line", source: "lines", filter: ["==", ["get", "k"], "bridge"], paint: { "line-color": "#d7263d", "line-width": 6 } },
   ...block("bld", "buildings", ["case", ["has", "l"], "#e0a030", ["has", "t"], "#c9b8a3", "#dcd8d0"], ["!", ["has", "x"]], .95),
   ...block("smp", "future", ["match", ["get", "z"], ...Object.entries(ZC).flat(), "#ccc"], ["==", ["get", "k"], "sample"], .5),
-  ...block("prj", "future", "#d7263d", ["==", ["get", "k"], "project"], .95), ...top(true)]);
+  ...block("site", "future", SITE, NONE, .9), ...block("prj", "future", "#d7263d", ["==", ["get", "k"], "project"], .95), ...top(true)]);
 
 // ---- panel
 const when = d => { if (!d) return t("nodate"); const [y, m] = d.split("-"); return m ? `${m}/${y}` : y; };
@@ -87,7 +95,7 @@ function panel() {
     const P = [...D.plan.projects].sort((a, b) => (a.date || "9") < (b.date || "9") ? -1 : 1), q = D.plan.plan;
     h = `<p>${t("intro")}</p><div class="big"><div><b>${nf(q.area_ha)}</b><span>${t("area")}</span></div><div><b>${nf(q.residents)}</b><span>${t("residents")}</span></div><div><b>${nf(q.workers)}</b><span>${t("workers")}</span></div></div>
     <p class="mute"><a href="${esc(q.url)}">${esc(law(q))}</a></p>
-    <h3>${t("key")}</h3><ul class="key"><li><i style="background:#e0a030"></i>${t("k0")}</li><li><i style="background:#c9b8a3"></i>${t("k1")}</li><li><i style="background:#d7263d"></i>${t("k2")}</li><li><i style="background:#8f7fd188;outline:1px solid #8f7fd1"></i>${t("k3")}</li></ul>
+    <h3>${t("key")}</h3><ul class="key"><li><i style="background:#e0a030"></i>${t("k0")}</li><li><i style="background:#c9b8a3"></i>${t("k1")}</li><li><i style="background:#d7263d"></i>${t("k2")}</li><li><i style="background:${SITE}"></i>${t("k4")}</li><li><i style="background:#8f7fd188;outline:1px solid #8f7fd1"></i>${t("k3")}</li></ul>
     <label class="chk"><input type="checkbox" id="smp" ${sample ? "checked" : ""}>${t("showSample")}</label><br><label class="chk"><input type="checkbox" id="slm" ${showLm ? "checked" : ""}>${t("showLm")}</label>
     <h3>${t("projects")}</h3><ul class="pr">${P.map(p => `<li><button data-p="${p.id}"><time>${when(p.date)}</time><span><b>${esc(pname(p))}</b><small>${t("s")[p.status]}</small></span></button></li>`).join("")}</ul>
     <h3>${t("lms")}</h3><ul class="lms">${D.landmarks.features.map(f => f.properties).sort((a, b) => a["name_" + lang].localeCompare(b["name_" + lang], "vi")).map(l => `<li><button data-l="${l.id}">${svg(l.icon, GOLD, 28)}<span>${esc(l["name_" + lang])}</span></button></li>`).join("")}</ul>
@@ -100,6 +108,7 @@ function panel() {
   } else if (sel.z) {
     const z = sel.z; h = back + `<h2>${z.id === "lake" ? "" : t("zone") + " " + z.id + ": "}${esc(z["name_" + lang])}</h2>` + (z.max_floors ? `<dl>${row("maxf", z.max_floors)}${row("far", nf(z.far))}${row("res", z.residents ? nf(z.residents) : t("none"))}${row("wrk", nf(z.workers))}</dl>${/^2/.test(z.id) ? `<p>${t("z2")}</p>` : ""}<p class="note">${t("zoneNote")}</p><h3>${t("source")}</h3><p><a href="${esc(D.plan.plan.url)}">${esc(law(D.plan.plan))}</a></p>` : `<p>${t("lakeNote")}</p>`);
   } else if (sel.s) h = back + `<h2>${t("sampleT")}</h2><p>${t("sampleP")}</p><dl>${row("zone", sel.s.z)}${row("height", "~" + Math.round(sel.s.h) + " m")}</dl><p class="note">${t("k3")}</p>`;
+  else if (sel.r) h = back + `<h2>${esc(sel.r.n)}</h2><p>${t("street")}, ${t("near")} ${esc(nearest(sel.r.at))}</p>`;
   else { const b = sel.b; h = back + `<h2>${esc(b.n || t("building"))}</h2><dl>${row("height", (b.s === "osm" ? "" : "~") + Math.round(b.h) + " m")}${row("floors", b.f)}</dl><p class="note">${t("h")[b.s]}</p>`; }
   s.innerHTML = h; s.scrollTop = 0;
 }
@@ -118,7 +127,8 @@ function light() {
     m.setLayoutProperty("lm" + r, "visibility", showLm && !key ? "visible" : "none"); m.setLayoutProperty("lm" + r, "text-field", ["get", "name_" + lang]);
     m.setLayoutProperty("lm" + r, "icon-image", ["case", ["==", ["get", "id"], L], ["concat", ["get", "icon"], "-on"], ["get", "icon"]]); m.setLayoutProperty("lm" + r, "icon-size", ["case", ["==", ["get", "id"], L], 1.4, 1]);
   }
-  B.setPaintProperty("zones", "fill-opacity", p ? .22 : .5);
+  for (const m of [A, B]) { m.getSource("hit").setData(sel && sel.hit || EMPTY); for (const l of ["g-hit", "h-hit"]) m.setFilter(l, sel && sel.hit ? null : NONE); }
+  B.setPaintProperty("zones", "fill-opacity", p ? .22 : YEARS[step] < FULL ? .28 : .5);
   for (const d of [2, 3]) { const t = d === 2 ? "fill" : "fill-extrusion"; B.setPaintProperty("smp" + d, t + "-opacity", !p ? .5 : id === "lotte" ? .4 : .12); B.setPaintProperty("prj" + d, t + "-color", p ? ["case", ["==", ["get", "id"], id], RED, "#e3b3b8"] : RED); }
   $("#stage").classList.toggle("metro", !!key);
   $$(".pin").forEach(e => { e.classList.toggle("on", e.dataset.id === id); e.classList.toggle("dim", !!p && e.dataset.id !== id); });
@@ -126,9 +136,11 @@ function light() {
 const calm = () => matchMedia("(prefers-reduced-motion:reduce)").matches;
 function frame(p) { // bring a line or outline fully into view
   const src = p.line_key ? D.rail.features.filter(f => f.properties.k === p.line_key) : [...D.lines.features, ...D.open.features].filter(f => f.properties.id === p.id);
-  if (!src.length) return false;
-  const b = new maplibregl.LngLatBounds(); src.forEach(f => f.geometry.coordinates.flat(9).forEach((v, i, a) => i % 2 || b.extend([v, a[i + 1]])));
-  A.fitBounds(b, { padding: Math.min(70, $("#stage").clientWidth / 8), pitch: A.getPitch(), bearing: A.getBearing(), maxZoom: 16, duration: calm() ? 0 : 1200 }); return true;
+  return src.length > 0 && fit(src);
+}
+function fit(src) {
+  const q = Math.min(70, $("#stage").clientWidth / 8), b = new maplibregl.LngLatBounds(); src.forEach(f => f.geometry.coordinates.flat(9).forEach((v, i, a) => i % 2 || b.extend([v, a[i + 1]])));
+  A.fitBounds(b, { padding: { top: q, left: q, right: q, bottom: q + $("#foot").offsetHeight }, pitch: A.getPitch(), bearing: A.getBearing(), maxZoom: 16, duration: calm() ? 0 : 1200 }); return true;
 }
 function goStop(n) {
   const s = D.plan.stations[sel.p.line_key].find(x => x.name === n); if (!s || !s.at) return;
@@ -143,15 +155,85 @@ const pick = v => { sel = v; panel(); light(); };
 function pickP(id, stop) {
   const p = D.plan.projects.find(x => x.id === id); if (!p) return;
   if (mode === "now" && p.status !== "open") set("mode", "plan");
+  if (!shown(p)) year(YEARS.findIndex(y => due(p) <= y));
   pick({ p });
   if (stop) goStop(stop); else if (!frame(p)) A.flyTo({ center: p.at, zoom: Math.max(A.getZoom(), 15.4), duration: calm() ? 0 : 1200 });
 }
 $("#side").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; b.id === "back" ? pick(null) : b.dataset.l ? pickL(b.dataset.l, true) : b.dataset.s ? goStop(b.dataset.s) : pickP(b.dataset.p); });
 $("#side").addEventListener("change", e => { if (e.target.id === "slm") { showLm = e.target.checked; light(); } if (e.target.id === "smp") { sample = e.target.checked; layers(); } });
 
+// ---- year slider
+const due = p => p.status === "open" ? 0 : p.date ? +p.date.slice(0, 4) : FULL;
+const shown = p => due(p) <= YEARS[step] || p.status === "building";
+function time() {
+  const Y = YEARS[step], P = D.plan.projects, ids = f => ["in", ["get", "id"], ["literal", P.filter(f).map(p => p.id)]];
+  const done = ids(p => due(p) <= Y), going = ids(p => due(p) > Y && p.status === "building"), project = ["==", ["get", "k"], "project"];
+  for (const d of [2, 3]) {
+    B.setFilter("bld" + d, Y === FULL ? ["!", ["has", "x"]] : null); // buildings in the way only go with undated blocks
+    B.setFilter("prj" + d, ["all", project, done]);
+    B.setFilter("site" + d, ["all", going, ["!", ["has", "b"]]]); // the ground floor of an unfinished project, drawn low and pale
+  }
+  B.setPaintProperty("site3", "fill-extrusion-height", 5);
+  B.setFilter("bridge", ["all", ["==", ["get", "k"], "bridge"], ["any", done, going]]); B.setPaintProperty("bridge", "line-color", ["case", done, RED, SITE]);
+  B.setFilter("limit", Y === FULL ? ["==", ["get", "k"], "limit"] : NONE);
+  const open = [">=", Y, ["coalesce", ["get", "due"], ["case", ["==", ["get", "k"], "square"], 2027, FULL]]];
+  B.setFilter("open", ["all", ["!=", ["get", "k"], "lake"], open]); B.setFilter("lake", ["all", ["==", ["get", "k"], "lake"], open]);
+  B.setPaintProperty("railp", "line-dasharray", Y >= 2030 ? [1] : [2, 1.4]);
+  $$(".pin").forEach(e => { const p = P.find(x => x.id === e.dataset.id); e.classList.toggle("later", !shown(p)); e.classList.toggle("going", Y < FULL && due(p) > Y); e.classList.toggle("done", Y < FULL && due(p) <= Y); });
+  const name = i => i === 0 ? t("y0") : YEARS[i] === FULL ? t("full") : String(YEARS[i]), N = P.filter(p => p.status !== "open");
+  $("#ticks").innerHTML = YEARS.map((y, i) => `<button data-i="${i}" tabindex="-1" ${i === step ? 'class="on"' : ""}>${name(i)}</button>`).join("");
+  $("#year").value = step; $("#year").setAttribute("aria-valuetext", name(step));
+  $("#count").textContent = Y === FULL ? t("countFull") : t("count")(N.filter(p => due(p) <= Y).length, N.filter(p => due(p) > Y && p.status === "building").length);
+  $(".tag.r").textContent = Y === FULL ? t("plan") : step ? `${t("by")} ${Y}` : t("sites");
+  layers();
+}
+function year(i) { step = i; time(); if (sel && (sel.p && !shown(sel.p) || sel.s && YEARS[step] < FULL)) pick(null); else light(); }
+$("#year").addEventListener("input", e => year(+e.target.value));
+$("#ticks").addEventListener("click", e => e.target.dataset.i && year(+e.target.dataset.i));
+
+// ---- search
+const fold = s => s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/đ/g, "d").replace(/[^a-z0-9]+/g, " ").trim();
+const metres = (a, b) => Math.hypot((a[0] - b[0]) * 109400, (a[1] - b[1]) * 110600);
+const nearest = at => D.plan.landmarks.reduce((m, l) => { const d = Math.min(...at.map(p => metres(p, l.at))); return d < m.d ? { d, l } : m; }, { d: 1e9 }).l["name_" + lang];
+const ring = g => g.type === "Polygon" ? g.coordinates[0] : g.coordinates.flat(2);
+let index, found = [], cur = 0;
+// The same street name can exist in several places, so pieces more than 500 m apart become separate results.
+function streets() {
+  const by = new Map(), out = [];
+  for (const f of D.names.features) { const c = f.geometry.coordinates, at = [c[0]]; for (let i = 1; i < c.length; i++) { const n = Math.ceil(metres(c[i - 1], c[i]) / 100); for (let j = 1; j <= n; j++) at.push([0, 1].map(k => c[i - 1][k] + (c[i][k] - c[i - 1][k]) * j / n)); } const n = f.properties.n; by.has(n) || by.set(n, []); by.get(n).push({ fs: [f], at }); }
+  for (const [n, parts] of by) {
+    let groups = [];
+    for (const p of parts) { const touch = groups.filter(g => g.at.some(a => p.at.some(b => metres(a, b) < 500))); groups = groups.filter(g => !touch.includes(g)); groups.push({ fs: [p, ...touch].flatMap(g => g.fs), at: [p, ...touch].flatMap(g => g.at) }); }
+    groups.forEach(g => out.push({ n, ...g }));
+  }
+  return out;
+}
+function build() {
+  const add = (k, names, label, sub, go) => index.push({ k, keys: names.filter(Boolean).map(fold), label, sub, go }); index = [];
+  const both = o => [o.name_en, o.name_vi];
+  for (const l of D.plan.landmarks) add(0, both(l), () => l["name_" + lang], () => t("landmark"), () => pickL(l.id, true));
+  for (const p of D.plan.projects) add(1, [...both(p), SHORT.en[p.id], SHORT.vi[p.id]], () => pname(p), () => `${t("project")}, ${t("s")[p.status].toLowerCase()}`, () => pickP(p.id));
+  for (const p of D.plan.projects) if (p.line_key) for (const s of D.plan.stations[p.line_key]) add(2, [s.name], () => s.name, () => `${t("station")}, ${pname(p)}${s.at ? "" : ". " + t("off")}`, () => pickP(p.id, s.at && s.name));
+  for (const f of D.zones.features) { const z = f.properties; add(3, [...both(z), "zone " + z.id, "khu " + z.id], () => z["name_" + lang], () => t("zone") + (z.id === "lake" ? "" : " " + z.id), () => { if (mode === "now") set("mode", "plan"); pick({ z, hit: f }); fit([f]); }); }
+  for (const s of streets()) add(4, [s.n], () => s.n, () => `${t("street")}, ${t("near")} ${nearest(s.at)}`, () => { pick({ r: s, hit: { type: "FeatureCollection", features: s.fs } }); fit(s.fs); });
+  for (const f of D.buildings.features) { const b = f.properties; if (b.n && !b.l) add(5, [b.n], () => b.n, () => `${t("building")}, ${t("near")} ${nearest(ring(f.geometry))}`, () => { if (mode === "plan" && b.x && YEARS[step] === FULL) set("mode", "now"); pick({ b, hit: f }); fit([f]); }); }
+}
+function search() {
+  const q = fold($("#q").value), on = q.length > 0, box = $("#hits"); if (on && !index) build();
+  const alt = q.replace(/^(duong|pho|ga) (?=.)/, "").replace(/ (street|road|st|station)$/, ""), score = k => Math.min(...[q, alt].map(s => k.startsWith(s) ? 0 : k.includes(" " + s) ? 1 : s.length > 2 && s.split(" ").every(w => (" " + k).includes(" " + w)) ? 2 : 9));
+  found = on ? index.map(e => ({ e, s: Math.min(...e.keys.map(score)) })).filter(x => x.s < 9).sort((a, b) => a.s - b.s || a.e.k - b.e.k || a.e.keys[0].length - b.e.keys[0].length).slice(0, 12).map(x => x.e) : [];
+  cur = 0; box.hidden = !on; $("#side").hidden = on; $("#q").setAttribute("aria-expanded", on);
+  box.innerHTML = found.length ? found.map((e, i) => `<li role="option" id="hit${i}" data-i="${i}"><b>${esc(e.label())}</b><small>${esc(e.sub())}</small></li>`).join("") : on ? `<li class="none" role="status">${t("nohit")}</li>` : ""; box.scrollTop = 0; mark();
+}
+function mark() { $$("#hits [role=option]").forEach((e, i) => { e.setAttribute("aria-selected", i === cur); if (i === cur) e.scrollIntoView({ block: "nearest" }); }); found.length ? $("#q").setAttribute("aria-activedescendant", "hit" + cur) : $("#q").removeAttribute("aria-activedescendant"); }
+function take(i) { const e = found[i]; if (!e) return; $("#q").value = ""; $("#q").blur(); search(); e.go(); }
+$("#q").addEventListener("input", search);
+$("#q").addEventListener("keydown", e => { const d = { ArrowDown: 1, ArrowUp: -1 }[e.key]; if (d && found.length) { cur = (cur + d + found.length) % found.length; mark(); e.preventDefault(); } if (e.key === "Enter" && !e.isComposing) take(cur); if (e.key === "Escape") { $("#q").value = ""; search(); } });
+$("#hits").addEventListener("click", e => { const l = e.target.closest("[data-i]"); if (l) take(+l.dataset.i); });
+
 // ---- controls
 function layers() {
-  for (const m of [A, B]) for (const l of m.getStyle().layers) { const k = /^(bld|smp|prj)([23])$/.exec(l.id); if (k) m.setLayoutProperty(l.id, "visibility", +k[2] === dim && (k[1] !== "smp" || sample) ? "visible" : "none"); }
+  for (const m of [A, B]) for (const l of m.getStyle().layers) { const k = /^(bld|smp|prj|site)([23])$/.exec(l.id); if (k) m.setLayoutProperty(l.id, "visibility", +k[2] === dim && (k[1] !== "smp" || sample && YEARS[step] === FULL) ? "visible" : "none"); }
 }
 function wipe() {
   const x = mode === "now" ? 1 : mode === "plan" ? 0 : split;
@@ -164,7 +246,8 @@ function set(k, v) {
   if (k === "dim") { dim = +v; layers(); A.dragRotate[dim === 3 ? "enable" : "disable"](); B.dragRotate[dim === 3 ? "enable" : "disable"](); A.easeTo({ pitch: dim === 3 ? 55 : 0, bearing: dim === 3 ? -18 : 0, duration: 600 }); }
   if (k === "lang") { lang = v; try { localStorage.setItem("lang", v); } catch { } words(); }
 }
-function words() { document.documentElement.lang = lang; $$("[data-t]").forEach(e => e.textContent = t(e.dataset.t)); if (D.plan) { panel(); marks(); } }
+function words() { document.documentElement.lang = lang; $$("[data-t]").forEach(e => e.textContent = t(e.dataset.t)); $$("[data-a]").forEach(e => e.setAttribute("aria-label", t(e.dataset.a))); $("#q").placeholder = t("find"); if (D.plan) { panel(); marks(); time(); search(); } }
+const SHORT = { en: { square: "Central square", admin: "Administrative centre", ifc99: "99-storey tower", bridge4: "Thủ Thiêm 4 bridge" }, vi: { square: "Quảng trường", admin: "Trung tâm hành chính", ifc99: "Tháp 99 tầng", bridge4: "Cầu Thủ Thiêm 4" } };
 let made = [];
 function marks() {
   made.forEach(m => m.remove()); made = [];
@@ -172,7 +255,7 @@ function marks() {
   const lab = (s, c = "lab") => { const e = document.createElement("div"); e.className = c; e.textContent = s; return e; };
   const at = { 1: [106.7125, 10.7807], "2b": [106.7118, 10.7662], "2c": [106.7160, 10.7655], 3: [106.7180, 10.7832], 4: [106.7259, 10.7814], 5: [106.7232, 10.7683], 6: [106.7305, 10.7768], 7: [106.7365, 10.7845], 8: [106.7225, 10.7628] };
   for (const f of D.zones.features) { const z = f.properties; if (at[z.id]) put(B, at[z.id], lab(`${z.id}. ${z["name_" + lang]}`, "lab minor")); }
-  const names = { en: { square: "Central square", admin: "Administrative centre", ifc99: "99-storey tower", bridge4: "Thủ Thiêm 4 bridge" }, vi: { square: "Quảng trường", admin: "Trung tâm hành chính", ifc99: "Tháp 99 tầng", bridge4: "Cầu Thủ Thiêm 4" } }[lang];
+  const names = SHORT[lang];
   for (const p of D.plan.projects) { if (p.line_key) continue; const e = document.createElement("button"); e.className = `pin ${p.status}${names[p.id] ? " main" : ""}`; e.dataset.id = p.id; e.textContent = names[p.id] || pname(p).split(",")[0]; e.addEventListener("click", v => { v.stopPropagation(); pickP(p.id); }); put(B, p.at, e, { anchor: { admin: "left", ifc99: "right", square: "top" }[p.id] || "bottom" }); }
   for (const [s, c] of [[lang === "vi" ? "Quận 1 cũ" : "Former District 1", [106.7040, 10.7752]]]) put(A, c, lab(s));
   light();
@@ -206,14 +289,14 @@ async function start() {
   A.on("click", e => { if (near(A, e)) return; const f = A.queryRenderedFeatures(e.point, { layers: [`bld${dim}`] })[0]; if (f) f.properties.l ? pickL(f.properties.l) : pick({ b: f.properties }); });
   B.on("click", e => {
     if (near(B, e)) return;
-    const f = B.queryRenderedFeatures(e.point, { layers: [`prj${dim}`, `smp${dim}`, `bld${dim}`, "open", "lake", "zones"] })[0]; if (!f) return; const q = f.properties, l = f.layer.id;
+    const f = B.queryRenderedFeatures(e.point, { layers: [`prj${dim}`, `site${dim}`, `smp${dim}`, `bld${dim}`, "open", "lake", "zones"] })[0]; if (!f) return; const q = f.properties, l = f.layer.id;
     const zone = id => pick({ z: D.zones.features.find(x => x.properties.id === id).properties });
     if (l === "lake") zone("lake"); else if (q.id && D.plan.projects.some(p => p.id === q.id)) pickP(q.id); else if (/^smp/.test(l)) pick({ s: q }); else if (/^bld/.test(l)) q.l ? pickL(q.l) : pick({ b: q });
     else { const z = B.queryRenderedFeatures(e.point, { layers: ["zones"] })[0]; if (z) zone(z.properties.id); }
   });
   for (const m of [A, B]) for (const l of ["lm1", "lm2", "lm3", "stop", "rail", "railp", "bridge"]) if (m === B || !/railp|bridge/.test(l)) { m.on("mouseenter", l, () => m.getCanvas().style.cursor = "pointer"); m.on("mouseleave", l, () => m.getCanvas().style.cursor = ""); }
   await Promise.all([A, B].map(m => m.loaded() ? 0 : new Promise(r => m.once("load", r))));
-  await icons(); layers(); wipe(); words(); $("#load").remove(); window.maps = [A, B];
+  await icons(); $("#time").hidden = false; $("#q").disabled = false; layers(); wipe(); words(); $("#load").remove(); window.maps = [A, B];
 }
 start().catch(e => { console.error(e); $("#load").textContent = t("failed"); });
 }
