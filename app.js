@@ -5,7 +5,8 @@ const T = {
  en: { title: "Thủ Thiêm today and planned", now: "Today", both: "Compare", plan: "Planned", loading: "Loading the map", failed: "The map could not load. Reload the page to try again.",
   intro: "Drag the divider to compare, and move the year slider to see what is due by then. Tap a zone, building or project for its details.", residents: "planned residents", workers: "planned workers", area: "hectares",
   year: "Year shown on the planned side", full: "Full plan", y0: "Now", by: "End of", sites: "Under way now", count: (d, u) => `${d} finished, ${u} being built (target dates)`, countFull: "All projects, with or without a date", k4: "Under construction in the year shown",
-  find: "Search a street, landmark or project", results: "Search results", nohit: "Nothing found on this map. Try a shorter name.", street: "Street", near: "near", landmark: "Landmark", project: "Project", station: "Station",
+  find: "Address, lot, street or project", results: "Search results", nohit: "Nothing found on this map. Try a shorter name.", street: "Street", near: "near", landmark: "Landmark", project: "Project", station: "Station",
+  house: "House number", nearTo: n => `Nearest known number to ${n}`, noNum: "Number not found, showing the street", houseNote: "This position comes from the map pins of businesses listed at the address. It can be tens of metres off, and many homes are not listed.", lot: "Lot", newCode: "New code", lotArea: "Area", lotZone: "Only the zone of this lot is known, so the map shows the zone. Its exact position was not found in public sources.", lotApprox: "The position of this lot is approximate, and its outline is not drawn.",
   key: "What is certain", k1: "Standing today", k2: "Announced project. Its position can be approximate.", k3: "Sample volume. Drawn from the zone's average density and height limit, not a real design.", showSample: "Show sample volumes",
   projects: "Projects by date", nodate: "No date", all: "Back to the list", lms: "Landmarks", showLm: "Show landmarks", k0: "Landmark", source: "Sources", status: "Status", finish: "Target", opened: "Opened", floors: "Floors", height: "Height", maxf: "Maximum floors", res: "Planned residents", wrk: "Planned workers", far: "Average floor-area ratio", zone: "Zone", building: "Building", none: "None planned", stops: "Stations", stopNote: "Tap a station to find it. Station points are approximate.", off: "Outside this map",
   s: { open: "Open", building: "Under construction", approved: "Allowed by plan, not started", planned: "Planned, not started", proposed: "Proposed, not approved", draft: "Draft in consultation" },
@@ -17,7 +18,8 @@ const T = {
  vi: { title: "Thủ Thiêm hôm nay và quy hoạch", now: "Hiện trạng", both: "So sánh", plan: "Quy hoạch", loading: "Đang tải bản đồ", failed: "Không tải được bản đồ. Hãy tải lại trang.",
   intro: "Kéo thanh chia để so sánh, và kéo thanh năm để xem dự án nào xong khi đó. Chạm vào khu, tòa nhà hoặc dự án để xem chi tiết.", residents: "dân cư dự kiến", workers: "người làm việc dự kiến", area: "hecta",
   year: "Năm hiển thị ở phía quy hoạch", full: "Toàn bộ", y0: "Nay", by: "Cuối năm", sites: "Đang thi công", count: (d, u) => `${d} xong, ${u} đang xây (mốc dự kiến)`, countFull: "Mọi dự án, kể cả chưa rõ thời gian", k4: "Đang xây dựng ở năm được chọn",
-  find: "Tìm đường, địa danh hoặc dự án", results: "Kết quả tìm kiếm", nohit: "Không tìm thấy trên bản đồ này. Hãy thử tên ngắn hơn.", street: "Đường", near: "gần", landmark: "Địa danh", project: "Dự án", station: "Ga",
+  find: "Số nhà, lô đất, đường, dự án", results: "Kết quả tìm kiếm", nohit: "Không tìm thấy trên bản đồ này. Hãy thử tên ngắn hơn.", street: "Đường", near: "gần", landmark: "Địa danh", project: "Dự án", station: "Ga",
+  house: "Số nhà", nearTo: n => `Số gần nhất với số ${n}`, noNum: "Không tìm thấy số nhà, chỉ hiện đường", houseNote: "Vị trí lấy từ điểm ghim của các cơ sở kinh doanh tại địa chỉ này. Có thể lệch vài chục mét, và nhiều nhà ở chưa có trong dữ liệu.", lot: "Lô đất", newCode: "Mã mới", lotArea: "Diện tích", lotZone: "Chỉ biết lô này thuộc khu nào, nên bản đồ hiện cả khu. Chưa tìm thấy vị trí chính xác trong nguồn công khai.", lotApprox: "Vị trí lô chỉ gần đúng và chưa vẽ ranh lô.",
   key: "Mức độ chắc chắn", k1: "Đang có hôm nay", k2: "Dự án đã công bố. Vị trí có thể chỉ gần đúng.", k3: "Khối minh họa. Vẽ theo mật độ trung bình và giới hạn tầng của khu, không phải thiết kế thật.", showSample: "Hiện khối minh họa",
   projects: "Dự án theo thời gian", nodate: "Chưa rõ", all: "Về danh sách", lms: "Địa danh", showLm: "Hiện địa danh", k0: "Địa danh", source: "Nguồn", status: "Tình trạng", finish: "Dự kiến", opened: "Khai trương", floors: "Số tầng", height: "Chiều cao", maxf: "Số tầng tối đa", res: "Dân cư dự kiến", wrk: "Người làm việc dự kiến", far: "Hệ số sử dụng đất trung bình", zone: "Khu", building: "Công trình", none: "Không bố trí", stops: "Các ga", stopNote: "Chạm vào ga để tìm trên bản đồ. Vị trí ga chỉ gần đúng.", off: "Ngoài phạm vi bản đồ",
   s: { open: "Đang khai thác", building: "Đang xây dựng", approved: "Có trong quy hoạch, chưa khởi công", planned: "Dự kiến, chưa khởi công", proposed: "Đề xuất, chưa được duyệt", draft: "Dự thảo đang lấy ý kiến" },
@@ -109,10 +111,14 @@ function panel() {
     const z = sel.z; h = back + `<h2>${z.id === "lake" ? "" : t("zone") + " " + z.id + ": "}${esc(z["name_" + lang])}</h2>` + (z.max_floors ? `<dl>${row("maxf", z.max_floors)}${row("far", nf(z.far))}${row("res", z.residents ? nf(z.residents) : t("none"))}${row("wrk", nf(z.workers))}</dl>${/^2/.test(z.id) ? `<p>${t("z2")}</p>` : ""}<p class="note">${t("zoneNote")}</p><h3>${t("source")}</h3><p><a href="${esc(D.plan.plan.url)}">${esc(law(D.plan.plan))}</a></p>` : `<p>${t("lakeNote")}</p>`);
   } else if (sel.s) h = back + `<h2>${t("sampleT")}</h2><p>${t("sampleP")}</p><dl>${row("zone", sel.s.z)}${row("height", "~" + Math.round(sel.s.h) + " m")}</dl><p class="note">${t("k3")}</p>`;
   else if (sel.r) h = back + `<h2>${esc(sel.r.n)}</h2><p>${t("street")}, ${t("near")} ${esc(nearest(sel.r.at))}</p>`;
-  else { const b = sel.b; h = back + `<h2>${esc(b.n || t("building"))}</h2><dl>${row("height", (b.s === "osm" ? "" : "~") + Math.round(b.h) + " m")}${row("floors", b.f)}</dl><p class="note">${t("h")[b.s]}</p>`; }
+  else if (sel.h) h = back + `<h2>${esc(sel.h.n)}</h2><p>${t("house")}, ${t("near")} ${esc(nearest([sel.at]))}</p><p class="note">${t("houseNote")}</p>`;
+  else if (sel.o) {
+    const o = sel.o; h = back + `<h2>${t("lot")} ${esc(o.code)}</h2><p>${esc(o["text_" + lang])}</p><dl>${row("newCode", o.new)}${row("lotArea", o.area && nf(o.area) + " m²")}${row("zone", o.zone)}</dl><p class="note">${t(o.at ? "lotApprox" : "lotZone")}</p><h3>${t("source")}</h3>${o.sources.map(x => `<p><a href="${esc(x.url)}">${esc(x.label)}</a></p>`).join("")}`;
+  } else { const b = sel.b; h = back + `<h2>${esc(b.n || t("building"))}</h2><dl>${row("height", (b.s === "osm" ? "" : "~") + Math.round(b.h) + " m")}${row("floors", b.f)}</dl><p class="note">${t("h")[b.s]}</p>`; }
   s.innerHTML = h; s.scrollTop = 0;
 }
 // ---- highlight
+let here = []; // a pin on the house or lot that was searched
 function light() {
   const p = sel && sel.p, id = p ? p.id : "", key = p && p.line_key, stop = sel && sel.stop;
   for (const m of [A, B]) {
@@ -128,6 +134,7 @@ function light() {
     m.setLayoutProperty("lm" + r, "icon-image", ["case", ["==", ["get", "id"], L], ["concat", ["get", "icon"], "-on"], ["get", "icon"]]); m.setLayoutProperty("lm" + r, "icon-size", ["case", ["==", ["get", "id"], L], 1.4, 1]);
   }
   for (const m of [A, B]) { m.getSource("hit").setData(sel && sel.hit || EMPTY); for (const l of ["g-hit", "h-hit"]) m.setFilter(l, sel && sel.hit ? null : NONE); }
+  here.forEach(m => m.remove()); here = sel && sel.at ? [A, B].map(m => { const e = document.createElement("div"); e.className = "here"; return new maplibregl.Marker({ element: e, anchor: "bottom" }).setLngLat(sel.at).addTo(m); }) : [];
   B.setPaintProperty("zones", "fill-opacity", p ? .22 : YEARS[step] < FULL ? .28 : .5);
   for (const d of [2, 3]) { const t = d === 2 ? "fill" : "fill-extrusion"; B.setPaintProperty("smp" + d, t + "-opacity", !p ? .5 : id === "lotte" ? .4 : .12); B.setPaintProperty("prj" + d, t + "-color", p ? ["case", ["==", ["get", "id"], id], RED, "#e3b3b8"] : RED); }
   $("#stage").classList.toggle("metro", !!key);
@@ -196,7 +203,7 @@ const fold = s => s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "
 const metres = (a, b) => Math.hypot((a[0] - b[0]) * 109400, (a[1] - b[1]) * 110600);
 const nearest = at => D.plan.landmarks.reduce((m, l) => { const d = Math.min(...at.map(p => metres(p, l.at))); return d < m.d ? { d, l } : m; }, { d: 1e9 }).l["name_" + lang];
 const ring = g => g.type === "Polygon" ? g.coordinates[0] : g.coordinates.flat(2);
-let index, found = [], cur = 0;
+let index, found = [], cur = 0, houses;
 // The same street name can exist in several places, so pieces more than 500 m apart become separate results.
 function streets() {
   const by = new Map(), out = [];
@@ -208,25 +215,44 @@ function streets() {
   }
   return out;
 }
+// House numbers are only needed for searching, so they load the first time the search box is used.
+const street = s => fold(s).replace(/^((duong|d|dg|pho|so|street|st) )+(?=.)/, "").replace(/(.) (street|st|road|rd)$/, "$1");
+const load = () => { houses ||= fetch("data/addresses.json").then(r => r.ok ? r.json() : Promise.reject(Error("addresses"))).then(d => { houses = Object.entries(d).map(([n, v]) => ({ n, k: street(n), v })); search(); }).catch(e => { console.error(e); houses = null; }); };
+const goto = at => A.flyTo({ center: at, zoom: Math.max(A.getZoom(), 17), duration: calm() ? 0 : 1200 });
+function address(text) { // "72 Nguyễn Cơ Thạch, Quận 2" gives the house, or the closest numbers known on that street
+  const m = /^\s*(?:số\s+|so\s+)?(\d+[a-z]{0,2}(?:\s?[\/-]\s?\d+[a-z]{0,2})*)[\s,]+([^,]+)/i.exec(text); if (!m) return null;
+  const num = m[1].replace(/\s/g, "").toUpperCase().replace(/^0+(?=\d)/, ""), rest = street(m[2].replace(/\s(quận|quan|phường|phuong|q\.|p\.|district|ward)\s.*$/i, "")); if (!rest) return null;
+  const hits = [], S = Array.isArray(houses) ? houses.filter(s => s.k === rest) : [], T = S.length || rest.length < 3 || !Array.isArray(houses) ? S : houses.filter(s => s.k.startsWith(rest)).slice(0, 4);
+  for (const s of T) {
+    const at = v => ({ label: () => `${v[0]} ${s.n}`, go: () => { pick({ h: { n: `${v[0]} ${s.n}` }, at: [v[1], v[2]] }); goto([v[1], v[2]]); } });
+    const same = s.v.filter(v => v[0] === num), range = same.length ? same : s.v.filter(v => v[0].includes("-") && v[0].split("-").includes(num));
+    if (range.length) range.slice(0, 2).forEach(v => hits.push({ ...at(v), sub: () => t("house") }));
+    else [...s.v].sort((a, b) => Math.abs(parseInt(a[0]) - parseInt(num)) - Math.abs(parseInt(b[0]) - parseInt(num))).slice(0, 2).forEach(v => hits.push({ ...at(v), sub: () => t("nearTo")(num) }));
+  }
+  return { hits, rest };
+}
 function build() {
   const add = (k, names, label, sub, go) => index.push({ k, keys: names.filter(Boolean).map(fold), label, sub, go }); index = [];
   const both = o => [o.name_en, o.name_vi];
   for (const l of D.plan.landmarks) add(0, both(l), () => l["name_" + lang], () => t("landmark"), () => pickL(l.id, true));
   for (const p of D.plan.projects) add(1, [...both(p), SHORT.en[p.id], SHORT.vi[p.id]], () => pname(p), () => `${t("project")}, ${t("s")[p.status].toLowerCase()}`, () => pickP(p.id));
   for (const p of D.plan.projects) if (p.line_key) for (const s of D.plan.stations[p.line_key]) add(2, [s.name], () => s.name, () => `${t("station")}, ${pname(p)}${s.at ? "" : ". " + t("off")}`, () => pickP(p.id, s.at && s.name));
+  for (const o of D.plan.lots) { const c = fold(o.code), f = D.zones.features.find(x => x.properties.id === o.zone); add(0, [o.code, "lot " + c, "lo " + c, "lo dat " + c, o.new], () => `${t("lot")} ${o.code}`, () => `${t("zone")} ${o.zone}. ${o["text_" + lang]}`, () => { if (mode === "now") set("mode", "plan"); pick(o.at ? { o, at: o.at } : { o, hit: f }); o.at ? goto(o.at) : fit([f]); }); }
   for (const f of D.zones.features) { const z = f.properties; add(3, [...both(z), "zone " + z.id, "khu " + z.id], () => z["name_" + lang], () => t("zone") + (z.id === "lake" ? "" : " " + z.id), () => { if (mode === "now") set("mode", "plan"); pick({ z, hit: f }); fit([f]); }); }
   for (const s of streets()) add(4, [s.n], () => s.n, () => `${t("street")}, ${t("near")} ${nearest(s.at)}`, () => { pick({ r: s, hit: { type: "FeatureCollection", features: s.fs } }); fit(s.fs); });
   for (const f of D.buildings.features) { const b = f.properties; if (b.n && !b.l) add(5, [b.n], () => b.n, () => `${t("building")}, ${t("near")} ${nearest(ring(f.geometry))}`, () => { if (mode === "plan" && b.x && YEARS[step] === FULL) set("mode", "now"); pick({ b, hit: f }); fit([f]); }); }
 }
 function search() {
-  const q = fold($("#q").value), on = q.length > 0, box = $("#hits"); if (on && !index) build();
-  const alt = q.replace(/^(duong|pho|ga) (?=.)/, "").replace(/ (street|road|st|station)$/, ""), score = k => Math.min(...[q, alt].map(s => k.startsWith(s) ? 0 : k.includes(" " + s) ? 1 : s.length > 2 && s.split(" ").every(w => (" " + k).includes(" " + w)) ? 2 : 9));
-  found = on ? index.map(e => ({ e, s: Math.min(...e.keys.map(score)) })).filter(x => x.s < 9).sort((a, b) => a.s - b.s || a.e.k - b.e.k || a.e.keys[0].length - b.e.keys[0].length).slice(0, 12).map(x => x.e) : [];
+  const q = fold($("#q").value), on = q.length > 0, box = $("#hits"); if (on && !index) build(); if (on) load(); const house = on && address($("#q").value);
+  const alt = q.replace(/^(duong|pho|ga) (?=.)/, "").replace(/ (street|road|st|station)$/, ""), words = [q, alt, ...(house && !house.hits.length ? [house.rest] : [])], score = k => Math.min(...words.map(s => k.startsWith(s) ? 0 : k.includes(" " + s) ? 1 : s.length > 2 && s.split(" ").every(w => (" " + k).includes(" " + w)) ? 2 : 9));
+  found = on ? index.map(e => ({ e, s: Math.min(...e.keys.map(score)) })).filter(x => x.s < 9).sort((a, b) => a.s - b.s || a.e.k - b.e.k || a.e.keys[0].length - b.e.keys[0].length).map(x => house && x.e.k === 4 && !house.hits.length && x.s < 9 && !x.e.keys[0].includes(q) ? { ...x.e, sub: () => t("noNum") } : x.e) : [];
+  if (house) found.unshift(...house.hits); found = found.slice(0, 12);
   cur = 0; box.hidden = !on; $("#side").hidden = on; $("#q").setAttribute("aria-expanded", on);
   box.innerHTML = found.length ? found.map((e, i) => `<li role="option" id="hit${i}" data-i="${i}"><b>${esc(e.label())}</b><small>${esc(e.sub())}</small></li>`).join("") : on ? `<li class="none" role="status">${t("nohit")}</li>` : ""; box.scrollTop = 0; mark();
 }
 function mark() { $$("#hits [role=option]").forEach((e, i) => { e.setAttribute("aria-selected", i === cur); if (i === cur) e.scrollIntoView({ block: "nearest" }); }); found.length ? $("#q").setAttribute("aria-activedescendant", "hit" + cur) : $("#q").removeAttribute("aria-activedescendant"); }
 function take(i) { const e = found[i]; if (!e) return; $("#q").value = ""; $("#q").blur(); search(); e.go(); }
+$("#q").addEventListener("focus", load);
 $("#q").addEventListener("input", search);
 $("#q").addEventListener("keydown", e => { const d = { ArrowDown: 1, ArrowUp: -1 }[e.key]; if (d && found.length) { cur = (cur + d + found.length) % found.length; mark(); e.preventDefault(); } if (e.key === "Enter" && !e.isComposing) take(cur); if (e.key === "Escape") { $("#q").value = ""; search(); } });
 $("#hits").addEventListener("click", e => { const l = e.target.closest("[data-i]"); if (l) take(+l.dataset.i); });

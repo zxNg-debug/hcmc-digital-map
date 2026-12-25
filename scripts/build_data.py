@@ -186,6 +186,6 @@ save("future", future); save("open", open_space)
 lines = [feat(utm(LineString(p["line"])), .1, k="bridge", id=p["id"], s=p["status"]) for p in plan["projects"] if "line" in p]
 lines += [feat(LineString(utm(Point(p["at"])).buffer(p["circle"], 48).exterior.coords), .5, k="limit", id=p["id"]) for p in plan["projects"] if "circle" in p]
 save("lines", lines)
-(out / "plan.json").write_text(json.dumps({"checked": plan["checked"], "plan": plan["plan"], "stations": plan["stations"], "landmarks": [{k: v for k, v in m.items() if k not in ("icon", "rank", "height", "floors")} for m in marks],
+(out / "plan.json").write_text(json.dumps({"checked": plan["checked"], "plan": plan["plan"], "stations": plan["stations"], "lots": json.load(open(root / "sources/lots.json")), "landmarks": [{k: v for k, v in m.items() if k not in ("icon", "rank", "height", "floors")} for m in marks],
     "projects": [{k: v for k, v in p.items() if k not in ("line", "box", "circle", "kind")} for p in plan["projects"]]}, ensure_ascii=False, separators=(",", ":")))
 import collections; c = collections.Counter(b["s"] for b in ext); print("heights inside:", dict(c), "all:", dict(collections.Counter(b["s"] for b in today)))
