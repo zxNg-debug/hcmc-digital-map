@@ -25,6 +25,8 @@ Then open http://localhost:8000.
 
 The year slider sets the planned side to now, 2027, 2028, 2030 or the full plan. A project turns red at the end of its target year (`date` in `sources/plan.json`), and until then a project under construction is pale red. Projects without a date and sample volumes appear only in the full plan. No project has a target date after 2030, so there are no later stops. The central lake and its park are shown from 2027, an assumption based on the May 2027 infrastructure target.
 
+The numbers panel (`data/stats.json`) compares today with the year on the slider, inside the traced zones: buildings, floor area, average height, green space and water. Floor area is footprint times floors, at 3.6 m a floor where floors are unknown. Dated projects count from the end of their target year; undated projects and sample volumes count only in the full plan. As a check, the full plan adds up to about 7.8 million m² of floor area, against 7.56 million m² in Decision 3165. Green space and water come out lower than the decision (281.6 ha and 63.8 ha), because many planned canals and small parks are not drawn.
+
 Search covers house numbers, lot codes, streets, landmarks, projects, metro stations, zones and named buildings, with or without Vietnamese accents.
 
 - **House numbers** (`data/addresses.json`) come from the addresses and map pins of businesses in Overture Maps, because no open house-number register was found. Positions can be tens of metres off and many homes are missing. When a number is missing, search offers the nearest known numbers on that street.

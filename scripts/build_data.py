@@ -183,6 +183,37 @@ gone = unary_union(sites + [shapely.union_all([utm(shape(f["geometry"])) for f i
 shapely.prepare(gone)
 save("buildings", [feat(b["g"], .3, h=b["h"], s=b["s"], l=b.get("l"), n=b["n"], f=b["f"], t=1 if b["inside"] else None, x=1 if b["inside"] and gone.contains(b["g"].centroid) else None) for b in today])
 save("future", future); save("open", open_space)
+
+# ---------- numbers for the today-versus-planned panel, inside the traced zones only
+def tally(items):  # items are (height or None, floor area in m2)
+    hs = [h for h, _ in items if h]; return {"n": len(items), "nh": len(hs), "hsum": round(sum(hs), 1), "floor": round(sum(a for _, a in items))}
+def today_item(b): return (None if b["s"] == "none" else b["h"], b["g"].area * (b["f"] or (1 if b["s"] == "none" else max(1, round(b["h"] / FLOOR)))))
+def planned_items(fs):
+    """One item per building: each tower counts once, and a base without towers counts as one building."""
+    groups, res = [], []
+    for f in fs:
+        p, g = f["properties"], utm(shape(f["geometry"]))
+        if not p.get("b"): groups.append([])
+        groups[-1].append((p["h"], p.get("b", 0), g))
+    for gr in groups:
+        area = sum(g.area * (h - b) / FLOOR for h, b, g in gr); tops = [h for h, b, _ in gr if b]
+        if len(tops) > 1 and all(gr[i][1] == gr[i - 1][0] for i in range(1, len(gr))): tops = [max(tops)]  # a stepped single tower
+        tops = tops or [gr[0][0]]; res += [(h, area / len(tops)) for h in tops]
+    return res
+ground = lambda n, ok: unary_union([shapely.make_valid(utm(shape(f["geometry"]))) for f in load(n) if f["geometry"]["type"].endswith("Polygon") and f["properties"][ok[0]] in ok[1]])
+built = unary_union([b["g"] for b in ext])
+green = unary_union([ground("land", ("subtype", ("forest", "shrub", "wetland"))), ground("land_use", ("class", ("park", "garden", "grass", "recreation_ground", "pitch")))]).intersection(used)
+kind = lambda *ks: [(f["properties"].get("due") or (int(P["square"]["date"][:4]) if f["properties"]["k"] == "square" else 9999), f["properties"]["k"], utm(shape(f["geometry"]))) for f in open_space if f["properties"]["k"] in ks]
+def land(year):  # hectares of green and water once everything due by that year is done
+    due = lambda *ks: unary_union([g for y, _, g in kind(*ks) if y <= year]); lake_ = due("lake"); wet = water.intersection(used).union(lake_)
+    g = green if year < 9999 else green.difference(unary_union(sites))
+    g = g.union(due("park", "wetland")).difference(unary_union([wet, due("square"), roads, built if year < 9999 else unary_union([b["g"] for b in ext if not gone.contains(b["g"].centroid)])]))
+    if year: g = g.difference(unary_union([utm(shape(f["geometry"])) for f in future if f["properties"].get("id") in ("admin", "theatre")]))
+    return {"from": year, "green": round(g.intersection(used).area / 1e4, 1), "water": round(wet.intersection(used).area / 1e4, 1)}
+proj = {i: planned_items([f for f in future if f["properties"].get("id") == i]) for i in {f["properties"].get("id") for f in future} - {None}}
+stats = {"today": tally([today_item(b) for b in ext]), "gone": tally([today_item(b) for b in ext if gone.contains(b["g"].centroid)]), "projects": {i: tally(v) for i, v in sorted(proj.items())},
+         "sample": tally(planned_items([f for f in future if not f["properties"].get("id")])), "land": [land(y) for y in sorted({0, *(y for y, _, _ in kind("park", "wetland", "square", "lake"))})]}
+(out / "stats.json").write_text(json.dumps(stats, separators=(",", ":"))); print("stats", stats)
 lines = [feat(utm(LineString(p["line"])), .1, k="bridge", id=p["id"], s=p["status"]) for p in plan["projects"] if "line" in p]
 lines += [feat(LineString(utm(Point(p["at"])).buffer(p["circle"], 48).exterior.coords), .5, k="limit", id=p["id"]) for p in plan["projects"] if "circle" in p]
 save("lines", lines)

@@ -6,6 +6,8 @@ const T = {
   intro: "Drag the divider to compare, and move the year slider to see what is due by then. Tap a zone, building or project for its details.", residents: "planned residents", workers: "planned workers", area: "hectares",
   year: "Year shown on the planned side", full: "Full plan", y0: "Now", by: "End of", sites: "Under way now", count: (d, u) => `${d} finished, ${u} being built (target dates)`, countFull: "All projects, with or without a date", k4: "Under construction in the year shown",
   find: "Address, lot, street or project", results: "Search results", nohit: "Nothing found on this map. Try a shorter name.", street: "Street", near: "near", landmark: "Landmark", project: "Project", station: "Station",
+  nums: "In numbers", numB: "Buildings", numF: "Floor area", numH: "Average height", numG: "Green space", numW: "Water", mil: "million m²", same: "no change", numPlan: (f, g, w) => `For comparison, the approved 2012 plan sets ${f} million m² of floor area, ${g} ha of public green space and ${w} ha of water. This map draws less of both, because it leaves out many of the plan's canals and small parks.`, numNote: "Estimates from this map, for the zones only and without the Saigon River.", numFull: "Most of the added floor area is sample volumes, not real designs.", numHow: "How these are worked out",
+  numHowP: "Floor area is each building's footprint times its floors. Where floors are unknown, one floor is taken as 3.6 m. Buildings with unknown height count as one floor and are left out of the average height. Each planned tower counts as one building. Green space is mapped parks, grass, woodland and wetland today, including land that is waiting to be built on. Dated projects count from the end of their target year. Undated projects and sample volumes count only in the full plan.",
   house: "House number", nearTo: n => `Nearest known number to ${n}`, noNum: "Number not found, showing the street", houseNote: "This position comes from the map pins of businesses listed at the address. It can be tens of metres off, and many homes are not listed.", lot: "Lot", newCode: "New code", lotArea: "Area", lotZone: "Only the zone of this lot is known, so the map shows the zone. Its exact position was not found in public sources.", lotApprox: "The position of this lot is approximate, and its outline is not drawn.",
   key: "What is certain", k1: "Standing today", k2: "Announced project. Its position can be approximate.", k3: "Sample volume. Drawn from the zone's average density and height limit, not a real design.", showSample: "Show sample volumes",
   projects: "Projects by date", nodate: "No date", all: "Back to the list", lms: "Landmarks", showLm: "Show landmarks", k0: "Landmark", source: "Sources", status: "Status", finish: "Target", opened: "Opened", floors: "Floors", height: "Height", maxf: "Maximum floors", res: "Planned residents", wrk: "Planned workers", far: "Average floor-area ratio", zone: "Zone", building: "Building", none: "None planned", stops: "Stations", stopNote: "Tap a station to find it. Station points are approximate.", off: "Outside this map",
@@ -19,6 +21,8 @@ const T = {
   intro: "Kéo thanh chia để so sánh, và kéo thanh năm để xem dự án nào xong khi đó. Chạm vào khu, tòa nhà hoặc dự án để xem chi tiết.", residents: "dân cư dự kiến", workers: "người làm việc dự kiến", area: "hecta",
   year: "Năm hiển thị ở phía quy hoạch", full: "Toàn bộ", y0: "Nay", by: "Cuối năm", sites: "Đang thi công", count: (d, u) => `${d} xong, ${u} đang xây (mốc dự kiến)`, countFull: "Mọi dự án, kể cả chưa rõ thời gian", k4: "Đang xây dựng ở năm được chọn",
   find: "Số nhà, lô đất, đường, dự án", results: "Kết quả tìm kiếm", nohit: "Không tìm thấy trên bản đồ này. Hãy thử tên ngắn hơn.", street: "Đường", near: "gần", landmark: "Địa danh", project: "Dự án", station: "Ga",
+  nums: "Số liệu", numB: "Công trình", numF: "Diện tích sàn", numH: "Chiều cao trung bình", numG: "Cây xanh", numW: "Mặt nước", mil: "triệu m²", same: "không đổi", numPlan: (f, g, w) => `Để so sánh, quy hoạch được duyệt năm 2012 có ${f} triệu m² sàn, ${g} ha cây xanh công cộng và ${w} ha mặt nước. Bản đồ này vẽ ít hơn vì chưa có nhiều kênh và công viên nhỏ trong quy hoạch.`, numNote: "Số ước tính từ bản đồ này, chỉ tính trong các khu và không gồm sông Sài Gòn.", numFull: "Phần lớn diện tích sàn tăng thêm là khối minh họa, không phải thiết kế thật.", numHow: "Cách tính",
+  numHowP: "Diện tích sàn bằng diện tích chân công trình nhân số tầng. Nếu chưa rõ số tầng, mỗi tầng tính 3,6 m. Công trình chưa rõ chiều cao tính một tầng và không đưa vào chiều cao trung bình. Mỗi tháp quy hoạch tính là một công trình. Cây xanh hôm nay gồm công viên, bãi cỏ, rừng và đất ngập nước có trên bản đồ, kể cả đất đang chờ xây dựng. Dự án có thời hạn được tính từ cuối năm dự kiến. Dự án chưa rõ thời gian và khối minh họa chỉ tính trong quy hoạch toàn bộ.",
   house: "Số nhà", nearTo: n => `Số gần nhất với số ${n}`, noNum: "Không tìm thấy số nhà, chỉ hiện đường", houseNote: "Vị trí lấy từ điểm ghim của các cơ sở kinh doanh tại địa chỉ này. Có thể lệch vài chục mét, và nhiều nhà ở chưa có trong dữ liệu.", lot: "Lô đất", newCode: "Mã mới", lotArea: "Diện tích", lotZone: "Chỉ biết lô này thuộc khu nào, nên bản đồ hiện cả khu. Chưa tìm thấy vị trí chính xác trong nguồn công khai.", lotApprox: "Vị trí lô chỉ gần đúng và chưa vẽ ranh lô.",
   key: "Mức độ chắc chắn", k1: "Đang có hôm nay", k2: "Dự án đã công bố. Vị trí có thể chỉ gần đúng.", k3: "Khối minh họa. Vẽ theo mật độ trung bình và giới hạn tầng của khu, không phải thiết kế thật.", showSample: "Hiện khối minh họa",
   projects: "Dự án theo thời gian", nodate: "Chưa rõ", all: "Về danh sách", lms: "Địa danh", showLm: "Hiện địa danh", k0: "Địa danh", source: "Nguồn", status: "Tình trạng", finish: "Dự kiến", opened: "Khai trương", floors: "Số tầng", height: "Chiều cao", maxf: "Số tầng tối đa", res: "Dân cư dự kiến", wrk: "Người làm việc dự kiến", far: "Hệ số sử dụng đất trung bình", zone: "Khu", building: "Công trình", none: "Không bố trí", stops: "Các ga", stopNote: "Chạm vào ga để tìm trên bản đồ. Vị trí ga chỉ gần đúng.", off: "Ngoài phạm vi bản đồ",
@@ -35,7 +39,7 @@ const YEARS = [2026, 2027, 2028, 2030, 9999], FULL = 9999;
 try { lang = localStorage.getItem("lang") || (/^vi/.test(navigator.language) ? "vi" : "en"); } catch { }
 const t = k => T[lang][k], nf = n => n.toLocaleString(lang === "vi" ? "vi-VN" : "en-US");
 const esc = s => String(s).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
-const FILES = ["water", "parks", "roads", "names", "rail", "stations", "landmarks", "zones", "buildings", "future", "open", "lines", "plan"];
+const FILES = ["water", "parks", "roads", "names", "rail", "stations", "landmarks", "zones", "buildings", "future", "open", "lines", "plan", "stats"];
 
 // ---- map styles
 const fc = n => ({ type: "geojson", data: D[n] });
@@ -72,7 +76,7 @@ const lmLayer = r => ({ id: "lm" + r, type: "symbol", source: "landmarks", minzo
   layout: { "visibility": "none", "icon-image": ["get", "icon"], "icon-allow-overlap": r === 1, "text-field": ["get", "name_" + lang], "text-font": ["Be Vietnam Pro", "sans-serif"], "text-size": 13, "text-variable-anchor": ["left", "right", "top", "bottom"], "text-radial-offset": 1.35, "text-justify": "auto", "text-optional": true, "text-max-width": 9 },
   paint: { "text-color": GOLD, "text-halo-color": "#fff", "text-halo-width": 2.5 } });
 const EMPTY = { type: "FeatureCollection", features: [] };
-const src = l => ({ version: 8, sources: Object.fromEntries(FILES.filter(f => f !== "plan").map(f => [f, fc(f)]).concat([["hit", { type: "geojson", data: EMPTY }]])), light: { anchor: "map", position: [1.3, 210, 40], intensity: .35 }, layers: l });
+const src = l => ({ version: 8, sources: Object.fromEntries(FILES.filter(f => f !== "plan" && f !== "stats").map(f => [f, fc(f)]).concat([["hit", { type: "geojson", data: EMPTY }]])), light: { anchor: "map", position: [1.3, 210, 40], intensity: .35 }, layers: l });
 const nowStyle = () => src([...base(), poly("water", "water", "#9cc9dc"), ...roads(), rail(0),
   { id: "area", type: "line", source: "zones", paint: { "line-color": "#0b4f6c", "line-width": 1, "line-opacity": .35 } },
   ...block("bld", "buildings", ["case", ["has", "l"], "#e0a030", ["has", "t"], "#c9b8a3", "#dcd8d0"], ["has", "h"], .95), ...top(false)]);
@@ -95,7 +99,7 @@ function panel() {
   const s = $("#side"), back = `<button class="back" id="back">← ${t("all")}</button>`; let h;
   if (!sel) {
     const P = [...D.plan.projects].sort((a, b) => (a.date || "9") < (b.date || "9") ? -1 : 1), q = D.plan.plan;
-    h = `<p>${t("intro")}</p><div class="big"><div><b>${nf(q.area_ha)}</b><span>${t("area")}</span></div><div><b>${nf(q.residents)}</b><span>${t("residents")}</span></div><div><b>${nf(q.workers)}</b><span>${t("workers")}</span></div></div>
+    h = `<p>${t("intro")}</p><section id="nums"></section><div class="big"><div><b>${nf(q.area_ha)}</b><span>${t("area")}</span></div><div><b>${nf(q.residents)}</b><span>${t("residents")}</span></div><div><b>${nf(q.workers)}</b><span>${t("workers")}</span></div></div>
     <p class="mute"><a href="${esc(q.url)}">${esc(law(q))}</a></p>
     <h3>${t("key")}</h3><ul class="key"><li><i style="background:#e0a030"></i>${t("k0")}</li><li><i style="background:#c9b8a3"></i>${t("k1")}</li><li><i style="background:#d7263d"></i>${t("k2")}</li><li><i style="background:${SITE}"></i>${t("k4")}</li><li><i style="background:#8f7fd188;outline:1px solid #8f7fd1"></i>${t("k3")}</li></ul>
     <label class="chk"><input type="checkbox" id="smp" ${sample ? "checked" : ""}>${t("showSample")}</label><br><label class="chk"><input type="checkbox" id="slm" ${showLm ? "checked" : ""}>${t("showLm")}</label>
@@ -115,7 +119,17 @@ function panel() {
   else if (sel.o) {
     const o = sel.o; h = back + `<h2>${t("lot")} ${esc(o.code)}</h2><p>${esc(o["text_" + lang])}</p><dl>${row("newCode", o.new)}${row("lotArea", o.area && nf(o.area) + " m²")}${row("zone", o.zone)}</dl><p class="note">${t(o.at ? "lotApprox" : "lotZone")}</p><h3>${t("source")}</h3>${o.sources.map(x => `<p><a href="${esc(x.url)}">${esc(x.label)}</a></p>`).join("")}`;
   } else { const b = sel.b; h = back + `<h2>${esc(b.n || t("building"))}</h2><dl>${row("height", (b.s === "osm" ? "" : "~") + Math.round(b.h) + " m")}${row("floors", b.f)}</dl><p class="note">${t("h")[b.s]}</p>`; }
-  s.innerHTML = h; s.scrollTop = 0;
+  s.innerHTML = h; s.scrollTop = 0; numbers();
+}
+function numbers() { // today against the year on the slider, added up from data/stats.json
+  const box = $("#nums"); if (!box) return;
+  const Y = YEARS[step], S = D.stats, sum = (l, k) => l.reduce((a, x) => a + x[k], 0), done = D.plan.projects.filter(p => due(p) <= Y && S.projects[p.id]).map(p => S.projects[p.id]);
+  const plus = [S.today, ...done, ...(Y === FULL ? [S.sample] : [])], tot = k => sum(plus, k) - (Y === FULL ? S.gone[k] : 0), land = S.land.filter(l => l.from <= Y).pop(), now = S.land[0];
+  const dec = (v, d) => v.toLocaleString(lang === "vi" ? "vi-VN" : "en-US", { minimumFractionDigits: d, maximumFractionDigits: d });
+  const rows = [["numB", S.today.n, tot("n"), 0, ""], ["numF", S.today.floor / 1e6, tot("floor") / 1e6, 2, t("mil")], ["numH", S.today.hsum / S.today.nh, tot("hsum") / tot("nh"), 1, "m"], ["numG", now.green, land.green, 0, "ha"], ["numW", now.water, land.water, 1, "ha"]];
+  const diff = (a, b, d) => { const c = +b.toFixed(d) - +a.toFixed(d), x = dec(Math.abs(c), d); return +c.toFixed(d) === 0 ? t("same") : (b > a ? "+" : "−") + x; }, open = box.querySelector("details")?.open, q = D.plan.plan;
+  box.innerHTML = `<h3>${t("nums")}</h3><table><thead><tr><td></td><th scope="col">${t("now")}</th><th scope="col">${Y === FULL ? t("full") : step ? `${t("by")} ${Y}` : t("y0")}</th></tr></thead><tbody>${rows.map(([k, a, b, d, u]) => `<tr><th scope="row">${t(k)}${u ? `<small>${u}</small>` : ""}</th><td>${dec(a, d)}</td><td><b>${dec(b, d)}</b><small>${diff(a, b, d)}</small></td></tr>`).join("")}</tbody></table>
+  <p class="mute">${t("numNote")} ${Y === FULL ? t("numFull") + " " + t("numPlan")(dec(q.floor_area_m2 / 1e6, 2), dec(q.green_ha, 1), dec(q.water_ha, 1)) : ""}</p><details ${open ? "open" : ""}><summary>${t("numHow")}</summary><p class="mute">${t("numHowP")}</p></details>`;
 }
 // ---- highlight
 let here = []; // a pin on the house or lot that was searched
@@ -192,7 +206,7 @@ function time() {
   $("#year").value = step; $("#year").setAttribute("aria-valuetext", name(step));
   $("#count").textContent = Y === FULL ? t("countFull") : t("count")(N.filter(p => due(p) <= Y).length, N.filter(p => due(p) > Y && p.status === "building").length);
   $(".tag.r").textContent = Y === FULL ? t("plan") : step ? `${t("by")} ${Y}` : t("sites");
-  layers();
+  numbers(); layers();
 }
 function year(i) { step = i; time(); if (sel && (sel.p && !shown(sel.p) || sel.s && YEARS[step] < FULL)) pick(null); else light(); }
 $("#year").addEventListener("input", e => year(+e.target.value));
