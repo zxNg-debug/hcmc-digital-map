@@ -101,6 +101,7 @@ for m in marks:  # tie each landmark to its building so that it stands out, and 
         b["l"] = m["id"]
         if "height" in m: b["h"], b["s"], b["f"] = m["height"], "pub", m["floors"]
 save("landmarks", [feat(utm(Point(m["at"])), .1, **{k: v for k, v in m.items() if k in ("id", "icon", "rank", "name_en", "name_vi")}) for m in marks])
+(out / "hospitals.json").write_text(json.dumps({"type": "FeatureCollection", "features": [{"type": "Feature", "properties": {k: v for k, v in h.items() if k != "at"}, "geometry": {"type": "Point", "coordinates": h["at"]}} for h in json.load(open(root / "sources/hospitals.json"))]}, ensure_ascii=False, separators=(",", ":")))
 ext = [b for b in today if b["inside"]]
 tree = shapely.STRtree([b["g"] for b in ext])
 

@@ -1,4 +1,4 @@
-"""Make data/walk.json: how far people can walk from each metro station in 5, 10 and 15 minutes, and which landmarks and schools they reach.
+"""Make data/walk.json: how far people can walk from each metro station in 5, 10 and 15 minutes, and which landmarks, schools and hospitals they reach.
 Usage: build_walk.py SEGMENTS.geojson [OUT_DIR]     (run build_data.py and build_schools.py first)
 
 Distances follow today's streets and paths, so the river counts as a barrier except at bridges. Motorways, road tunnels
@@ -60,7 +60,7 @@ def shape_of(key, dist, limit, p):
     polys = [Polygon(q.exterior, [r for r in q.interiors if Polygon(r).area > 20000]) for q in getattr(g, "geoms", [g])]
     return MultiPolygon(polys)
 landmarks = [(m["id"], utm(Point(m["at"]))) for m in load(root / "sources/landmarks.json")]
-landmarks += [(f["properties"]["id"], utm(shape(f["geometry"]))) for f in load(out / "schools.json")["features"] if f["properties"]["level"] != "plan"]
+landmarks += [(f["properties"]["id"], utm(shape(f["geometry"]))) for n in ("schools", "hospitals") for f in load(out / f"{n}.json")["features"] if f["properties"]["level"] != "plan"]
 feats, near = [], {}
 for f in load(out / "stations.json")["features"]:
     q = f["properties"]; p = utm(shape(f["geometry"])); limit = max(MINUTES) * SPEED; dist = reach(q["l"], p, limit); xy, edges, _, tree = nets[q["l"]]
