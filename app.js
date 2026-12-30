@@ -12,6 +12,7 @@ const T = {
   tabs: { projects: "Projects", nums: "Numbers", totals: "Totals", places: "Locations", guide: "Guide" }, tabsL: "Sections", totalsT: "The approved plan in total", totalsP: "These are the totals set for the whole new urban area in the 2012 zoning plan. Many lots have changed since.",
   schools: "Schools", showSch: "Show schools", school: "School", hospital: "Hospital", seeAll: n => `See all ${n}`, planSch: "Planned school", schOutline: "Position from the school's outline in OpenStreetMap.", schListing: "Position from a business listing. It can be tens of metres off, and the school may have moved or closed.", schPlan: "This lot is set aside for a school in the zoning plan. The position is approximate, and no opening date or school name was found.",
   lv: { pre: "Preschool", pri: "Primary school", sec: "Lower secondary school", high: "High school", all: "Several levels", uni: "University or college", plan: "Planned school" }, lvs: { pre: "Preschools", pri: "Primary schools", sec: "Lower secondary schools", high: "High schools", all: "Several levels", uni: "Universities and colleges", plan: "Planned" },
+  grab: "Make the panel larger or smaller",
   nums: "In numbers", numB: "Buildings", numF: "Floor area", numH: "Average height", numG: "Green space", numW: "Water", mil: "million m²", same: "no change", numPlan: (f, g, w) => `For comparison, the approved 2012 plan sets ${f} million m² of floor area, ${g} ha of public green space and ${w} ha of water. This map draws less of both, because it leaves out many of the plan's canals and small parks.`, numNote: "Estimates from this map, for the zones only and without the Saigon River.", numFull: "Most of the added floor area is sample volumes, not real designs.", numHow: "How these are worked out",
   numHowP: "Floor area is each building's footprint times its floors. Where floors are unknown, one floor is taken as 3.6 m. Buildings with unknown height count as one floor and are left out of the average height. Each planned tower counts as one building. Green space is mapped parks, grass, woodland and wetland today, including land that is waiting to be built on. Dated projects count from the end of their target year. Undated projects and sample volumes count only in the full plan.",
   house: "House number", nearTo: n => `Nearest known number to ${n}`, noNum: "Number not found, showing the street", houseNote: "This position comes from the map pins of businesses listed at the address. It can be tens of metres off, and many homes are not listed.", lot: "Lot", newCode: "New code", lotArea: "Area", lotZone: "Only the zone of this lot is known, so the map shows the zone. Its exact position was not found in public sources.", lotApprox: "The position of this lot is approximate, and its outline is not drawn.",
@@ -33,6 +34,7 @@ const T = {
   tabs: { projects: "Dự án", nums: "Số liệu", totals: "Quy mô", places: "Địa điểm", guide: "Chú giải" }, tabsL: "Các mục", totalsT: "Quy mô toàn khu theo quy hoạch", totalsP: "Đây là chỉ tiêu cho toàn khu đô thị mới theo quy hoạch phân khu năm 2012. Nhiều lô đã điều chỉnh sau đó.",
   schools: "Trường học", showSch: "Hiện trường học", school: "Trường học", hospital: "Bệnh viện", seeAll: n => `Xem tất cả ${n}`, planSch: "Trường học quy hoạch", schOutline: "Vị trí lấy theo ranh trường trên OpenStreetMap.", schListing: "Vị trí lấy từ điểm ghim doanh nghiệp. Có thể lệch vài chục mét, và trường có thể đã chuyển hoặc đóng cửa.", schPlan: "Lô đất này dành cho trường học theo quy hoạch phân khu. Vị trí chỉ gần đúng, chưa tìm thấy thời gian mở hay tên trường.",
   lv: { pre: "Mầm non", pri: "Tiểu học", sec: "Trung học cơ sở", high: "Trung học phổ thông", all: "Nhiều cấp học", uni: "Đại học, cao đẳng, trung cấp", plan: "Trường học quy hoạch" }, lvs: { pre: "Mầm non", pri: "Tiểu học", sec: "Trung học cơ sở", high: "Trung học phổ thông", all: "Nhiều cấp học", uni: "Đại học, cao đẳng, trung cấp", plan: "Quy hoạch" },
+  grab: "Phóng to hoặc thu nhỏ bảng thông tin",
   nums: "Số liệu", numB: "Công trình", numF: "Diện tích sàn", numH: "Chiều cao trung bình", numG: "Cây xanh", numW: "Mặt nước", mil: "triệu m²", same: "không đổi", numPlan: (f, g, w) => `Để so sánh, quy hoạch được duyệt năm 2012 có ${f} triệu m² sàn, ${g} ha cây xanh công cộng và ${w} ha mặt nước. Bản đồ này vẽ ít hơn vì chưa có nhiều kênh và công viên nhỏ trong quy hoạch.`, numNote: "Số ước tính từ bản đồ này, chỉ tính trong các khu và không gồm sông Sài Gòn.", numFull: "Phần lớn diện tích sàn tăng thêm là khối minh họa, không phải thiết kế thật.", numHow: "Cách tính",
   numHowP: "Diện tích sàn bằng diện tích chân công trình nhân số tầng. Nếu chưa rõ số tầng, mỗi tầng tính 3,6 m. Công trình chưa rõ chiều cao tính một tầng và không đưa vào chiều cao trung bình. Mỗi tháp quy hoạch tính là một công trình. Cây xanh hôm nay gồm công viên, bãi cỏ, rừng và đất ngập nước có trên bản đồ, kể cả đất đang chờ xây dựng. Dự án có thời hạn được tính từ cuối năm dự kiến. Dự án chưa rõ thời gian và khối minh họa chỉ tính trong quy hoạch toàn bộ.",
   house: "Số nhà", nearTo: n => `Số gần nhất với số ${n}`, noNum: "Không tìm thấy số nhà, chỉ hiện đường", houseNote: "Vị trí lấy từ điểm ghim của các cơ sở kinh doanh tại địa chỉ này. Có thể lệch vài chục mét, và nhiều nhà ở chưa có trong dữ liệu.", lot: "Lô đất", newCode: "Mã mới", lotArea: "Diện tích", lotZone: "Chỉ biết lô này thuộc khu nào, nên bản đồ hiện cả khu. Chưa tìm thấy vị trí chính xác trong nguồn công khai.", lotApprox: "Vị trí lô chỉ gần đúng và chưa vẽ ranh lô.",
@@ -46,6 +48,8 @@ const T = {
   about: "Về dữ liệu", aboutP: "Nhà, đường và mặt nước lấy từ Overture Maps và OpenStreetMap (12/2026). Bệnh viện được đối chiếu thủ công với danh sách đã công bố. Trường học lấy từ cùng nguồn, một số bổ sung từ danh bạ doanh nghiệp, nên cần kiểm tra lại với trường. Chiều cao còn thiếu được ước tính từ Google Open Buildings 2.5D (2023). Ranh giới khu được vẽ tay. Đây không phải tài liệu quy hoạch chính thức.", checked: "Ngày kiểm tra nguồn quy hoạch", central: "Hồ trung tâm" } };
 const ZC = { 1: "#f08a7b", "2a": "#d96fa8", "2b": "#c58ad0", "2c": "#eeb0c8", 3: "#8f7fd1", 4: "#8ea4e0", 5: "#f2a65a", 6: "#f5cf7a", 7: "#a9b0b5", 8: "#8fc58a", lake: "#bfe0c0" };
 let lang = "en", mode = "both", dim = 3, split = .34, sel = null, D = {}, A, B, sample = true, show = { lms: true, schools: true, hospitals: true }, unfolded = new Set(), step = 4, tab = "projects", kept = 0;
+// On small touch screens names and icons are drawn larger and less crowded.
+const phone = matchMedia("(max-width:500px),(max-width:820px) and (min-height:501px)"), SMALL = phone.matches || matchMedia("(max-height:500px)").matches, BIG = SMALL ? 1.15 : 1;
 // Stops on the year slider. No project has a target date after 2030, so the last stop is the whole plan.
 const YEARS = [2026, 2027, 2028, 2030, 9999], FULL = 9999;
 try { lang = localStorage.getItem("lang") || (/^vi/.test(navigator.language) ? "vi" : "en"); } catch { }
@@ -91,20 +95,22 @@ const GOLD = "#8a5200", TEAL = "#00695c", CROSS = "#1a56c4", ICON = {
   bridge: "M2 17h20M12 4v17M12 5L3 17M12 5l9 12M12 10l-5 7M12 10l5 7", flag: "M7 21V3M7 4h11l-3 4 3 4H7M4 21h7", walk: "M3 7c3-3 6 3 9 0s6 3 9 0M3 12c3-3 6 3 9 0s6 3 9 0M3 17c3-3 6 3 9 0s6 3 9 0" };
 const svg = (k, bg = GOLD, px = 60) => `<svg xmlns="http://www.w3.org/2000/svg" width="${px}" height="${px}" viewBox="-7 -7 38 38"><circle cx="12" cy="12" r="18" fill="${bg}" stroke="#fff" stroke-width="2"/><path d="${ICON[k]}" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
 const icons = () => Promise.all(Object.keys(ICON).flatMap(k => [[k, k === "school" ? TEAL : k === "hospital" ? CROSS : GOLD], [k + "-on", RED]].map(async ([n, bg]) => { const i = new Image(60, 60); i.src = "data:image/svg+xml," + encodeURIComponent(svg(k, bg)); await i.decode(); for (const m of [A, B]) m.addImage(n, i, { pixelRatio: 2 }); })));
-const lmLayer = r => ({ id: "lm" + r, type: "symbol", source: "landmarks", minzoom: [0, 11, 14.3, 15.3][r], filter: ["==", ["get", "rank"], r],
-  layout: { "visibility": "none", "icon-image": ["get", "icon"], "icon-allow-overlap": r === 1, "text-field": ["get", "name_" + lang], "text-font": ["Be Vietnam Pro", "sans-serif"], "text-size": 13, "text-variable-anchor": ["left", "right", "top", "bottom"], "text-radial-offset": 1.35, "text-justify": "auto", "text-optional": true, "text-max-width": 9 },
+const LMZ = SMALL ? [0, 11, 14.8, 15.8] : [0, 11, 14.3, 15.3];
+const lmLayer = r => ({ id: "lm" + r, type: "symbol", source: "landmarks", minzoom: LMZ[r], filter: ["==", ["get", "rank"], r],
+  layout: { "visibility": "none", "icon-image": ["get", "icon"], "icon-allow-overlap": r === 1 && !SMALL, "text-field": ["get", "name_" + lang], "text-font": ["Be Vietnam Pro", "sans-serif"], "text-size": 13, "text-variable-anchor": ["left", "right", "top", "bottom"], "text-radial-offset": 1.35, "text-justify": "auto", "text-optional": true, "text-max-width": 9 },
   paint: { "text-color": GOLD, "text-halo-color": "#fff", "text-halo-width": 2.5 } });
 // Schools and hospitals: one icon per kind. Planned ones only show on the planned side, in the full plan.
 // id: the start of every id in the data file. size: icon size zoomed out and in. from, names: zoom where icons and names start.
 const SITES = {
-  schools: { id: "s-", icon: "school", color: TEAL, layer: "sch", size: [.6, .9], from: 13, names: 15, level: "lv", show: "showSch", note: c => t({ outline: "schOutline", listing: "schListing", plan: "schPlan" }[c.src]) },
-  hospitals: { id: "h-", icon: "hospital", color: CROSS, layer: "hos", size: [.8, 1], from: 11, names: 14.3, level: "hv", show: "showHos", note: c => t(c.level === "plan" ? "hosPlan" : "hosNote") } };
+  schools: { id: "s-", icon: "school", color: TEAL, layer: "sch", size: [.6 * BIG, .9 * BIG], from: SMALL ? 14.4 : 13, names: 15, level: "lv", show: "showSch", note: c => t({ outline: "schOutline", listing: "schListing", plan: "schPlan" }[c.src]) },
+  hospitals: { id: "h-", icon: "hospital", color: CROSS, layer: "hos", size: [.8 * BIG, BIG], from: 11, names: 14.3, level: "hv", show: "showHos", note: c => t(c.level === "plan" ? "hosPlan" : "hosNote") } };
 const siteOf = id => Object.keys(SITES).find(k => id.startsWith(SITES[k].id)), SITEL = Object.values(SITES).map(g => g.layer);
 const siteLayer = k => { const g = SITES[k]; return { id: g.layer, type: "symbol", source: k, minzoom: g.from, filter: ["!=", ["get", "level"], "plan"],
   layout: { "visibility": "none", "icon-image": g.icon, "icon-padding": 0, "icon-allow-overlap": k === "hospitals", "text-font": ["Be Vietnam Pro", "sans-serif"], "text-size": 12, "text-variable-anchor": ["left", "right", "top", "bottom"], "text-radial-offset": 1.2, "text-justify": "auto", "text-optional": true, "text-max-width": 9 },
   paint: { "text-color": g.color, "text-halo-color": "#fff", "text-halo-width": 2.5 } }; };
 const EMPTY = { type: "FeatureCollection", features: [] };
-const src = l => ({ version: 8, sources: Object.fromEntries(FILES.filter(f => f !== "plan" && f !== "stats").map(f => [f, fc(f)]).concat([["hit", { type: "geojson", data: EMPTY }]])), light: { anchor: "map", position: [1.3, 210, 40], intensity: .35 }, layers: l });
+const bigger = l => { const s = l.layout && l.layout["text-size"]; if (SMALL && s) l.layout["text-size"] = Array.isArray(s) ? s.map((v, i) => i > 3 && i % 2 === 0 ? v * BIG : v) : s * BIG; return l; };
+const src = l => ({ version: 8, sources: Object.fromEntries(FILES.filter(f => f !== "plan" && f !== "stats").map(f => [f, fc(f)]).concat([["hit", { type: "geojson", data: EMPTY }]])), light: { anchor: "map", position: [1.3, 210, 40], intensity: .35 }, layers: l.map(bigger) });
 const nowStyle = () => src([...base(), poly("water", "water", "#9cc9dc"), ...roads(), rail(0),
   { id: "area", type: "line", source: "zones", paint: { "line-color": "#0b4f6c", "line-width": 1, "line-opacity": .35 } },
   walk(), ...block("bld", "buildings", ["case", ["has", "l"], "#e0a030", ["has", "t"], "#c9b8a3", "#dcd8d0"], ["has", "h"], .95), ...top(false)]);
@@ -196,8 +202,8 @@ function light() {
   const L = sel && sel.l ? sel.l.id : "";
   for (const m of [A, B]) for (const r of [1, 2, 3]) {
     m.setLayoutProperty("lm" + r, "visibility", reach || show.lms && !key ? "visible" : "none");
-    m.setFilter("lm" + r, ["all", ["==", ["get", "rank"], r], ...(reach ? [["in", ["get", "id"], ["literal", reach]]] : [])]); m.setLayerZoomRange("lm" + r, reach ? 0 : [0, 11, 14.3, 15.3][r], 24); m.setLayoutProperty("lm" + r, "icon-allow-overlap", !!reach || r === 1); m.setLayoutProperty("lm" + r, "text-field", ["get", "name_" + lang]);
-    m.setLayoutProperty("lm" + r, "icon-image", ["case", ["==", ["get", "id"], L], ["concat", ["get", "icon"], "-on"], ["get", "icon"]]); m.setLayoutProperty("lm" + r, "icon-size", ["case", ["==", ["get", "id"], L], 1.4, 1]);
+    m.setFilter("lm" + r, ["all", ["==", ["get", "rank"], r], ...(reach ? [["in", ["get", "id"], ["literal", reach]]] : [])]); m.setLayerZoomRange("lm" + r, reach ? 0 : LMZ[r], 24); m.setLayoutProperty("lm" + r, "icon-allow-overlap", !!reach || r === 1 && !SMALL); m.setLayoutProperty("lm" + r, "text-field", ["get", "name_" + lang]);
+    m.setLayoutProperty("lm" + r, "icon-image", ["case", ["==", ["get", "id"], L], ["concat", ["get", "icon"], "-on"], ["get", "icon"]]); m.setLayoutProperty("lm" + r, "icon-size", ["case", ["==", ["get", "id"], L], 1.4, BIG]);
   }
   const C = ["==", ["get", "id"], sel && sel.c ? sel.c.id : ""];
   for (const [k, g] of Object.entries(SITES)) {
@@ -228,7 +234,7 @@ function fit(src) {
 }
 function goStop(n) {
   const s = D.plan.stations[sel.p.line_key].find(x => x.name === n); if (!s || !s.at) return;
-  sel.stop = n; panel(); light();
+  sel.stop = n; if (level !== 1) sheet(1); panel(); light();
   // 15 minutes is at most 1.2 km, so fit a circle of that size into the free part of the map
   const st = $("#stage"), foot = mode === "now" ? 0 : $("#foot").offsetHeight, room = Math.min(st.clientWidth, (st.clientHeight - foot) * (dim === 3 ? 1.5 : 1));
   A.easeTo({ center: s.at, zoom: Math.log2(room * 78271.5 * Math.cos(s.at[1] * Math.PI / 180) / 2300), offset: [0, -foot / 2], duration: calm() ? 0 : 1200 });
@@ -243,8 +249,27 @@ function pickC(id, fly) {
   pick({ c: { ...f.properties, at }, from });
   if (fly) A.flyTo({ center: at, zoom: Math.max(A.getZoom(), 16), duration: calm() ? 0 : 1200 });
 }
-const pick = v => { const side = $("#side"); if (!sel) kept = side.scrollTop; sel = v; panel(); light(); if (!v) side.scrollTop = kept; }; // going back returns to the same place in the list
-$("#tabs").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; tab = b.dataset.tab; kept = 0; const had = sel; sel = null; panel(); if (had) light(); $(`#tabs [data-tab=${tab}]`).focus(); });
+// ---- phones: the panel is a sheet with three heights. 0 shows search and tabs, 1 about half, 2 nearly all of the screen.
+let level = 0;
+const heights = () => { const H = $("main").clientHeight, low = $("#grab").offsetHeight + $("#find").offsetHeight + ($("#tabs").offsetHeight || 49); return [low, Math.max(low, Math.round(H * .46)), Math.max(low, H - 48)]; };
+function sheet(n) {
+  if (!phone.matches) return; level = n; const h = heights(), css = $("main").style, was = $("#stage").clientHeight;
+  css.setProperty("--sheet", h[n] + "px"); if (n < 2) css.setProperty("--map", h[n] + "px"); // the tallest sheet only covers the map, which keeps its size
+  $("#grab").setAttribute("aria-expanded", n === 2); if (A && B && $("#stage").clientHeight !== was) { A.resize(); B.resize(); }
+}
+{ const g = $("#grab"), box = $("#panel"); let from = null, moved = 0;
+  g.addEventListener("pointerdown", e => { g.setPointerCapture(e.pointerId); from = { y: e.clientY, h: box.offsetHeight }; moved = 0; });
+  g.addEventListener("pointermove", e => { if (!from) return; moved = from.y - e.clientY; if (Math.abs(moved) < 6) return; box.classList.add("drag"); const h = heights(); $("main").style.setProperty("--sheet", Math.min(h[2], Math.max(h[0], from.h + moved)) + "px"); });
+  const drop = e => { if (!from) return; const end = from.h + moved, h = heights(); from = null; box.classList.remove("drag"); if (Math.abs(moved) < 6) { moved = 0; return; }
+    const near = h.reduce((b, v, i) => Math.abs(v - end) < Math.abs(h[b] - end) ? i : b, 0); sheet(near === level && Math.abs(moved) > 40 ? Math.min(2, Math.max(0, level + Math.sign(moved))) : near); };
+  g.addEventListener("pointerup", drop); g.addEventListener("pointercancel", drop);
+  g.addEventListener("click", () => { if (Math.abs(moved) < 6) sheet(level === 1 ? 2 : 1); moved = 0; }); }
+addEventListener("resize", () => sheet(level)); phone.addEventListener("change", () => { if (!phone.matches && A) { A.resize(); B.resize(); } });
+// Typing needs room for the results above the keyboard.
+$("#q").addEventListener("focus", () => { if (phone.matches) { sheet(2); setTimeout(() => scrollTo(0, 0), 300); } });
+$("#q").addEventListener("blur", () => { if (phone.matches && !$("#q").value) sheet(sel ? 1 : 0); });
+const pick = v => { if (v && level !== 1) sheet(1); const side = $("#side"); if (!sel) kept = side.scrollTop; sel = v; panel(); light(); if (!v) side.scrollTop = kept; }; // going back returns to the same place in the list
+$("#tabs").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; tab = b.dataset.tab; kept = 0; const had = sel; sel = null; panel(); if (!level) sheet(1); if (had) light(); $(`#tabs [data-tab=${tab}]`).focus(); });
 function pickP(id, stop) {
   const p = D.plan.projects.find(x => x.id === id); if (!p) return;
   if (mode === "now" && p.status !== "open") set("mode", "plan");
@@ -405,10 +430,10 @@ async function get(n, tick) {
   D[n] = JSON.parse(await new Blob(parts).text());
 }
 async function start() {
-  words(); await document.fonts.load("400 16px 'Be Vietnam Pro'", "Đường Hữu").catch(() => 0); let got = 0; const tick = n => { got += n; $("#pct").textContent = (got / 1048576).toFixed(1) + " MB"; };
+  words(); sheet(0); await document.fonts.load("400 16px 'Be Vietnam Pro'", "Đường Hữu").catch(() => 0); let got = 0; const tick = n => { got += n; $("#pct").textContent = (got / 1048576).toFixed(1) + " MB"; };
   await Promise.all(FILES.map(n => get(n, tick)));
   const wide = $("#stage").clientWidth > 640;
-  const o = { center: [106.7195, 10.7735], zoom: wide ? 14.35 : 13.3, pitch: 55, bearing: -18, minZoom: 11.5, maxZoom: 18.5, maxPitch: 70, maxBounds: [[106.690, 10.745], [106.760, 10.810]], attributionControl: false };
+  const o = { center: [106.7195, 10.7735], zoom: wide ? 14.35 : phone.matches ? 13.75 : 13.6, pitch: SMALL ? 45 : 55, bearing: -18, minZoom: 11.5, maxZoom: 18.5, maxPitch: 70, maxBounds: [[106.690, 10.745], [106.760, 10.810]], attributionControl: false, pixelRatio: Math.min(devicePixelRatio, 2) }; // sharper than 2 only costs phones speed
   A = new maplibregl.Map({ container: "a", style: nowStyle(), ...o }); B = new maplibregl.Map({ container: "b", style: planStyle(), ...o });
   let busy = false; const sync = (x, y) => x.on("move", () => { if (busy) return; busy = true; y.jumpTo({ center: x.getCenter(), zoom: x.getZoom(), pitch: x.getPitch(), bearing: x.getBearing() }); busy = false; $("#stage").classList.toggle("far", x.getZoom() < 14.9); });
   sync(A, B); sync(B, A); $("#stage").classList.toggle("far", o.zoom < 14.9);
@@ -416,8 +441,9 @@ async function start() {
   // Lines and stations are thin, so accept a tap within a few pixels of them.
   const near = (m, e) => { const r = 9, box = [[e.point.x - r, e.point.y - r], [e.point.x + r, e.point.y + r]], has = l => l.filter(x => m.getLayer(x));
     const s = m.queryRenderedFeatures(box, { layers: ["stop", "stopname"] })[0]; if (s) return pickP(s.properties.l === "m1" ? "metro1" : "metro2", s.properties.n), true;
-    const k = m.queryRenderedFeatures(e.point, { layers: ["lm1", "lm2", "lm3"] })[0]; if (k) return pickL(k.properties.id), true;
-    const c = m.queryRenderedFeatures(e.point, { layers: SITEL })[0]; if (c) return pickC(c.properties.id), true;
+    const icon = f => f && (f.source === "landmarks" ? pickL(f.properties.id) : pickC(f.properties.id), true), marks = ["lm1", "lm2", "lm3", ...SITEL], off = f => { const q = m.project(f.geometry.coordinates); return Math.hypot(q.x - e.point.x, q.y - e.point.y); };
+    if (icon(m.queryRenderedFeatures(e.point, { layers: marks })[0])) return true;
+    if (matchMedia("(pointer:coarse)").matches && icon(m.queryRenderedFeatures(box, { layers: marks }).sort((a, b) => off(a) - off(b))[0])) return true; // fingers are less exact than a mouse
     const q = m.queryRenderedFeatures(box, { layers: has(["h-rail", "rail", "railp", "h-line", "bridge"]) })[0]; if (q) return pickP(q.properties.k === "m1" ? "metro1" : q.properties.k === "m2" ? "metro2" : q.properties.id), true; };
   A.on("click", e => { if (near(A, e)) return; const f = A.queryRenderedFeatures(e.point, { layers: [`bld${dim}`] })[0]; if (f) f.properties.l ? pickL(f.properties.l) : pick({ b: f.properties }); });
   B.on("click", e => {
@@ -429,7 +455,7 @@ async function start() {
   });
   for (const m of [A, B]) for (const l of [...SITEL, "lm1", "lm2", "lm3", "stop", "rail", "railp", "bridge"]) if (m === B || !/railp|bridge/.test(l)) { m.on("mouseenter", l, () => m.getCanvas().style.cursor = "pointer"); m.on("mouseleave", l, () => m.getCanvas().style.cursor = ""); }
   await Promise.all([A, B].map(m => m.loaded() ? 0 : new Promise(r => m.once("load", r))));
-  await icons(); $("#time").hidden = false; $("#q").disabled = false; layers(); wipe(); words(); $("#load").remove(); window.maps = [A, B];
+  await icons(); $("#time").hidden = false; $("#q").disabled = false; layers(); wipe(); words(); sheet(level); $("#load").remove(); window.maps = [A, B];
 }
 start().catch(e => { console.error(e); $("#load").textContent = t("failed"); });
 }
