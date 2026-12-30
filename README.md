@@ -30,7 +30,7 @@ Clicking a metro station shows how far people can walk from it in 5, 10 and 15 m
 
 The numbers panel (`data/stats.json`) compares today with the year on the slider, inside the traced zones: buildings, floor area, average height, green space and water. Floor area is footprint times floors, at 3.6 m a floor where floors are unknown. Dated projects count from the end of their target year; undated projects and sample volumes count only in the full plan. As a check, the full plan adds up to about 7.8 million m² of floor area, against 7.56 million m² in Decision 3165. Green space and water come out lower than the decision (281.6 ha and 63.8 ha), because many planned canals and small parks are not drawn.
 
-The side panel has one tab per section: projects, numbers, plan totals, landmarks, schools and guide.
+The side panel has one tab per section: projects, numbers, plan totals, locations and guide. The locations tab has one group per kind of place, each with its own checkbox and list. To add a kind, add an entry to `PLACES` in `app.js`.
 
 Schools (`data/schools.json`) are grouped by level, from preschool to university. Most positions come from school outlines in OpenStreetMap. Others come from business listings and can be tens of metres off, or out of date. Some small schools are missing. Lot 3-4, a school site in the zoning plan, only shows in the full plan.
 
