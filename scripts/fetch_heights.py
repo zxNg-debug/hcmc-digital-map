@@ -1,9 +1,12 @@
-"""Cut Google Open Buildings 2.5D Temporal (2023) to the study bbox. Usage: fetch_heights.py MANIFEST OUT.npz"""
-import sys, json, numpy as np, rasterio
+"""Cut Google Open Buildings 2.5D Temporal (2023) to one area. Usage: fetch_heights.py MANIFEST AREA_DIR
+The area is the one in sources/areas.json with the same name as AREA_DIR. Writes AREA_DIR/heights.npz."""
+import sys, json, pathlib, numpy as np, rasterio
 from rasterio.windows import from_bounds
 from pyproj import Transformer
 m = json.load(open(sys.argv[1])); t = Transformer.from_crs(4326, 32648, always_xy=True)
-x0, y0 = t.transform(106.695, 10.757); x1, y1 = t.transform(106.7465, 10.804)
+out = pathlib.Path(sys.argv[2]).resolve()
+X_0, Y_0, X_1, Y_1 = next(a["box"] for a in json.load(open(pathlib.Path(__file__).resolve().parent.parent / "sources/areas.json")) if a["id"] == out.name)
+x0, y0 = t.transform(X_0 - .0005, Y_0 - .0005); x1, y1 = t.transform(X_1 + .0005, Y_1 + .0005)
 W, H = int((x1 - x0) * 2), int((y1 - y0) * 2); acc = None
 base = m["uriPrefix"].replace("gs://", "/vsicurl/https://storage.googleapis.com/")
 for ts in m["tilesets"]:
@@ -18,5 +21,5 @@ for ts in m["tilesets"]:
             if acc is None: acc = np.zeros((r.count, H, W), a_.dtype)
             c, rr = int(round((T.c - x0) * 2)), int(round((y1 - T.f) * 2)); c=max(c,0); rr=max(rr,0)
             h, ww = min(a_.shape[1], H - rr), min(a_.shape[2], W - c); acc[:, rr:rr+h, c:c+ww] = a_[:, :h, :ww]
-np.savez_compressed(sys.argv[2], a=acc, x0=x0, y1=y1)
+np.savez_compressed(out / "heights.npz", a=acc, x0=x0, y1=y1)
 for b in acc: print(b.min(), b.max(), b.mean())

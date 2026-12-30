@@ -1,16 +1,19 @@
 """Fetch Overture Maps features inside a bbox straight from the public S3 bucket.
-Usage: fetch_overture.py OUTDIR [RELEASE]"""
-import sys, json, os
+Usage: fetch_overture.py OUTDIR [RELEASE] [TYPES]
+The bbox is "fetch" of the area in sources/areas.json with the same name as OUTDIR. Set BBOX=x0,y0,x1,y1 for another one."""
+import sys, json, os, pathlib
 from concurrent.futures import ThreadPoolExecutor
 import pyarrow.fs as fs, pyarrow.dataset as ds, pyarrow.compute as pc, pyarrow.parquet as pq
 from shapely import wkb
 from shapely.geometry import mapping
 out = sys.argv[1]; rel = sys.argv[2] if len(sys.argv) > 2 else "2026-12-16.0"
-X0, Y0, X1, Y1 = (float(v) for v in os.environ.get("BBOX", "106.695,10.755,106.750,10.805").split(","))
+areas = {a["id"]: a["fetch"] for a in json.load(open(pathlib.Path(__file__).resolve().parent.parent / "sources/areas.json"))}
+X0, Y0, X1, Y1 = [float(v) for v in os.environ["BBOX"].split(",")] if "BBOX" in os.environ else areas[pathlib.Path(out).resolve().name]
+os.makedirs(out, exist_ok=True)
 px = os.environ.get("HTTPS_PROXY")
 s3 = fs.S3FileSystem(anonymous=True, region="us-west-2", proxy_options=px, request_timeout=60, connect_timeout=30)
 T = {"building": "buildings", "segment": "transportation", "infrastructure": "base", "land": "base",
-     "land_use": "base", "water": "base", "place": "places"}
+     "land_use": "base", "water": "base", "place": "places", "division_area": "divisions"}
 flt = (pc.field("bbox", "xmin") < X1) & (pc.field("bbox", "xmax") > X0) & (pc.field("bbox", "ymin") < Y1) & (pc.field("bbox", "ymax") > Y0)
 def hits(path):
     for _ in range(4):

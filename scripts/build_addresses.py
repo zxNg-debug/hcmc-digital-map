@@ -5,20 +5,21 @@ No open house-number register exists for the city, so this uses the address and 
 A number is kept only if a street with that name runs near the pin and the number fits its neighbours on that street."""
 import collections, json, pathlib, re, statistics, sys, unicodedata
 import shapely
-from shapely.geometry import shape, Point, box
+from shapely.geometry import shape, Point
 from shapely.ops import unary_union
 from pyproj import Transformer
+import areas
 
 raw = pathlib.Path(sys.argv[1]); out = pathlib.Path(sys.argv[2]) if len(sys.argv) > 2 else pathlib.Path(__file__).resolve().parent.parent / "data"
 to = Transformer.from_crs(4326, 32648, always_xy=True).transform
-load = lambda n: json.load(open(raw / f"{n}.geojson"))["features"]
+load = lambda n: areas.load(raw, n)
 def fold(s):
     s = unicodedata.normalize("NFD", s.lower()).replace("đ", "d")
     return " ".join(re.sub(r"[^a-z0-9]+", " ", "".join(c for c in s if not unicodedata.combining(c))).split())
 def key(s):  # "Đường số 12", "Đ. 12" and "Street 12" are the same street
     s = re.sub(r"^((duong|d|dg|pho|so|street|st) )+(?=.)", "", fold(s)); return re.sub(r"(?<=.) (street|st|road|rd)$", "", s)
 
-area = box(106.6955, 10.7575, 106.7460, 10.8035); streets, names = collections.defaultdict(list), {}
+streets, names = collections.defaultdict(list), {}
 for f in load("segment"):
     p = f["properties"]; n = (p.get("names") or {}).get("primary")
     if p["subtype"] == "road" and n:
@@ -29,7 +30,7 @@ NUM = r"\d+[a-z]{0,2}(?:\s?[/-]\s?\d+[a-z]{0,2})*"
 rows, seen = [], collections.Counter()
 for f in load("place"):
     x, y = f["geometry"]["coordinates"]; a = ((f["properties"].get("addresses") or [{}])[0].get("freeform") or "")
-    if not area.contains(Point(x, y)): continue
+    if not areas.covered(x, y): continue
     for part in [a.split(",")[0], *a.split(",")[1:3]]:
         m = re.match(rf"\s*(?:số\s*)?({NUM})[\s.]+(.+)", part, re.I)
         if not m and len(a.split(",")) > 1 and re.fullmatch(rf"\s*(?:số\s*)?({NUM})\s*", part, re.I): m = re.match(rf"\s*(?:số\s*)?({NUM})[\s,.]+([^,]+)", a, re.I)

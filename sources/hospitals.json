@@ -189,6 +189,69 @@
   ]
  },
  {
+  "id": "h-tudu",
+  "name_en": "Từ Dũ Hospital",
+  "name_vi": "Bệnh viện Từ Dũ",
+  "level": "mat",
+  "address": "284 Cống Quỳnh",
+  "at": [
+   106.685882,
+   10.768823
+  ],
+  "alt": [
+   "Tu Du Maternity Hospital"
+  ],
+  "sources": [
+   {
+    "label": "Medpro",
+    "url": "https://medpro.vn/co-so-y-te/benh-vien-phong-kham-tphcm/ben-thanh"
+   }
+  ]
+ },
+ {
+  "id": "h-sih",
+  "name_en": "Saigon International Women's Hospital",
+  "name_vi": "Bệnh viện Phụ sản Quốc tế Sài Gòn",
+  "level": "mat",
+  "address": "63 Bùi Thị Xuân",
+  "at": [
+   106.68859,
+   10.76966
+  ],
+  "alt": [
+   "SIHospital"
+  ],
+  "sources": [
+   {
+    "label": "Medpro",
+    "url": "https://medpro.vn/co-so-y-te/benh-vien-phong-kham-tphcm/ben-thanh"
+   }
+  ]
+ },
+ {
+  "id": "h-tandinh",
+  "name_en": "Tân Định General Hospital",
+  "name_vi": "Bệnh viện Đa khoa Tân Định",
+  "level": "gen",
+  "address": "338 Hai Bà Trưng",
+  "at": [
+   106.68963,
+   10.79021
+  ],
+  "note_en": "Also listed as District 1 Hospital, campus 1.",
+  "note_vi": "Cũng được ghi là Bệnh viện Quận 1, cơ sở 1.",
+  "alt": [
+   "Bệnh viện Quận 1",
+   "District 1 Hospital"
+  ],
+  "sources": [
+   {
+    "label": "Medpro",
+    "url": "https://medpro.vn/co-so-y-te/benh-vien-phong-kham-tphcm/tan-dinh"
+   }
+  ]
+ },
+ {
   "id": "h-thuthiem",
   "name_en": "Planned international hospital, zone 6",
   "name_vi": "Bệnh viện quốc tế quy hoạch, khu 6",

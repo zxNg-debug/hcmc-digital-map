@@ -8,6 +8,7 @@ import numpy as np, shapely
 from shapely.geometry import shape, mapping, LineString, Point, Polygon, MultiPolygon
 from shapely.ops import unary_union, substring
 from pyproj import Transformer
+import areas
 
 root = pathlib.Path(__file__).resolve().parent.parent; out = pathlib.Path(sys.argv[2]) if len(sys.argv) > 2 else root / "data"
 SPEED, MINUTES, EDGE = 80, (5, 10, 15), 45  # metres a minute (4.8 km/h); ranges; how far a range spreads from the street
@@ -19,7 +20,7 @@ def walkable(p):
     flags = str(p.get("road_flags")); name = (p.get("names") or {}).get("primary") or ""
     return p["subtype"] == "road" and p["class"] != "motorway" and "is_under_construction" not in flags and not name.startswith("Hầm")
 lines = [utm(shape(f["geometry"])) for f in load(sys.argv[1])["features"] if walkable(f["properties"])]
-plan = load(root / "sources/plan.json"); footbridge = utm(LineString(next(p for p in plan["projects"] if p["id"] == "footbridge")["line"]))
+footbridge = utm(LineString(next(p for q in areas.plans.values() for p in q["projects"] if p["id"] == "footbridge")["line"]))
 def network(extra):
     ids, xy, edges = {}, [], []
     def node(c):
@@ -36,7 +37,7 @@ def network(extra):
     adj = [[] for _ in xy]
     for a, b, d in edges: adj[a].append((b, d)); adj[b].append((a, d))
     return xy, edges, adj, shapely.STRtree([LineString([xy[a], xy[b]]) for a, b, _ in edges])
-nets = {"m1": network([]), "m2": network([footbridge])}
+today = network([]); nets = {"m1": today, "m2": network([footbridge]), "m2w": today}
 def reach(key, p, limit):
     """Walking distance to every node. A station has several exits, so every street within 80 m of it is a start."""
     xy, edges, adj, tree = nets[key]; dist, heap = {}, []

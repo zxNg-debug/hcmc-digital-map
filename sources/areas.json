@@ -1,0 +1,4 @@
+[
+ {"id": "thu-thiem", "name_en": "Thủ Thiêm", "name_vi": "Thủ Thiêm", "places_en": "Thủ Thiêm and nearby", "places_vi": "Thủ Thiêm và lân cận", "box": [106.6955, 10.7575, 106.746, 10.8035], "fetch": [106.695, 10.755, 106.75, 10.805], "view": [106.7195, 10.7735]},
+ {"id": "district-1", "name_en": "District 1", "name_vi": "Quận 1 cũ", "places_en": "District 1 and nearby", "places_vi": "Quận 1 cũ và lân cận", "box": [106.68, 10.7525, 106.7155, 10.7975], "fetch": [106.679, 10.75, 106.713, 10.798], "view": [106.6985, 10.7748], "wards": ["Phường Sài Gòn", "Phường Tân Định", "Phường Bến Thành", "Phường Cầu Ông Lãnh"]}
+]

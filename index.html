@@ -2,8 +2,8 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Thủ Thiêm today and planned</title>
-<meta name="claude:search" content="Interactive 2D and 3D map of Thủ Thiêm in Ho Chi Minh City. Drag a divider to compare today's buildings with the planned future, move a year slider to see what is due by then, search for a street, landmark, station or project, tap a zone, building or project for its limits, dates and sources, and switch between English and Vietnamese. Pale street map with coloured planning zones; also an urban planning viewer or before-and-after swipe map.">
+<title>Ho Chi Minh City today and planned</title>
+<meta name="claude:search" content="Interactive 2D and 3D map of Ho Chi Minh City, so far Thủ Thiêm and District 1. Drag a divider to compare today's buildings with the planned future, move a year slider to see what is due by then, search for a street, landmark, station or project, tap a zone, building or project for its limits, dates and sources, and switch between English and Vietnamese. Pale street map with coloured planning zones; also an urban planning viewer or before-and-after swipe map.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#0b4f6c">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap">
@@ -12,7 +12,7 @@
 </head>
 <body>
 <header>
-  <h1 data-t="title">Thủ Thiêm today and planned</h1>
+  <h1 data-t="title">Ho Chi Minh City today and planned</h1>
   <div class="tools">
     <div class="seg" id="mode" role="group" aria-label="View">
       <button data-v="now" data-t="now">Today</button><button data-v="both" data-t="both" aria-pressed="true">Compare</button><button data-v="plan" data-t="plan">Planned</button>
@@ -27,9 +27,10 @@
     <div id="b" class="map"></div>
     <div id="bar" role="slider" tabindex="0" aria-label="Compare today and planned" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50"><i></i></div>
     <b class="tag l" data-t="now">Today</b><b class="tag r" data-t="plan">Planned</b>
+    <select id="area" data-a="areaL" aria-label="Area on the map"><option>Thủ Thiêm</option></select>
     <div id="foot">
     <div id="time" hidden>
-      <input type="range" id="year" min="0" max="4" step="1" value="4" data-a="year">
+      <input type="range" id="year" min="0" max="5" step="1" value="5" data-a="year">
       <div id="ticks"></div>
       <p id="count" role="status"></p>
     </div>

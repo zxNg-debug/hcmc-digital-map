@@ -477,5 +477,189 @@
   "text_en": "Riverside park at the foot of Landmark 81.",
   "text_vi": "Công viên ven sông dưới chân Landmark 81.",
   "sources": []
+ },
+ {
+  "id": "palace",
+  "icon": "civic",
+  "rank": 1,
+  "at": [
+   106.69537,
+   10.777
+  ],
+  "name_en": "Independence Palace",
+  "name_vi": "Dinh Độc Lập",
+  "text_en": "Former presidential palace, where the war ended on 30 April 1975. Now a museum.",
+  "text_vi": "Nơi kết thúc chiến tranh ngày 30/4/1975, nay là di tích và bảo tàng.",
+  "sources": [
+   {
+    "label": "Wikipedia, historic buildings in Ho Chi Minh City",
+    "url": "https://en.wikipedia.org/wiki/List_of_historic_buildings_in_Ho_Chi_Minh_City"
+   }
+  ],
+  "building": 1
+ },
+ {
+  "id": "citymuseum",
+  "icon": "museum",
+  "rank": 2,
+  "at": [
+   106.69965,
+   10.77593
+  ],
+  "name_en": "Museum of Ho Chi Minh City",
+  "name_vi": "Bảo tàng Thành phố Hồ Chí Minh",
+  "text_en": "City history museum in the former Gia Long Palace.",
+  "text_vi": "Bảo tàng lịch sử Thành phố, trong Dinh Gia Long cũ.",
+  "sources": [
+   {
+    "label": "Wikipedia, historic buildings in Ho Chi Minh City",
+    "url": "https://en.wikipedia.org/wiki/List_of_historic_buildings_in_Ho_Chi_Minh_City"
+   }
+  ],
+  "building": 1
+ },
+ {
+  "id": "finearts",
+  "icon": "museum",
+  "rank": 2,
+  "at": [
+   106.69922,
+   10.76995
+  ],
+  "name_en": "Fine Arts Museum",
+  "name_vi": "Bảo tàng Mỹ thuật",
+  "text_en": "Vietnamese art in a former merchant's mansion.",
+  "text_vi": "Mỹ thuật Việt Nam trong ngôi nhà cũ của một thương gia.",
+  "sources": [],
+  "building": 1
+ },
+ {
+  "id": "tandinhchurch",
+  "icon": "church",
+  "rank": 1,
+  "at": [
+   106.69064,
+   10.78833
+  ],
+  "name_en": "Tân Định Church",
+  "name_vi": "Nhà thờ Tân Định",
+  "text_en": "The pink Catholic church on Hai Bà Trưng street.",
+  "text_vi": "Nhà thờ Công giáo màu hồng trên đường Hai Bà Trưng.",
+  "sources": [],
+  "building": 1
+ },
+ {
+  "id": "huyensi",
+  "icon": "church",
+  "rank": 2,
+  "at": [
+   106.68896,
+   10.76861
+  ],
+  "name_en": "Huyện Sỹ Church",
+  "name_vi": "Nhà thờ Huyện Sỹ",
+  "text_en": "Catholic church on Tôn Thất Tùng street.",
+  "text_vi": "Nhà thờ Công giáo trên đường Tôn Thất Tùng.",
+  "sources": [],
+  "building": 1
+ },
+ {
+  "id": "mariamman",
+  "icon": "temple",
+  "rank": 2,
+  "at": [
+   106.69556,
+   10.77229
+  ],
+  "name_en": "Sri Mariamman Temple",
+  "name_vi": "Đền Sri Mariamman",
+  "text_en": "Hindu temple near Bến Thành market.",
+  "text_vi": "Đền Hindu gần chợ Bến Thành.",
+  "sources": [],
+  "building": 1
+ },
+ {
+  "id": "tranhungdao",
+  "icon": "temple",
+  "rank": 3,
+  "at": [
+   106.6945,
+   10.79104
+  ],
+  "name_en": "Trần Hưng Đạo Temple",
+  "name_vi": "Đền Đức Thánh Trần Hưng Đạo",
+  "text_en": "Temple to the general who defeated the Mongol invasions.",
+  "text_vi": "Đền thờ vị tướng đánh thắng quân Nguyên Mông.",
+  "sources": []
+ },
+ {
+  "id": "taodan",
+  "icon": "park",
+  "rank": 1,
+  "at": [
+   106.69253,
+   10.77445
+  ],
+  "name_en": "Tao Đàn Park",
+  "name_vi": "Công viên Tao Đàn",
+  "text_en": "Large park behind the Independence Palace. A Line 2 station is being built beside it.",
+  "text_vi": "Công viên lớn phía sau Dinh Độc Lập. Ga metro số 2 đang được xây bên cạnh.",
+  "sources": []
+ },
+ {
+  "id": "park239",
+  "icon": "park",
+  "rank": 2,
+  "at": [
+   106.69394,
+   10.7695
+  ],
+  "name_en": "23 September Park",
+  "name_vi": "Công viên 23 Tháng 9",
+  "text_en": "Long park between Lê Lai and Phạm Ngũ Lão streets.",
+  "text_vi": "Công viên dài giữa đường Lê Lai và Phạm Ngũ Lão.",
+  "sources": []
+ },
+ {
+  "id": "levantam",
+  "icon": "park",
+  "rank": 2,
+  "at": [
+   106.69378,
+   10.78822
+  ],
+  "name_en": "Lê Văn Tám Park",
+  "name_vi": "Công viên Lê Văn Tám",
+  "text_en": "Park between Hai Bà Trưng, Võ Thị Sáu and Điện Biên Phủ streets.",
+  "text_vi": "Công viên giữa các đường Hai Bà Trưng, Võ Thị Sáu và Điện Biên Phủ.",
+  "sources": []
+ },
+ {
+  "id": "buivien",
+  "icon": "walk",
+  "rank": 2,
+  "at": [
+   106.69275,
+   10.76684
+  ],
+  "name_en": "Bùi Viện walking street",
+  "name_vi": "Phố đi bộ Bùi Viện",
+  "text_en": "Nightlife street in the backpacker quarter.",
+  "text_vi": "Phố đi bộ về đêm trong khu phố Tây.",
+  "sources": []
+ },
+ {
+  "id": "bookstreet",
+  "icon": "walk",
+  "rank": 3,
+  "at": [
+   106.69982,
+   10.78056
+  ],
+  "name_en": "Nguyễn Văn Bình book street",
+  "name_vi": "Đường sách Nguyễn Văn Bình",
+  "text_en": "Pedestrian street of bookshops beside the Central Post Office.",
+  "text_vi": "Đường đi bộ với các gian sách, cạnh Bưu điện Trung tâm.",
+  "sources": []
  }
 ]
