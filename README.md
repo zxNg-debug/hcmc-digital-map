@@ -35,6 +35,8 @@ The side panel has one tab per section: projects, numbers, plan totals, location
 
 Hospitals (`sources/hospitals.json`) are kept by hand and checked against published lists. Clinics and cosmetic hospitals are left out. The planned hospital in zone 6 only shows in the full plan, and its position is approximate.
 
+On phones the map fills the screen and the side panel becomes a sheet to pull up. The page opens on the planned map instead of the comparison, and leaves out the buildings of a map that is not showing, to save memory. If the browser takes away the drawing memory (`webglcontextlost`), both maps are made again at the same place.
+
 Schools (`data/schools.json`) are grouped by level, from preschool to university. Most positions come from school outlines in OpenStreetMap. Others come from business listings and can be tens of metres off, or out of date. Some small schools are missing. Lot 3-4, a school site in the zoning plan, only shows in the full plan.
 
 Search covers house numbers, lot codes, streets, landmarks, schools, hospitals, projects, metro stations, zones and named buildings, with or without Vietnamese accents.

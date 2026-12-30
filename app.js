@@ -2,7 +2,7 @@
 {
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const T = {
- en: { title: "Thủ Thiêm today and planned", now: "Today", both: "Compare", plan: "Planned", loading: "Loading the map", failed: "The map could not load. Reload the page to try again.",
+ en: { title: "Thủ Thiêm today and planned", now: "Today", both: "Compare", plan: "Planned", loading: "Loading the map", redraw: "Drawing the map again", stopped: "The map stopped drawing.", retry: "Draw it again", failed: "The map could not load. Reload the page to try again.",
   intro: "Drag the divider to compare, and move the year slider to see what is due by then. Tap a zone, building or project for its details.", residents: "planned residents", workers: "planned workers", area: "hectares",
   year: "Year shown on the planned side", full: "Full plan", y0: "Now", by: "End of", sites: "Under way now", count: (d, u) => `${d} finished, ${u} being built (target dates)`, countFull: "All projects, with or without a date", fin: y => `Finished by the end of ${y}`, bld: "Being built", bldNow: "Being built now", dated: "With a target date", undated: "No date yet", none0: "None yet", dueBy: d => `due ${d}`, k4: "Under construction in the year shown",
   find: "Address, lot, street or project", results: "Search results", nohit: "Nothing found on this map. Try a shorter name.", street: "Street", near: "near", landmark: "Landmark", project: "Project", station: "Station",
@@ -24,7 +24,7 @@ const T = {
   z2: "These totals cover zones 2a, 2b and 2c together.", lakeNote: "This 33 ha site holds the administrative centre, theatre and central lake. Its detailed plan was approved in April 2026. The lake outline is a sketch at the published 12 ha.",
   h: { pub: "Published height", osm: "Height from OpenStreetMap", est: "Height estimated from 2023 satellite data", none: "Height unknown, drawn at 4 m" }, sampleT: "Sample volume", sampleP: "This shows how much building the zone's average limits would allow here. No design for this block is shown.",
   about: "About the data", aboutP: "Buildings, roads and water come from Overture Maps and OpenStreetMap (Dec 2026). Hospitals were checked by hand against published lists. Schools come from the same maps, with some added from business listings, so check with the school before relying on them. Missing heights are estimated from Google Open Buildings 2.5D (2023). Zones were traced by hand. This is not an official planning document.", checked: "Plan sources checked", central: "Central lake" },
- vi: { title: "Thủ Thiêm hôm nay và quy hoạch", now: "Hiện trạng", both: "So sánh", plan: "Quy hoạch", loading: "Đang tải bản đồ", failed: "Không tải được bản đồ. Hãy tải lại trang.",
+ vi: { title: "Thủ Thiêm hôm nay và quy hoạch", now: "Hiện trạng", both: "So sánh", plan: "Quy hoạch", loading: "Đang tải bản đồ", redraw: "Đang vẽ lại bản đồ", stopped: "Bản đồ đã ngừng vẽ.", retry: "Vẽ lại", failed: "Không tải được bản đồ. Hãy tải lại trang.",
   intro: "Kéo thanh chia để so sánh, và kéo thanh năm để xem dự án nào xong khi đó. Chạm vào khu, tòa nhà hoặc dự án để xem chi tiết.", residents: "dân cư dự kiến", workers: "người làm việc dự kiến", area: "hecta",
   year: "Năm hiển thị ở phía quy hoạch", full: "Toàn bộ", y0: "Nay", by: "Cuối năm", sites: "Đang thi công", count: (d, u) => `${d} xong, ${u} đang xây (mốc dự kiến)`, countFull: "Mọi dự án, kể cả chưa rõ thời gian", fin: y => `Xong trước cuối năm ${y}`, bld: "Đang xây dựng", bldNow: "Hiện đang xây dựng", dated: "Đã có mốc thời gian", undated: "Chưa rõ thời gian", none0: "Chưa có", dueBy: d => `dự kiến ${d}`, k4: "Đang xây dựng ở năm được chọn",
   find: "Số nhà, lô đất, đường, dự án", results: "Kết quả tìm kiếm", nohit: "Không tìm thấy trên bản đồ này. Hãy thử tên ngắn hơn.", street: "Đường", near: "gần", landmark: "Địa danh", project: "Dự án", station: "Ga",
@@ -50,6 +50,7 @@ const ZC = { 1: "#f08a7b", "2a": "#d96fa8", "2b": "#c58ad0", "2c": "#eeb0c8", 3:
 let lang = "en", mode = "both", dim = 3, split = .34, sel = null, D = {}, A, B, sample = true, show = { lms: true, schools: true, hospitals: true }, unfolded = new Set(), step = 4, tab = "projects", kept = 0;
 // On small touch screens names and icons are drawn larger and less crowded.
 const phone = matchMedia("(max-width:500px),(max-width:820px) and (min-height:501px)"), SMALL = phone.matches || matchMedia("(max-height:500px)").matches, BIG = SMALL ? 1.15 : 1;
+if (SMALL) mode = "plan"; // one full map is easier to see than two halves, and lighter for the phone
 // Stops on the year slider. No project has a target date after 2030, so the last stop is the whole plan.
 const YEARS = [2026, 2027, 2028, 2030, 9999], FULL = 9999;
 try { lang = localStorage.getItem("lang") || (/^vi/.test(navigator.language) ? "vi" : "en"); } catch { }
@@ -109,7 +110,8 @@ const siteLayer = k => { const g = SITES[k]; return { id: g.layer, type: "symbol
   layout: { "visibility": "none", "icon-image": g.icon, "icon-padding": 0, "icon-allow-overlap": k === "hospitals", "text-font": ["Be Vietnam Pro", "sans-serif"], "text-size": 12, "text-variable-anchor": ["left", "right", "top", "bottom"], "text-radial-offset": 1.2, "text-justify": "auto", "text-optional": true, "text-max-width": 9 },
   paint: { "text-color": g.color, "text-halo-color": "#fff", "text-halo-width": 2.5 } }; };
 const EMPTY = { type: "FeatureCollection", features: [] };
-const bigger = l => { const s = l.layout && l.layout["text-size"]; if (SMALL && s) l.layout["text-size"] = Array.isArray(s) ? s.map((v, i) => i > 3 && i % 2 === 0 ? v * BIG : v) : s * BIG; return l; };
+const bigger = l => { if (SMALL && /^(bld|smp|prj|site)[23]$/.test(l.id)) l.layout = { visibility: "none" }; // turned on by layers(), once the rest is drawn
+  const s = l.layout && l.layout["text-size"]; if (SMALL && s) l.layout["text-size"] = Array.isArray(s) ? s.map((v, i) => i > 3 && i % 2 === 0 ? v * BIG : v) : s * BIG; return l; };
 const src = l => ({ version: 8, sources: Object.fromEntries(FILES.filter(f => f !== "plan" && f !== "stats").map(f => [f, fc(f)]).concat([["hit", { type: "geojson", data: EMPTY }]])), light: { anchor: "map", position: [1.3, 210, 40], intensity: .35 }, layers: l.map(bigger) });
 const nowStyle = () => src([...base(), poly("water", "water", "#9cc9dc"), ...roads(), rail(0),
   { id: "area", type: "line", source: "zones", paint: { "line-color": "#0b4f6c", "line-width": 1, "line-opacity": .35 } },
@@ -389,16 +391,18 @@ $("#hits").addEventListener("click", e => { const l = e.target.closest("[data-i]
 
 // ---- controls
 function layers() {
-  for (const m of [A, B]) for (const l of m.getStyle().layers) { const k = /^(bld|smp|prj|site)([23])$/.exec(l.id); if (k) m.setLayoutProperty(l.id, "visibility", +k[2] === dim && (k[1] !== "smp" || sample && YEARS[step] === FULL) ? "visible" : "none"); }
+  const idle = SMALL && (mode === "plan" ? A : mode === "now" ? B : null); // phones drop the buildings of a map that is not showing, to save memory
+  for (const m of [A, B]) for (const l of m.getStyle().layers) { const k = /^(bld|smp|prj|site)([23])$/.exec(l.id); if (k) m.setLayoutProperty(l.id, "visibility", m !== idle && +k[2] === dim && (k[1] !== "smp" || sample && YEARS[step] === FULL) ? "visible" : "none"); }
 }
 function wipe() {
   const x = mode === "now" ? 1 : mode === "plan" ? 0 : split;
   $("#b").style.clipPath = `inset(0 0 0 ${x * 100}%)`; $("#a").style.clipPath = `inset(0 ${(1 - x) * 100}% 0 0)`;
   $("#bar").style.left = split * 100 + "%"; $("#bar").setAttribute("aria-valuenow", Math.round(split * 100)); $("#stage").dataset.mode = mode;
 }
+const press = (k, v) => $$(`#${k} button`).forEach(b => b.setAttribute("aria-pressed", b.dataset.v === String(v)));
 function set(k, v) {
-  $$(`#${k} button`).forEach(b => b.setAttribute("aria-pressed", b.dataset.v === String(v)));
-  if (k === "mode") { mode = v; wipe(); }
+  press(k, v);
+  if (k === "mode") { mode = v; wipe(); if (SMALL) layers(); }
   if (k === "dim") { dim = +v; layers(); A.dragRotate[dim === 3 ? "enable" : "disable"](); B.dragRotate[dim === 3 ? "enable" : "disable"](); A.easeTo({ pitch: dim === 3 ? 55 : 0, bearing: dim === 3 ? -18 : 0, duration: 600 }); }
   if (k === "lang") { lang = v; try { localStorage.setItem("lang", v); } catch { } words(); }
 }
@@ -433,9 +437,40 @@ async function start() {
   words(); sheet(0); await document.fonts.load("400 16px 'Be Vietnam Pro'", "Đường Hữu").catch(() => 0); let got = 0; const tick = n => { got += n; $("#pct").textContent = (got / 1048576).toFixed(1) + " MB"; };
   await Promise.all(FILES.map(n => get(n, tick)));
   const wide = $("#stage").clientWidth > 640;
-  const o = { center: [106.7195, 10.7735], zoom: wide ? 14.35 : phone.matches ? 13.75 : 13.6, pitch: SMALL ? 45 : 55, bearing: -18, minZoom: 11.5, maxZoom: 18.5, maxPitch: 70, maxBounds: [[106.690, 10.745], [106.760, 10.810]], attributionControl: false, pixelRatio: Math.min(devicePixelRatio, 2) }; // sharper than 2 only costs phones speed
+  await draw({ center: [106.7195, 10.7735], zoom: wide ? 14.35 : phone.matches ? 13.75 : 13.6, pitch: SMALL ? 45 : 55, bearing: -18 });
+}
+// Phones can take the drawing memory away from a page, which leaves the map blank. Browsers do not always give it back in
+// a usable state, so both maps are made again. If that keeps happening, first go lighter, then stop and offer a button.
+let drops = [], building = false;
+async function draw(view, again) {
+  building = true; for (const e of ["header", "#panel", "#foot"]) $(e).inert = !!again;
+  try { for (;;) { if (again) await recover(view); try { return await make(view); } catch (e) { if (!e.dropped) throw e; again = true; } } }
+  finally { building = false; for (const e of ["header", "#panel", "#foot"]) $(e).inert = false; }
+}
+async function recover(view) {
+  const old = [A, B], load = $("#load"); A = B = null; made = []; here = [];
+  for (const m of old) try { m && m.remove(); } catch (e) { console.warn(e); }
+  $("#a").replaceChildren(); $("#b").replaceChildren(); load.hidden = false; load.textContent = t("redraw");
+  if (document.hidden) await new Promise(ok => document.addEventListener("visibilitychange", ok, { once: true }));
+  drops = drops.filter(d => Date.now() - d < 60000).concat(Date.now());
+  if (drops.length > 1) { dim = 2; view.pitch = view.bearing = 0; if (mode === "both") mode = "plan"; }
+  if (drops.length > 2) {
+    load.innerHTML = `${t("stopped")} <button>${t("retry")}</button>`;
+    await new Promise(ok => load.querySelector("button").addEventListener("click", ok, { once: true })); drops = []; load.textContent = t("redraw");
+  }
+}
+function dropped(m) { // a map lost its drawing memory while in use
+  if (building || !A || m !== A && m !== B) return;
+  const c = A.getCenter(); draw({ center: [c.lng, c.lat], zoom: A.getZoom(), pitch: A.getPitch(), bearing: A.getBearing() }, true).catch(e => { console.error(e); $("#load").textContent = t("failed"); });
+}
+const check = () => { if (!document.hidden && A && B) for (const m of [A, B]) if (m.painter && m.painter.context.gl.isContextLost()) return dropped(m); };
+document.addEventListener("visibilitychange", check); addEventListener("pageshow", check);
+async function make(view) {
+  const o = { ...view, minZoom: 11.5, maxZoom: 18.5, maxPitch: 70, maxBounds: [[106.690, 10.745], [106.760, 10.810]], attributionControl: false, pixelRatio: Math.min(devicePixelRatio, 2) }; // sharper than 2 only costs phones speed
   A = new maplibregl.Map({ container: "a", style: nowStyle(), ...o }); B = new maplibregl.Map({ container: "b", style: planStyle(), ...o });
-  let busy = false; const sync = (x, y) => x.on("move", () => { if (busy) return; busy = true; y.jumpTo({ center: x.getCenter(), zoom: x.getZoom(), pitch: x.getPitch(), bearing: x.getBearing() }); busy = false; $("#stage").classList.toggle("far", x.getZoom() < 14.9); });
+  const mine = [A, B], lost = new Promise((_, no) => mine.forEach(m => m.getCanvas().addEventListener("webglcontextlost", () => { no(Object.assign(Error("context lost"), { dropped: true })); dropped(m); }))); lost.catch(() => 0);
+  let busy = false; const sync = (x, y) => x.on("move", e => { if (busy || y.isMoving() && !e.originalEvent) return; busy = true; if (y.isMoving()) y.stop(); // a resize must not cut off a flight, but a hand on the map does
+    y.jumpTo({ center: x.getCenter(), zoom: x.getZoom(), pitch: x.getPitch(), bearing: x.getBearing() }); busy = false; $("#stage").classList.toggle("far", x.getZoom() < 14.9); });
   sync(A, B); sync(B, A); $("#stage").classList.toggle("far", o.zoom < 14.9);
   for (const m of [A, B]) m.addControl(new maplibregl.NavigationControl({ visualizePitch: true }), "bottom-right");
   // Lines and stations are thin, so accept a tap within a few pixels of them.
@@ -454,8 +489,9 @@ async function start() {
     else { const z = B.queryRenderedFeatures(e.point, { layers: ["zones"] })[0]; if (z) zone(z.properties.id); }
   });
   for (const m of [A, B]) for (const l of [...SITEL, "lm1", "lm2", "lm3", "stop", "rail", "railp", "bridge"]) if (m === B || !/railp|bridge/.test(l)) { m.on("mouseenter", l, () => m.getCanvas().style.cursor = "pointer"); m.on("mouseleave", l, () => m.getCanvas().style.cursor = ""); }
-  await Promise.all([A, B].map(m => m.loaded() ? 0 : new Promise(r => m.once("load", r))));
-  await icons(); $("#time").hidden = false; $("#q").disabled = false; layers(); wipe(); words(); sheet(level); $("#load").remove(); window.maps = [A, B];
+  await Promise.race([lost, Promise.all(mine.map(m => m.loaded() ? 0 : new Promise(r => m.once("load", r))))]);
+  await icons(); $("#time").hidden = false; $("#q").disabled = false; layers(); wipe(); words(); sheet(level); press("mode", mode); press("dim", dim); if (dim === 2) for (const m of mine) m.dragRotate.disable();
+  $("#load").hidden = true; window.maps = mine;
 }
 start().catch(e => { console.error(e); $("#load").textContent = t("failed"); });
 }
