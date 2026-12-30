@@ -99,7 +99,7 @@ function panel() {
   const s = $("#side"), back = `<button class="back" id="back">← ${t("all")}</button>`; let h;
   if (!sel) {
     const P = [...D.plan.projects].sort((a, b) => (a.date || "9") < (b.date || "9") ? -1 : 1), q = D.plan.plan;
-    h = `<div id="works2" class="works"></div><p>${t("intro")}</p><section id="nums"></section><div class="big"><div><b>${nf(q.area_ha)}</b><span>${t("area")}</span></div><div><b>${nf(q.residents)}</b><span>${t("residents")}</span></div><div><b>${nf(q.workers)}</b><span>${t("workers")}</span></div></div>
+    h = `<div id="works"></div><p>${t("intro")}</p><section id="nums"></section><div class="big"><div><b>${nf(q.area_ha)}</b><span>${t("area")}</span></div><div><b>${nf(q.residents)}</b><span>${t("residents")}</span></div><div><b>${nf(q.workers)}</b><span>${t("workers")}</span></div></div>
     <p class="mute"><a href="${esc(q.url)}">${esc(law(q))}</a></p>
     <h3>${t("key")}</h3><ul class="key"><li><i style="background:#e0a030"></i>${t("k0")}</li><li><i style="background:#c9b8a3"></i>${t("k1")}</li><li><i style="background:#d7263d"></i>${t("k2")}</li><li><i style="background:${SITE}"></i>${t("k4")}</li><li><i style="background:#8f7fd188;outline:1px solid #8f7fd1"></i>${t("k3")}</li></ul>
     <label class="chk"><input type="checkbox" id="smp" ${sample ? "checked" : ""}>${t("showSample")}</label><br><label class="chk"><input type="checkbox" id="slm" ${showLm ? "checked" : ""}>${t("showLm")}</label>
@@ -209,17 +209,22 @@ function time() {
   numbers(); works(); layers();
 }
 const brief = p => SHORT[lang][p.id] || BRIEF[lang][p.id] || pname(p);
-function works() { // names the projects behind the count: in the slider card, and in the side list on phones
+function works() { // names the projects behind the count on the slider, at the top of the side panel
+  const box = $("#works"); if (!box) return;
   const Y = YEARS[step], P = D.plan.projects.filter(p => p.status !== "open").sort((a, b) => (a.date || "9") < (b.date || "9") ? -1 : 1), done = P.filter(p => due(p) <= Y && p.date), going = P.filter(p => due(p) > Y && p.status === "building");
   const list = (head, l, note) => `<div><h4>${head}</h4>${l.length ? `<ul>${l.map(p => `<li><button data-p="${p.id}"><span>${esc(brief(p))}</span><small>${note(p)}</small></button></li>`).join("")}</ul>` : `<p>${t("none0")}</p>`}</div>`;
   const date = p => when(p.date), soon = p => p.date ? t("dueBy")(when(p.date)) : t("nodate");
   const html = Y === FULL ? list(t("dated"), done, date) + list(t("undated"), P.filter(p => !p.date), p => t("s")[p.status].split(",")[0]) : (step ? list(t("fin")(Y), done, date) + list(t("bld"), going, soon) : list(t("bldNow"), going, soon));
-  for (const e of [$("#works"), $("#works2")]) if (e) { e.innerHTML = html; e.classList.toggle("one", !step); }
+  box.innerHTML = html;
 }
-$("#works").addEventListener("click", e => { const b = e.target.closest("[data-p]"); if (b) pickP(b.dataset.p); });
 function year(i) { step = i; time(); if (sel && (sel.p && !shown(sel.p) || sel.s && YEARS[step] < FULL)) pick(null); else light(); }
-$("#year").addEventListener("input", e => year(+e.target.value));
-$("#ticks").addEventListener("click", e => e.target.dataset.i && year(+e.target.dataset.i));
+function slide(i) { // moving the slider by hand brings the project list back into view
+  if ($("#q").value) { $("#q").value = ""; search(); }
+  year(i); if (sel) pick(null);
+  const side = $("#side"); if (side.scrollTop > $("#works").offsetHeight) side.scrollTop = 0;
+}
+$("#year").addEventListener("input", e => slide(+e.target.value));
+$("#ticks").addEventListener("click", e => e.target.dataset.i && slide(+e.target.dataset.i));
 
 // ---- search
 const fold = s => s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/đ/g, "d").replace(/[^a-z0-9]+/g, " ").trim();
