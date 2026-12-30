@@ -6,7 +6,7 @@ import pyarrow.fs as fs, pyarrow.dataset as ds, pyarrow.compute as pc, pyarrow.p
 from shapely import wkb
 from shapely.geometry import mapping
 out = sys.argv[1]; rel = sys.argv[2] if len(sys.argv) > 2 else "2026-12-16.0"
-X0, Y0, X1, Y1 = 106.695, 10.755, 106.750, 10.805
+X0, Y0, X1, Y1 = (float(v) for v in os.environ.get("BBOX", "106.695,10.755,106.750,10.805").split(","))
 px = os.environ.get("HTTPS_PROXY")
 s3 = fs.S3FileSystem(anonymous=True, region="us-west-2", proxy_options=px, request_timeout=60, connect_timeout=30)
 T = {"building": "buildings", "segment": "transportation", "infrastructure": "base", "land": "base",

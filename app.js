@@ -6,11 +6,12 @@ const T = {
   intro: "Drag the divider to compare, and move the year slider to see what is due by then. Tap a zone, building or project for its details.", residents: "planned residents", workers: "planned workers", area: "hectares",
   year: "Year shown on the planned side", full: "Full plan", y0: "Now", by: "End of", sites: "Under way now", count: (d, u) => `${d} finished, ${u} being built (target dates)`, countFull: "All projects, with or without a date", fin: y => `Finished by the end of ${y}`, bld: "Being built", bldNow: "Being built now", dated: "With a target date", undated: "No date yet", none0: "None yet", dueBy: d => `due ${d}`, k4: "Under construction in the year shown",
   find: "Address, lot, street or project", results: "Search results", nohit: "Nothing found on this map. Try a shorter name.", street: "Street", near: "near", landmark: "Landmark", project: "Project", station: "Station",
+  walkT: "Landmarks on foot", w5: "Within 5 minutes", w10: "5 to 10 minutes", w15: "10 to 15 minutes", min: "min", noLm: "No landmarks", noLmAll: "None of the landmarks on this map are within 15 minutes.", walkNote: "Ranges follow today's streets at 4.8 km/h, so the river counts as a barrier except at bridges. Station points are approximate.", walkM2: "Line 2 ranges also use the footbridge due in 2027.", otherStops: "Other stations",
   nums: "In numbers", numB: "Buildings", numF: "Floor area", numH: "Average height", numG: "Green space", numW: "Water", mil: "million m²", same: "no change", numPlan: (f, g, w) => `For comparison, the approved 2012 plan sets ${f} million m² of floor area, ${g} ha of public green space and ${w} ha of water. This map draws less of both, because it leaves out many of the plan's canals and small parks.`, numNote: "Estimates from this map, for the zones only and without the Saigon River.", numFull: "Most of the added floor area is sample volumes, not real designs.", numHow: "How these are worked out",
   numHowP: "Floor area is each building's footprint times its floors. Where floors are unknown, one floor is taken as 3.6 m. Buildings with unknown height count as one floor and are left out of the average height. Each planned tower counts as one building. Green space is mapped parks, grass, woodland and wetland today, including land that is waiting to be built on. Dated projects count from the end of their target year. Undated projects and sample volumes count only in the full plan.",
   house: "House number", nearTo: n => `Nearest known number to ${n}`, noNum: "Number not found, showing the street", houseNote: "This position comes from the map pins of businesses listed at the address. It can be tens of metres off, and many homes are not listed.", lot: "Lot", newCode: "New code", lotArea: "Area", lotZone: "Only the zone of this lot is known, so the map shows the zone. Its exact position was not found in public sources.", lotApprox: "The position of this lot is approximate, and its outline is not drawn.",
   key: "What is certain", k1: "Standing today", k2: "Announced project. Its position can be approximate.", k3: "Sample volume. Drawn from the zone's average density and height limit, not a real design.", showSample: "Show sample volumes",
-  projects: "Projects by date", nodate: "No date", all: "Back to the list", lms: "Landmarks", showLm: "Show landmarks", k0: "Landmark", source: "Sources", status: "Status", finish: "Target", opened: "Opened", floors: "Floors", height: "Height", maxf: "Maximum floors", res: "Planned residents", wrk: "Planned workers", far: "Average floor-area ratio", zone: "Zone", building: "Building", none: "None planned", stops: "Stations", stopNote: "Tap a station to find it. Station points are approximate.", off: "Outside this map",
+  projects: "Projects by date", nodate: "No date", all: "Back to the list", lms: "Landmarks", showLm: "Show landmarks", k0: "Landmark", source: "Sources", status: "Status", finish: "Target", opened: "Opened", floors: "Floors", height: "Height", maxf: "Maximum floors", res: "Planned residents", wrk: "Planned workers", far: "Average floor-area ratio", zone: "Zone", building: "Building", none: "None planned", stops: "Stations", stopNote: "Tap a station to see how far people can walk from it in 5, 10 and 15 minutes.", off: "Outside this map",
   s: { open: "Open", building: "Under construction", approved: "Allowed by plan, not started", planned: "Planned, not started", proposed: "Proposed, not approved", draft: "Draft in consultation" },
   approx: "The position on this map is approximate. No public drawing with exact coordinates was found.", hnote: "Height is estimated from the floor count.",
   zoneNote: "Limits come from the 2012 zoning plan. Many lots have changed since, so check the current lot decision. The outline was traced and is approximate.",
@@ -21,11 +22,12 @@ const T = {
   intro: "Kéo thanh chia để so sánh, và kéo thanh năm để xem dự án nào xong khi đó. Chạm vào khu, tòa nhà hoặc dự án để xem chi tiết.", residents: "dân cư dự kiến", workers: "người làm việc dự kiến", area: "hecta",
   year: "Năm hiển thị ở phía quy hoạch", full: "Toàn bộ", y0: "Nay", by: "Cuối năm", sites: "Đang thi công", count: (d, u) => `${d} xong, ${u} đang xây (mốc dự kiến)`, countFull: "Mọi dự án, kể cả chưa rõ thời gian", fin: y => `Xong trước cuối năm ${y}`, bld: "Đang xây dựng", bldNow: "Hiện đang xây dựng", dated: "Đã có mốc thời gian", undated: "Chưa rõ thời gian", none0: "Chưa có", dueBy: d => `dự kiến ${d}`, k4: "Đang xây dựng ở năm được chọn",
   find: "Số nhà, lô đất, đường, dự án", results: "Kết quả tìm kiếm", nohit: "Không tìm thấy trên bản đồ này. Hãy thử tên ngắn hơn.", street: "Đường", near: "gần", landmark: "Địa danh", project: "Dự án", station: "Ga",
+  walkT: "Địa danh trong tầm đi bộ", w5: "Trong 5 phút", w10: "Từ 5 đến 10 phút", w15: "Từ 10 đến 15 phút", min: "phút", noLm: "Không có địa danh", noLmAll: "Không có địa danh nào trên bản đồ này trong vòng 15 phút.", walkNote: "Phạm vi tính theo đường hiện có với tốc độ 4,8 km/h, nên sông là vật cản trừ khi có cầu. Vị trí ga chỉ gần đúng.", walkM2: "Phạm vi của tuyến số 2 tính cả cầu đi bộ dự kiến xong năm 2027.", otherStops: "Các ga khác",
   nums: "Số liệu", numB: "Công trình", numF: "Diện tích sàn", numH: "Chiều cao trung bình", numG: "Cây xanh", numW: "Mặt nước", mil: "triệu m²", same: "không đổi", numPlan: (f, g, w) => `Để so sánh, quy hoạch được duyệt năm 2012 có ${f} triệu m² sàn, ${g} ha cây xanh công cộng và ${w} ha mặt nước. Bản đồ này vẽ ít hơn vì chưa có nhiều kênh và công viên nhỏ trong quy hoạch.`, numNote: "Số ước tính từ bản đồ này, chỉ tính trong các khu và không gồm sông Sài Gòn.", numFull: "Phần lớn diện tích sàn tăng thêm là khối minh họa, không phải thiết kế thật.", numHow: "Cách tính",
   numHowP: "Diện tích sàn bằng diện tích chân công trình nhân số tầng. Nếu chưa rõ số tầng, mỗi tầng tính 3,6 m. Công trình chưa rõ chiều cao tính một tầng và không đưa vào chiều cao trung bình. Mỗi tháp quy hoạch tính là một công trình. Cây xanh hôm nay gồm công viên, bãi cỏ, rừng và đất ngập nước có trên bản đồ, kể cả đất đang chờ xây dựng. Dự án có thời hạn được tính từ cuối năm dự kiến. Dự án chưa rõ thời gian và khối minh họa chỉ tính trong quy hoạch toàn bộ.",
   house: "Số nhà", nearTo: n => `Số gần nhất với số ${n}`, noNum: "Không tìm thấy số nhà, chỉ hiện đường", houseNote: "Vị trí lấy từ điểm ghim của các cơ sở kinh doanh tại địa chỉ này. Có thể lệch vài chục mét, và nhiều nhà ở chưa có trong dữ liệu.", lot: "Lô đất", newCode: "Mã mới", lotArea: "Diện tích", lotZone: "Chỉ biết lô này thuộc khu nào, nên bản đồ hiện cả khu. Chưa tìm thấy vị trí chính xác trong nguồn công khai.", lotApprox: "Vị trí lô chỉ gần đúng và chưa vẽ ranh lô.",
   key: "Mức độ chắc chắn", k1: "Đang có hôm nay", k2: "Dự án đã công bố. Vị trí có thể chỉ gần đúng.", k3: "Khối minh họa. Vẽ theo mật độ trung bình và giới hạn tầng của khu, không phải thiết kế thật.", showSample: "Hiện khối minh họa",
-  projects: "Dự án theo thời gian", nodate: "Chưa rõ", all: "Về danh sách", lms: "Địa danh", showLm: "Hiện địa danh", k0: "Địa danh", source: "Nguồn", status: "Tình trạng", finish: "Dự kiến", opened: "Khai trương", floors: "Số tầng", height: "Chiều cao", maxf: "Số tầng tối đa", res: "Dân cư dự kiến", wrk: "Người làm việc dự kiến", far: "Hệ số sử dụng đất trung bình", zone: "Khu", building: "Công trình", none: "Không bố trí", stops: "Các ga", stopNote: "Chạm vào ga để tìm trên bản đồ. Vị trí ga chỉ gần đúng.", off: "Ngoài phạm vi bản đồ",
+  projects: "Dự án theo thời gian", nodate: "Chưa rõ", all: "Về danh sách", lms: "Địa danh", showLm: "Hiện địa danh", k0: "Địa danh", source: "Nguồn", status: "Tình trạng", finish: "Dự kiến", opened: "Khai trương", floors: "Số tầng", height: "Chiều cao", maxf: "Số tầng tối đa", res: "Dân cư dự kiến", wrk: "Người làm việc dự kiến", far: "Hệ số sử dụng đất trung bình", zone: "Khu", building: "Công trình", none: "Không bố trí", stops: "Các ga", stopNote: "Chạm vào ga để xem phạm vi đi bộ trong 5, 10 và 15 phút.", off: "Ngoài phạm vi bản đồ",
   s: { open: "Đang khai thác", building: "Đang xây dựng", approved: "Có trong quy hoạch, chưa khởi công", planned: "Dự kiến, chưa khởi công", proposed: "Đề xuất, chưa được duyệt", draft: "Dự thảo đang lấy ý kiến" },
   approx: "Vị trí trên bản đồ chỉ gần đúng. Chưa tìm thấy bản vẽ công khai có tọa độ chính xác.", hnote: "Chiều cao ước tính theo số tầng.",
   zoneNote: "Chỉ tiêu theo quy hoạch phân khu năm 2012. Nhiều lô đã điều chỉnh, cần kiểm tra quyết định hiện hành của từng lô. Ranh giới được vẽ lại gần đúng.",
@@ -39,7 +41,7 @@ const YEARS = [2026, 2027, 2028, 2030, 9999], FULL = 9999;
 try { lang = localStorage.getItem("lang") || (/^vi/.test(navigator.language) ? "vi" : "en"); } catch { }
 const t = k => T[lang][k], nf = n => n.toLocaleString(lang === "vi" ? "vi-VN" : "en-US");
 const esc = s => String(s).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
-const FILES = ["water", "parks", "roads", "names", "rail", "stations", "landmarks", "zones", "buildings", "future", "open", "lines", "plan", "stats"];
+const FILES = ["water", "parks", "roads", "names", "rail", "stations", "landmarks", "zones", "buildings", "future", "open", "lines", "plan", "stats", "walk"];
 
 // ---- map styles
 const fc = n => ({ type: "geojson", data: D[n] });
@@ -56,10 +58,15 @@ const names = () => [[1, 13.8, 14, 17], [2, 14.8, 13, 16], [3, 15.8, 13, 15]].ma
   layout: { "symbol-placement": "line", "symbol-spacing": 320, "text-field": ["get", "n"], "text-font": ["Be Vietnam Pro", "sans-serif"], "text-size": ["interpolate", ["linear"], ["zoom"], z, a, 18, b], "text-max-angle": 40, "text-pitch-alignment": "viewport", "text-rotation-alignment": "map", "text-padding": 6 },
   paint: { "text-color": "#22343c", "text-halo-color": "#fff", "text-halo-width": 2 } })).reverse();
 // The selected project is redrawn on top of everything, on both maps. Its filters are set in light().
-const NONE = ["==", ["literal", 1], 2], RED = "#d7263d", BLUE = "#0b4f6c", GLOW = "#ffd23f", SITE = "#eda3ac";
+const NONE = ["==", ["literal", 1], 2], RED = "#d7263d", BLUE = "#0b4f6c", GLOW = "#ffd23f", SITE = "#eda3ac", WALK = "#5b3cc4";
 const line = (id, source, color, width) => ({ id, type: "line", source, filter: NONE, layout: { "line-cap": "round", "line-join": "round" }, paint: { "line-color": color, "line-width": width } });
 const lcol = ["match", ["get", "l"], "m1", BLUE, RED];
-const top = all => [line("g-rail", "rail", GLOW, 14), line("g-line", "lines", GLOW, 14), line("g-open", "open", GLOW, 9),
+// Walking ranges of the selected station: the closest one is darkest.
+const WALKS = ["match", ["get", "t"], 5, "#4316b0", 10, "#8257e6", "#b9a2f5"];
+const walk = () => ({ id: "walk", type: "fill", source: "walk", filter: NONE, paint: { "fill-color": WALKS, "fill-opacity": .5 } });
+const walkEdge = () => [{ id: "walkline", type: "line", source: "walk", filter: NONE, layout: { "line-join": "round" }, paint: { "line-color": WALK, "line-width": ["match", ["get", "t"], 5, 3.5, 10, 2.5, 2] } },
+  { id: "walkname", type: "symbol", source: "walk", filter: NONE, layout: { "symbol-placement": "line", "symbol-spacing": 420, "text-field": "", "text-font": ["Be Vietnam Pro", "sans-serif"], "text-size": 14, "text-pitch-alignment": "viewport", "text-max-angle": 60 }, paint: { "text-color": WALK, "text-halo-color": "#fff", "text-halo-width": 3 } }];
+const top = all => [...walkEdge(), line("g-rail", "rail", GLOW, 14), line("g-line", "lines", GLOW, 14), line("g-open", "open", GLOW, 9),
   line("g-hit", "hit", GLOW, 12), line("h-hit", "hit", BLUE, 4),
   line("h-rail", "rail", ["match", ["get", "k"], "m1", BLUE, RED], 6), line("h-line", "lines", RED, 6), line("h-open", "open", RED, 3), ...names(), lmLayer(3), lmLayer(2), lmLayer(1),
   { id: "stop", type: "circle", source: "stations", minzoom: 13.6, filter: all ? ["has", "l"] : ["==", ["get", "l"], "m1"], paint: { "circle-radius": 5, "circle-color": "#fff", "circle-stroke-color": lcol, "circle-stroke-width": 3 } },
@@ -79,13 +86,13 @@ const EMPTY = { type: "FeatureCollection", features: [] };
 const src = l => ({ version: 8, sources: Object.fromEntries(FILES.filter(f => f !== "plan" && f !== "stats").map(f => [f, fc(f)]).concat([["hit", { type: "geojson", data: EMPTY }]])), light: { anchor: "map", position: [1.3, 210, 40], intensity: .35 }, layers: l });
 const nowStyle = () => src([...base(), poly("water", "water", "#9cc9dc"), ...roads(), rail(0),
   { id: "area", type: "line", source: "zones", paint: { "line-color": "#0b4f6c", "line-width": 1, "line-opacity": .35 } },
-  ...block("bld", "buildings", ["case", ["has", "l"], "#e0a030", ["has", "t"], "#c9b8a3", "#dcd8d0"], ["has", "h"], .95), ...top(false)]);
+  walk(), ...block("bld", "buildings", ["case", ["has", "l"], "#e0a030", ["has", "t"], "#c9b8a3", "#dcd8d0"], ["has", "h"], .95), ...top(false)]);
 const planStyle = () => src([...base(), poly("zones", "zones", zcol, { op: .5 }), poly("water", "water", "#9cc9dc"),
   poly("open", "open", ["match", ["get", "k"], "park", "#a9d3a0", "wetland", "#8fc58a", "square", "#f7efe0", "#a9d3a0"], { f: ["!=", ["get", "k"], "lake"] }), poly("creek", "water", "#9cc9dc"), poly("lake", "open", "#7fb9d3", { f: ["==", ["get", "k"], "lake"] }),
   ...roads(), { id: "zline", type: "line", source: "zones", paint: { "line-color": "#fff", "line-width": 2 } }, rail(0), rail(1),
   { id: "limit", type: "line", source: "lines", filter: ["==", ["get", "k"], "limit"], paint: { "line-color": "#d7263d", "line-width": 2, "line-dasharray": [3, 2] } },
   { id: "bridge", type: "line", source: "lines", filter: ["==", ["get", "k"], "bridge"], paint: { "line-color": "#d7263d", "line-width": 6 } },
-  ...block("bld", "buildings", ["case", ["has", "l"], "#e0a030", ["has", "t"], "#c9b8a3", "#dcd8d0"], ["!", ["has", "x"]], .95),
+  walk(), ...block("bld", "buildings", ["case", ["has", "l"], "#e0a030", ["has", "t"], "#c9b8a3", "#dcd8d0"], ["!", ["has", "x"]], .95),
   ...block("smp", "future", ["match", ["get", "z"], ...Object.entries(ZC).flat(), "#ccc"], ["==", ["get", "k"], "sample"], .5),
   ...block("site", "future", SITE, NONE, .9), ...block("prj", "future", "#d7263d", ["==", ["get", "k"], "project"], .95), ...top(true)]);
 
@@ -94,7 +101,7 @@ const when = d => { if (!d) return t("nodate"); const [y, m] = d.split("-"); ret
 const row = (k, v) => v == null ? "" : `<dt>${t(k)}</dt><dd>${esc(v)}</dd>`;
 const pname = p => p["name_" + lang];
 const law = q => lang === "vi" ? "Quyết định 3165/QĐ-UBND (19/6/2012)" : q.source;
-const stops = p => `<h3>${t("stops")}</h3><p class="mute">${t("stopNote")}</p><ol class="stops ${p.line_key}">${D.plan.stations[p.line_key].map(s => `<li><button data-s="${esc(s.name)}" ${s.at ? "" : "disabled"} aria-current="${sel.stop === s.name}"><b>${esc(s.name)}</b><small>${esc(s["note_" + lang])}${s.at ? "" : ". " + t("off")}</small></button></li>`).join("")}</ol>`;
+const stops = p => `<h3>${t(sel.stop ? "otherStops" : "stops")}</h3><p class="mute">${t("stopNote")}</p><ol class="stops ${p.line_key}">${D.plan.stations[p.line_key].map(s => `<li><button data-s="${esc(s.name)}" ${s.at ? "" : "disabled"} aria-current="${sel.stop === s.name}"><b>${esc(s.name)}</b><small>${esc(s["note_" + lang])}${s.at ? "" : ". " + t("off")}</small></button></li>`).join("")}</ol>`;
 function panel() {
   const s = $("#side"), back = `<button class="back" id="back">← ${t("all")}</button>`; let h;
   if (!sel) {
@@ -106,11 +113,16 @@ function panel() {
     <h3>${t("projects")}</h3><ul class="pr">${P.map(p => `<li><button data-p="${p.id}"><time>${when(p.date)}</time><span><b>${esc(pname(p))}</b><small>${t("s")[p.status]}</small></span></button></li>`).join("")}</ul>
     <h3>${t("lms")}</h3><ul class="lms">${D.landmarks.features.map(f => f.properties).sort((a, b) => a["name_" + lang].localeCompare(b["name_" + lang], "vi")).map(l => `<li><button data-l="${l.id}">${svg(l.icon, GOLD, 28)}<span>${esc(l["name_" + lang])}</span></button></li>`).join("")}</ul>
     <h3>${t("about")}</h3><p class="mute">${t("aboutP")}</p><p class="mute">${t("checked")}: ${new Date(D.plan.checked + "T12:00").toLocaleDateString(lang === "vi" ? "vi-VN" : "en-GB", { day: "numeric", month: "long", year: "numeric" })}</p>`;
+  } else if (sel.p && sel.stop) {
+    const p = sel.p, near = nearStop(), info = D.plan.stations[p.line_key].find(x => x.name === sel.stop), group = [[5, 0], [10, 5], [15, 10]].map(([to, from]) => [to, near.filter(x => x.min <= to && x.min > from)]);
+    h = `<button class="back" data-p="${p.id}">← ${esc(pname(p).split(",")[0])}</button><h2>${esc(sel.stop)}</h2><p>${esc(info["note_" + lang])}</p><h3>${t("walkT")}</h3>
+    <div class="walks">${group.map(([to, l]) => `<h4><i class="w${to}"></i>${t("w" + to)}</h4>${l.length ? `<ul class="lms">${l.map(x => `<li><button data-l="${x.l.id}">${svg(x.icon, GOLD, 28)}<span>${esc(x.l["name_" + lang])}</span><small>${x.min} ${t("min")}</small></button></li>`).join("")}</ul>` : `<p class="mute">${t("noLm")}</p>`}`).join("")}</div>
+    ${near.length ? "" : `<p>${t("noLmAll")}</p>`}<p class="note">${t("walkNote")}${p.line_key === "m2" ? " " + t("walkM2") : ""}</p>${stops(p)}`;
   } else if (sel.p) {
     const p = sel.p; h = back + `<h2>${esc(pname(p))}</h2><p>${esc(p["text_" + lang])}</p><dl>${row("status", t("s")[p.status])}${row(p.status === "open" ? "opened" : "finish", when(p.date))}${row("floors", p.floors)}${row("height", p.height && nf(p.height) + " m")}</dl>
     ${p.approx || p.height_note ? `<p class="note">${p.approx ? t("approx") : ""} ${p.height_note ? t("hnote") : ""}</p>` : ""}${p.line_key ? stops(p) : ""}<h3>${t("source")}</h3>${p.sources.map(x => `<p><a href="${esc(x.url)}">${esc(x.label)}</a></p>`).join("")}`;
   } else if (sel.l) {
-    const l = sel.l; h = back + `<h2>${esc(l["name_" + lang])}</h2><p>${esc(l["text_" + lang])}</p>` + (l.sources.length ? `<h3>${t("source")}</h3>${l.sources.map(x => `<p><a href="${esc(x.url)}">${esc(x.label)}</a></p>`).join("")}` : "");
+    const l = sel.l; h = (sel.from ? `<button class="back" data-p="${sel.from.p}" data-s="${esc(sel.from.s)}">← ${esc(sel.from.s)}</button>` : back) + `<h2>${esc(l["name_" + lang])}</h2><p>${esc(l["text_" + lang])}</p>` + (l.sources.length ? `<h3>${t("source")}</h3>${l.sources.map(x => `<p><a href="${esc(x.url)}">${esc(x.label)}</a></p>`).join("")}` : "");
   } else if (sel.z) {
     const z = sel.z; h = back + `<h2>${z.id === "lake" ? "" : t("zone") + " " + z.id + ": "}${esc(z["name_" + lang])}</h2>` + (z.max_floors ? `<dl>${row("maxf", z.max_floors)}${row("far", nf(z.far))}${row("res", z.residents ? nf(z.residents) : t("none"))}${row("wrk", nf(z.workers))}</dl>${/^2/.test(z.id) ? `<p>${t("z2")}</p>` : ""}<p class="note">${t("zoneNote")}</p><h3>${t("source")}</h3><p><a href="${esc(D.plan.plan.url)}">${esc(law(D.plan.plan))}</a></p>` : `<p>${t("lakeNote")}</p>`);
   } else if (sel.s) h = back + `<h2>${t("sampleT")}</h2><p>${t("sampleP")}</p><dl>${row("zone", sel.s.z)}${row("height", "~" + Math.round(sel.s.h) + " m")}</dl><p class="note">${t("k3")}</p>`;
@@ -132,6 +144,7 @@ function numbers() { // today against the year on the slider, added up from data
   <p class="mute">${t("numNote")} ${Y === FULL ? t("numFull") + " " + t("numPlan")(dec(q.floor_area_m2 / 1e6, 2), dec(q.green_ha, 1), dec(q.water_ha, 1)) : ""}</p><details ${open ? "open" : ""}><summary>${t("numHow")}</summary><p class="mute">${t("numHowP")}</p></details>`;
 }
 // ---- highlight
+const nearStop = () => (D.walk.near[sel.p.line_key + "|" + sel.stop] || []).map(([id, m]) => ({ min: Math.max(1, Math.ceil(m / 80)), l: D.plan.landmarks.find(x => x.id === id), icon: D.landmarks.features.find(f => f.properties.id === id).properties.icon }));
 let here = []; // a pin on the house or lot that was searched
 function light() {
   const p = sel && sel.p, id = p ? p.id : "", key = p && p.line_key, stop = sel && sel.stop;
@@ -142,9 +155,12 @@ function light() {
     m.setPaintProperty("stop", "circle-radius", key ? ["case", ["==", ["get", "n"], stop || ""], 11, 7] : 5);
     m.setPaintProperty("stop", "circle-color", ["case", ["==", ["get", "n"], stop || ""], GLOW, "#fff"]);
   }
+  const reach = key && stop ? nearStop().map(x => x.l.id) : null, area = reach ? ["all", ["==", ["get", "l"], key], ["==", ["get", "n"], stop]] : NONE;
+  for (const m of [A, B]) { for (const [l, k] of [["walk", "ring"], ["walkline", "edge"], ["walkname", "edge"]]) m.setFilter(l, reach ? [...area, ["==", ["get", "k"], k]] : NONE); m.setLayoutProperty("walkname", "text-field", ["concat", ["to-string", ["get", "t"]], " " + t("min")]); }
   const L = sel && sel.l ? sel.l.id : "";
   for (const m of [A, B]) for (const r of [1, 2, 3]) {
-    m.setLayoutProperty("lm" + r, "visibility", showLm && !key ? "visible" : "none"); m.setLayoutProperty("lm" + r, "text-field", ["get", "name_" + lang]);
+    m.setLayoutProperty("lm" + r, "visibility", reach || showLm && !key ? "visible" : "none");
+    m.setFilter("lm" + r, ["all", ["==", ["get", "rank"], r], ...(reach ? [["in", ["get", "id"], ["literal", reach]]] : [])]); m.setLayerZoomRange("lm" + r, reach ? 0 : [0, 11, 14.3, 15.3][r], 24); m.setLayoutProperty("lm" + r, "icon-allow-overlap", !!reach || r === 1); m.setLayoutProperty("lm" + r, "text-field", ["get", "name_" + lang]);
     m.setLayoutProperty("lm" + r, "icon-image", ["case", ["==", ["get", "id"], L], ["concat", ["get", "icon"], "-on"], ["get", "icon"]]); m.setLayoutProperty("lm" + r, "icon-size", ["case", ["==", ["get", "id"], L], 1.4, 1]);
   }
   for (const m of [A, B]) { m.getSource("hit").setData(sel && sel.hit || EMPTY); for (const l of ["g-hit", "h-hit"]) m.setFilter(l, sel && sel.hit ? null : NONE); }
@@ -165,11 +181,13 @@ function fit(src) {
 }
 function goStop(n) {
   const s = D.plan.stations[sel.p.line_key].find(x => x.name === n); if (!s || !s.at) return;
-  sel.stop = n; light(); $$(".stops button").forEach(b => b.setAttribute("aria-current", b.dataset.s === n));
-  A.easeTo({ center: s.at, zoom: Math.max(A.getZoom(), 15.4), duration: calm() ? 0 : 900 });
+  sel.stop = n; panel(); light();
+  // 15 minutes is at most 1.2 km, so fit a circle of that size into the free part of the map
+  const st = $("#stage"), foot = mode === "now" ? 0 : $("#foot").offsetHeight, room = Math.min(st.clientWidth, (st.clientHeight - foot) * (dim === 3 ? 1.5 : 1));
+  A.easeTo({ center: s.at, zoom: Math.log2(room * 78271.5 * Math.cos(s.at[1] * Math.PI / 180) / 2300), offset: [0, -foot / 2], duration: calm() ? 0 : 1200 });
 }
 function pickL(id, fly) {
-  const l = D.plan.landmarks.find(x => x.id === id); if (!l) return; showLm = true; pick({ l });
+  const l = D.plan.landmarks.find(x => x.id === id); if (!l) return; const from = sel && sel.stop ? { p: sel.p.id, s: sel.stop } : null; showLm = true; pick({ l, from });
   if (fly) A.flyTo({ center: l.at, zoom: Math.max(A.getZoom(), 15.6), duration: calm() ? 0 : 1200 });
 }
 const pick = v => { sel = v; panel(); light(); };
@@ -180,7 +198,7 @@ function pickP(id, stop) {
   pick({ p });
   if (stop) goStop(stop); else if (!frame(p)) A.flyTo({ center: p.at, zoom: Math.max(A.getZoom(), 15.4), duration: calm() ? 0 : 1200 });
 }
-$("#side").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; b.id === "back" ? pick(null) : b.dataset.l ? pickL(b.dataset.l, true) : b.dataset.s ? goStop(b.dataset.s) : pickP(b.dataset.p); });
+$("#side").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; b.id === "back" ? pick(null) : b.dataset.p && b.dataset.s ? pickP(b.dataset.p, b.dataset.s) : b.dataset.l ? pickL(b.dataset.l, true) : b.dataset.s ? goStop(b.dataset.s) : pickP(b.dataset.p); });
 $("#side").addEventListener("change", e => { if (e.target.id === "slm") { showLm = e.target.checked; light(); } if (e.target.id === "smp") { sample = e.target.checked; layers(); } });
 
 // ---- year slider

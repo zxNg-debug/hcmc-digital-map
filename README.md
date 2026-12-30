@@ -25,6 +25,8 @@ Then open http://localhost:8000.
 
 The year slider sets the planned side to now, 2027, 2028, 2030 or the full plan. A project turns red at the end of its target year (`date` in `sources/plan.json`), and until then a project under construction is pale red. Projects without a date and sample volumes appear only in the full plan. The side panel names the projects finished by that year and the ones still being built. No project has a target date after 2030, so there are no later stops. The central lake and its park are shown from 2027, an assumption based on the May 2027 infrastructure target.
 
+Clicking a metro station shows how far people can walk from it in 5, 10 and 15 minutes, and lists the landmarks they reach (`data/walk.json`). The ranges follow today's streets and paths at 4.8 km/h instead of a circle, so the river is a barrier except at bridges. Motorways, road tunnels and roads under construction are left out. Line 2 stations also use the Saigon River footbridge, which is due before the line opens.
+
 The numbers panel (`data/stats.json`) compares today with the year on the slider, inside the traced zones: buildings, floor area, average height, green space and water. Floor area is footprint times floors, at 3.6 m a floor where floors are unknown. Dated projects count from the end of their target year; undated projects and sample volumes count only in the full plan. As a check, the full plan adds up to about 7.8 million m² of floor area, against 7.56 million m² in Decision 3165. Green space and water come out lower than the decision (281.6 ha and 63.8 ha), because many planned canals and small parks are not drawn.
 
 Search covers house numbers, lot codes, streets, landmarks, projects, metro stations, zones and named buildings, with or without Vietnamese accents.
@@ -55,6 +57,9 @@ curl -o raw/manifest.json https://storage.googleapis.com/open-buildings-temporal
 python3 scripts/fetch_heights.py raw/manifest.json raw/heights.npz
 python3 scripts/build_data.py raw raw/heights.npz
 python3 scripts/build_addresses.py raw
+mkdir -p raw/wide
+BBOX=106.680,10.740,106.765,10.822 python3 scripts/fetch_overture.py raw/wide 2026-12-16.0 segment
+python3 scripts/build_walk.py raw/wide/segment.geojson
 ```
 
 Overture keeps only recent releases, so use a current release name if that one is gone.
