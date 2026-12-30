@@ -21,6 +21,7 @@ main{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1fr) 372px}
 .tag{position:absolute;top:12px;z-index:3;padding:4px 12px;border-radius:6px;background:var(--ink);color:#fff;font-size:15px;font-weight:600;pointer-events:none}
 .tag.l{left:12px}.tag.r{right:12px;background:var(--red)}
 [data-mode=now] :is(#bar,.tag.r),[data-mode=plan] :is(#bar,.tag.l){display:none}
+#area{position:absolute;top:10px;left:50%;z-index:5;transform:translateX(-50%);appearance:none;-webkit-appearance:none;max-width:46%;min-height:44px;padding:0 38px 0 16px;border:0;border-radius:22px;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9' fill='none' stroke='%230b4f6c' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2 2l5 5 5-5'/%3E%3C/svg%3E") no-repeat right 16px center;box-shadow:0 1px 6px #0004;color:var(--deep);font:600 16px/1.2 "Be Vietnam Pro",system-ui,sans-serif;text-overflow:ellipsis;cursor:pointer}
 #load{position:absolute;inset:auto 0 45%;margin:0;text-align:center;font-weight:600;z-index:5}
 #load button{display:block;min-height:44px;margin:10px auto;padding:0 18px;border:0;border-radius:8px;background:var(--deep);color:#fff;font-weight:600}
 aside{display:flex;flex-direction:column;min-height:0;border-left:1px solid var(--line)}
@@ -53,7 +54,7 @@ dl{display:grid;grid-template-columns:auto 1fr;gap:6px 16px;margin:12px 0}dt{col
 .note{padding:10px 12px;background:#fdf0d5;border-radius:6px;font-size:14px}
 .lab{font:600 13px/1.15 "Be Vietnam Pro",system-ui,sans-serif;text-align:center;color:var(--ink);text-shadow:0 0 3px #fff,0 0 3px #fff,0 0 3px #fff;pointer-events:none;max-width:130px}
 .pin{border:0;padding:4px 9px;border-radius:6px;background:var(--red);color:#fff;font:600 13px/1.2 "Be Vietnam Pro",system-ui,sans-serif;box-shadow:0 1px 4px #0005}
-.pin.proposed,.pin.draft,.pin.planned{background:#fff;color:var(--red);box-shadow:inset 0 0 0 2px var(--red)}
+.pin.proposed,.pin.draft,.pin.planned,.pin.stalled{background:#fff;color:var(--red);box-shadow:inset 0 0 0 2px var(--red)}
 .pin.on{outline:4px solid #ffd23f;z-index:2}.pin.dim{opacity:.4!important}.pin.going{background:#fff;color:var(--red);box-shadow:inset 0 0 0 2px var(--red)}.pin.done{background:var(--red);color:#fff;box-shadow:0 1px 4px #0005}.pin.later{display:none}.metro :is(.pin,.lab){visibility:hidden}
 .stops{list-style:none;margin:0;padding:0;--c:var(--red)}.stops.m1{--c:var(--deep)}
 .stops li{position:relative}
@@ -70,8 +71,8 @@ dl{display:grid;grid-template-columns:auto 1fr;gap:6px 16px;margin:12px 0}dt{col
 #credit{width:fit-content;margin:0;padding:3px 10px;background:#fffd;font-size:13px;border-radius:0 6px 0 0}
 #time{width:430px;max-width:calc(100% - 10px);margin:0 0 10px 10px;padding:6px 8px 8px;border-radius:8px;background:#fff;box-shadow:0 1px 6px #0004}
 [data-mode=now] #time{display:none!important}
-#year{display:block;width:calc(80% + 24px);height:30px;margin:0 calc(10% - 12px);accent-color:var(--red);cursor:pointer}
-#ticks{display:grid;grid-template-columns:repeat(5,1fr)}
+#year{display:block;width:calc(83.333% + 24px);height:30px;margin:0 calc(8.333% - 12px);accent-color:var(--red);cursor:pointer}
+#ticks{display:grid;grid-template-columns:repeat(6,1fr)}
 #ticks button{min-height:32px;padding:0;border:0;background:none;font-size:14px;font-weight:500;color:var(--mute);white-space:nowrap}
 #ticks .on{color:var(--red);font-weight:700}
 #count{margin:2px 6px 0;font-size:13px;line-height:1.35}
@@ -125,9 +126,9 @@ aside.drag{transition:none}
 #grab::after{content:"";position:absolute;top:9px;left:50%;width:44px;height:5px;margin-left:-22px;border-radius:3px;background:#9aa9af}
 #find{padding:2px 14px 8px;border:0}#tabs{flex:none}#tabs button{min-height:48px;padding:4px 2px 3px;user-select:none;-webkit-user-select:none}
 #side{padding:12px 16px 28px}#hits{padding:6px 16px 45vh}
-.tag{top:8px;font-size:13px;padding:3px 9px}.tag.l{left:8px}.tag.r{right:8px}
+.tag{top:8px;font-size:13px;padding:3px 9px}.tag.l{left:8px}.tag.r{right:8px}#area{top:6px;font-size:15px;padding:0 32px 0 14px;background-position:right 12px center}
 .lab,.pin{font-size:14px}.lab{max-width:110px}
-#foot{bottom:14px;right:0;max-width:none}#time{width:auto;max-width:420px;margin:0 64px 6px 8px;padding:2px 8px 6px}#count{display:none}#ticks button{font-size:14px;min-height:34px}
+#foot{bottom:14px;right:0;max-width:none}#time{width:auto;max-width:420px;margin:0 64px 6px 8px;padding:2px 8px 6px}#count{display:none}#ticks button{font-size:13px;letter-spacing:-.02em;min-height:34px}
 #credit{font-size:11px;white-space:nowrap}
 .maplibregl-ctrl-bottom-right{bottom:36px}.maplibregl-ctrl-zoom-in,.maplibregl-ctrl-zoom-out{display:none!important}
 }
@@ -138,7 +139,7 @@ html,body{overflow:hidden;overscroll-behavior:none}body{height:100dvh}
 header{padding:4px 10px}h1{font-size:16px}.tools{flex-wrap:nowrap}.seg button{min-height:40px;padding:0 10px;font-size:14px}
 main{grid-template-columns:minmax(0,1fr) 300px}
 #find{padding:6px 12px}#q{height:42px}#tabs{flex:none}#tabs button{min-height:44px;padding:4px 2px 2px}#tabs svg{width:18px;height:18px}
-#side{padding:8px 14px 20px}.tag{top:8px;font-size:13px;padding:3px 9px}
+#side{padding:8px 14px 20px}.tag{top:8px;font-size:13px;padding:3px 9px}#area{top:6px;min-height:40px;font-size:14px}
 #time{width:330px;margin:0 0 4px 8px;padding:0 8px 4px}#year{height:26px}#ticks button{min-height:30px;font-size:13px}#count{margin-top:0;font-size:12px}
 #credit{font-size:11px}.maplibregl-ctrl-zoom-in,.maplibregl-ctrl-zoom-out{display:none!important}
 }

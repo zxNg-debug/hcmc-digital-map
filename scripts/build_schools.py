@@ -1,28 +1,30 @@
 """Make data/schools.json: one point per school, from Overture Maps (mostly OpenStreetMap outlines).
-Usage: build_schools.py RAW_DIR [OUT_DIR]     (RAW_DIR holds land_use, building and place.geojson from fetch_overture.py)
+Usage: build_schools.py RAW_DIR [OUT_DIR]     (RAW_DIR as for build_data.py)
 
 Outlined school grounds and school buildings are taken automatically. Business listings are noisy (tutoring centres,
 moved schools, wrong pins), so only those named in sources/schools.json are added."""
 import json, math, pathlib, re, sys, unicodedata
 from shapely.geometry import shape
+import areas
 
 root = pathlib.Path(__file__).resolve().parent.parent; raw = pathlib.Path(sys.argv[1]); out = pathlib.Path(sys.argv[2]) if len(sys.argv) > 2 else root / "data"
-S = json.load(open(root / "sources/schools.json")); W, E_, S_, N = 106.6952, 106.7466, 10.7569, 10.8043  # where the map has buildings
+S = json.load(open(root / "sources/schools.json"))
 def fold(s):
     s = unicodedata.normalize("NFD", s.lower()).replace("đ", "d")
     return " ".join(re.sub(r"[^a-z0-9]+", " ", "".join(c for c in s if not unicodedata.combining(c))).split())
 LEVEL = [("pre", r"Mầm non", "Mầm non", "Preschool"), ("pri", r"Tiểu học", "Tiểu học", "Primary School"), ("sec", r"Trung học cơ sở|THCS", "THCS", "Secondary School"), ("high", r"Trung học phổ thông|THPT", "THPT", "High School")]
 def title(name):  # (English, Vietnamese, level), or None for something that is not a school
+    name = unicodedata.normalize("NFC", name)
     if name in S["rename"]: return S["rename"][name]
     for level, pat, vi, en in LEVEL:
         m = re.match(rf"Trường ({pat}) (.+)$", name, re.I)
         if m: rest = re.sub(r" (TP\.HCM|- Bình Thạnh)$", "", m[2]); rest_en = rest.replace("(điểm 2)", "(campus 2)"); return [f"{en} {rest_en}" if rest[0].isdigit() else f"{rest_en} {en}", f"{vi} {rest}", level]
 dist = lambda a, b: math.hypot((a[0] - b[0]) * 109400, (a[1] - b[1]) * 110600)
-feats = lambda n: json.load(open(raw / f"{n}.geojson"))["features"]
+feats = lambda n: areas.load(raw, n)
 name = lambda f: (f["properties"].get("names") or {}).get("primary")
 rows, skipped = [], []
 def add(t, at, kind):
-    if not (W < at[0] < E_ and S_ < at[1] < N): return
+    if not areas.covered(*at, .0006): return
     if any(fold(r["name_vi"]) == fold(t[1]) and dist(r["at"], at) < 250 for r in rows): return
     rows.append({"name_en": t[0], "name_vi": t[1], "level": t[2], "src": kind, "at": at})
 for layer in ("land_use", "building"):

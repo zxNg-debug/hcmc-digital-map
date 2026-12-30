@@ -3,9 +3,21 @@
  "plan": {
   "area_ha": 657,
   "residents": 145400,
-  "workers": 219200, "floor_area_m2": 7563750, "green_ha": 281.6, "water_ha": 63.8,
+  "workers": 219200,
+  "floor_area_m2": 7563750,
+  "green_ha": 281.6,
+  "water_ha": 63.8,
   "source": "Decision 3165/QĐ-UBND (19 June 2012)",
-  "url": "https://thuvienphapluat.vn/van-ban/Bat-dong-san/Quyet-dinh-3165-QD-UBND-2012-phe-duyet-do-an-dieu-chinh-cuc-bo-quy-hoach-188711.aspx"
+  "url": "https://thuvienphapluat.vn/van-ban/Bat-dong-san/Quyet-dinh-3165-QD-UBND-2012-phe-duyet-do-an-dieu-chinh-cuc-bo-quy-hoach-188711.aspx",
+  "source_vi": "Quyết định 3165/QĐ-UBND (19/6/2012)",
+  "title_en": "The approved plan in total",
+  "title_vi": "Quy mô toàn khu theo quy hoạch",
+  "text_en": "These are the totals set for the whole new urban area in the 2012 zoning plan. Many lots have changed since.",
+  "text_vi": "Đây là chỉ tiêu cho toàn khu đô thị mới theo quy hoạch phân khu năm 2012. Nhiều lô đã điều chỉnh sau đó.",
+  "zone_note_en": "Limits come from the 2012 zoning plan. Many lots have changed since, so check the current lot decision. The outline was traced and is approximate.",
+  "zone_note_vi": "Chỉ tiêu theo quy hoạch phân khu năm 2012. Nhiều lô đã điều chỉnh, cần kiểm tra quyết định hiện hành của từng lô. Ranh giới được vẽ lại gần đúng.",
+  "num_note_en": "Estimates from this map, for the zones only and without the Saigon River.",
+  "num_note_vi": "Số ước tính từ bản đồ này, chỉ tính trong các khu và không gồm sông Sài Gòn."
  },
  "zones": [
   {
@@ -69,6 +81,10 @@
      106.71133,
      10.78424
     ]
+   ],
+   "label": [
+    106.7125,
+    10.7807
    ]
   },
   {
@@ -171,6 +187,10 @@
      106.70844,
      10.76721
     ]
+   ],
+   "label": [
+    106.7118,
+    10.7662
    ]
   },
   {
@@ -222,6 +242,10 @@
      106.71516,
      10.76806
     ]
+   ],
+   "label": [
+    106.716,
+    10.7655
    ]
   },
   {
@@ -277,6 +301,10 @@
      106.71856,
      10.78495
     ]
+   ],
+   "label": [
+    106.718,
+    10.7832
    ]
   },
   {
@@ -332,6 +360,10 @@
      106.72361,
      10.78708
     ]
+   ],
+   "label": [
+    106.7259,
+    10.7814
    ]
   },
   {
@@ -419,6 +451,10 @@
      106.72246,
      10.77644
     ]
+   ],
+   "label": [
+    106.7232,
+    10.7683
    ]
   },
   {
@@ -502,6 +538,10 @@
      106.72383,
      10.77644
     ]
+   ],
+   "label": [
+    106.7305,
+    10.7768
    ]
   },
   {
@@ -549,6 +589,10 @@
      106.7352,
      10.7785
     ]
+   ],
+   "label": [
+    106.7365,
+    10.7845
    ]
   },
   {
@@ -672,6 +716,10 @@
      106.71856,
      10.77161
     ]
+   ],
+   "label": [
+    106.7225,
+    10.7628
    ]
   },
   {
@@ -761,7 +809,11 @@
      "url": "https://en.wikipedia.org/wiki/HCMC_Metro_Line_1"
     }
    ],
-   "line_key": "m1"
+   "line_key": "m1",
+   "areas": [
+    "thu-thiem",
+    "district-1"
+   ]
   },
   {
    "id": "footbridge",
@@ -795,7 +847,11 @@
      10.77365
     ]
    ],
-   "kind": "bridge"
+   "kind": "bridge",
+   "areas": [
+    "thu-thiem",
+    "district-1"
+   ]
   },
   {
    "id": "square",
@@ -964,7 +1020,13 @@
      "url": "https://thuviennhadat.vn/phap-luat/khoang-cach-giua-6-nha-ga-tuyen-metro-so-2-doan-ben-thanh-thu-thiem-735290.html"
     }
    ],
-   "line_key": "m2"
+   "line_key": "m2",
+   "areas": [
+    "thu-thiem",
+    "district-1"
+   ],
+   "brief_en": "Metro Line 2, to Thủ Thiêm",
+   "brief_vi": "Metro số 2, đi Thủ Thiêm"
   },
   {
    "id": "lotte",
@@ -1081,7 +1143,11 @@
     106.7192,
     10.78
    ],
-   "sources": [{"label": "Znews, auction results", "url": "https://znews.vn/mot-khung-hinh-quy-tu-loat-du-an-ty-usd-o-thu-thiem-post1698242.html"}, 
+   "sources": [
+    {
+     "label": "Znews, auction results",
+     "url": "https://znews.vn/mot-khung-hinh-quy-tu-loat-du-an-ty-usd-o-thu-thiem-post1698242.html"
+    },
     {
      "label": "Znews, auction day",
      "url": "https://znews.vn/hom-nay-dau-gia-truc-tuyen-4-lo-dat-vang-o-thu-thiem-post1699231.html"
@@ -1357,5 +1423,6 @@
    106.71193,
    10.77056
   ]
- ]
+ ],
+ "samples": 1
 }

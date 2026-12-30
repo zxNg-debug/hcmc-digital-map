@@ -1,0 +1,1506 @@
+{
+ "checked": "2026-12-30",
+ "plan": {
+  "area_ha": 930,
+  "residents": 248190,
+  "source": "Decision 6708/QĐ-UBND (29 December 2012)",
+  "source_vi": "Quyết định 6708/QĐ-UBND (29/12/2012)",
+  "url": "https://hethongphapluat.com/quyet-dinh-6708-qd-ubnd-nam-2012-duyet-do-an-quy-hoach-chi-tiet-xay-dung-do-thi-ty-le-1-2000-quy-hoach-phan-khu-khu-trung-tam-hien-huu-thanh-pho-ho-chi-minh-930ha.html",
+  "title_en": "The 930 ha city centre plan in total",
+  "title_vi": "Quy mô khu trung tâm hiện hữu 930 ha",
+  "text_en": "These are the totals of the 2012 zoning plan for the existing city centre. It covers most of the former District 1 and parts of the former Districts 3, 4 and Bình Thạnh. The number of residents was a forecast for 2020. No total for workers was found.",
+  "text_vi": "Đây là chỉ tiêu của quy hoạch phân khu năm 2012 cho khu trung tâm hiện hữu, gồm phần lớn Quận 1 cũ và một phần Quận 3, Quận 4 và Bình Thạnh cũ. Dân số là dự báo đến năm 2020. Chưa tìm thấy tổng số người làm việc.",
+  "zone_note_en": "The sub-area comes from the 2012 plan for the 930 ha city centre. Its outline was traced along the streets named in the decision and is approximate. Height and density limits are set block by block and are not shown here.",
+  "zone_note_vi": "Phân khu theo quy hoạch 930 ha khu trung tâm năm 2012. Ranh giới được vẽ theo các tuyến đường nêu trong quyết định và chỉ gần đúng. Chiều cao và mật độ được quy định theo từng ô phố, chưa thể hiện ở đây.",
+  "num_note_en": "Estimates from this map, for the former District 1 and without the Saigon River. Projects with no published size add nothing.",
+  "num_note_vi": "Số ước tính từ bản đồ này, tính trong Quận 1 cũ và không gồm sông Sài Gòn. Dự án chưa công bố quy mô không được cộng vào."
+ },
+ "zones": [
+  {
+   "id": "d1-1",
+   "no": "1",
+   "name_en": "Commercial and financial core",
+   "name_vi": "Lõi trung tâm thương mại, tài chính",
+   "area_ha": 92.3,
+   "residents": 31800,
+   "text_en": "Offices, shops, hotels, city administration and public services, between Tôn Đức Thắng, Lê Thánh Tôn, Lê Lai, Phạm Ngũ Lão and Hàm Nghi.",
+   "text_vi": "Văn phòng, thương mại, khách sạn, hành chính và dịch vụ công cộng, giữa các đường Tôn Đức Thắng, Lê Thánh Tôn, Lê Lai, Phạm Ngũ Lão và Hàm Nghi.",
+   "label": [
+    106.7016,
+    10.7742
+   ],
+   "outlines": [
+    [
+     [
+      106.68893,
+      10.76801
+     ],
+     [
+      106.69501,
+      10.77052
+     ],
+     [
+      106.69503,
+      10.7706
+     ],
+     [
+      106.69478,
+      10.7712
+     ],
+     [
+      106.69481,
+      10.77132
+     ],
+     [
+      106.69895,
+      10.77402
+     ],
+     [
+      106.70349,
+      10.77913
+     ],
+     [
+      106.70399,
+      10.77979
+     ],
+     [
+      106.70604,
+      10.78216
+     ],
+     [
+      106.7062,
+      10.78215
+     ],
+     [
+      106.7078,
+      10.78068
+     ],
+     [
+      106.70783,
+      10.78042
+     ],
+     [
+      106.70663,
+      10.77587
+     ],
+     [
+      106.70673,
+      10.77569
+     ],
+     [
+      106.70667,
+      10.77487
+     ],
+     [
+      106.70654,
+      10.77469
+     ],
+     [
+      106.7063,
+      10.77161
+     ],
+     [
+      106.70622,
+      10.77146
+     ],
+     [
+      106.70621,
+      10.77101
+     ],
+     [
+      106.70615,
+      10.77091
+     ],
+     [
+      106.69928,
+      10.77121
+     ],
+     [
+      106.69906,
+      10.77114
+     ],
+     [
+      106.6985,
+      10.77137
+     ],
+     [
+      106.69732,
+      10.77024
+     ],
+     [
+      106.69064,
+      10.76759
+     ],
+     [
+      106.68874,
+      10.76689
+     ],
+     [
+      106.68861,
+      10.76691
+     ],
+     [
+      106.68855,
+      10.76707
+     ],
+     [
+      106.68893,
+      10.76801
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "d1-2",
+   "no": "2",
+   "name_en": "Culture and history",
+   "name_vi": "Trung tâm văn hóa, lịch sử",
+   "area_ha": 212.2,
+   "residents": 42700,
+   "text_en": "Culture, history, education, tourism and homes at low to medium density, along the green axis of Lê Duẩn street.",
+   "text_vi": "Văn hóa, lịch sử, giáo dục, du lịch và nhà ở, mật độ thấp đến trung bình, dọc trục cây xanh đường Lê Duẩn.",
+   "label": [
+    106.6952,
+    10.7765
+   ],
+   "outlines": [
+    [
+     [
+      106.6847,
+      10.7683
+     ],
+     [
+      106.68462,
+      10.7684
+     ],
+     [
+      106.68465,
+      10.76852
+     ],
+     [
+      106.68964,
+      10.77382
+     ],
+     [
+      106.68974,
+      10.77384
+     ],
+     [
+      106.68975,
+      10.77394
+     ],
+     [
+      106.69057,
+      10.77483
+     ],
+     [
+      106.69967,
+      10.78458
+     ],
+     [
+      106.7015,
+      10.78649
+     ],
+     [
+      106.70165,
+      10.78656
+     ],
+     [
+      106.70171,
+      10.78669
+     ],
+     [
+      106.70447,
+      10.7896
+     ],
+     [
+      106.70453,
+      10.78975
+     ],
+     [
+      106.70611,
+      10.79144
+     ],
+     [
+      106.70643,
+      10.79126
+     ],
+     [
+      106.70671,
+      10.79084
+     ],
+     [
+      106.70731,
+      10.78903
+     ],
+     [
+      106.70713,
+      10.78894
+     ],
+     [
+      106.70689,
+      10.78897
+     ],
+     [
+      106.70688,
+      10.78914
+     ],
+     [
+      106.70673,
+      10.78926
+     ],
+     [
+      106.70677,
+      10.78964
+     ],
+     [
+      106.70671,
+      10.78984
+     ],
+     [
+      106.70643,
+      10.79028
+     ],
+     [
+      106.70626,
+      10.7904
+     ],
+     [
+      106.70608,
+      10.7904
+     ],
+     [
+      106.70605,
+      10.79035
+     ],
+     [
+      106.70613,
+      10.79026
+     ],
+     [
+      106.70618,
+      10.79
+     ],
+     [
+      106.70658,
+      10.78981
+     ],
+     [
+      106.70668,
+      10.78968
+     ],
+     [
+      106.70662,
+      10.78912
+     ],
+     [
+      106.70689,
+      10.78888
+     ],
+     [
+      106.70736,
+      10.78893
+     ],
+     [
+      106.70781,
+      10.78826
+     ],
+     [
+      106.70831,
+      10.78771
+     ],
+     [
+      106.70877,
+      10.78738
+     ],
+     [
+      106.70919,
+      10.78725
+     ],
+     [
+      106.70844,
+      10.78526
+     ],
+     [
+      106.70795,
+      10.78452
+     ],
+     [
+      106.70744,
+      10.78394
+     ],
+     [
+      106.70722,
+      10.78382
+     ],
+     [
+      106.70619,
+      10.78263
+     ],
+     [
+      106.70604,
+      10.78264
+     ],
+     [
+      106.70512,
+      10.78349
+     ],
+     [
+      106.70494,
+      10.78358
+     ],
+     [
+      106.70486,
+      10.78355
+     ],
+     [
+      106.70493,
+      10.78336
+     ],
+     [
+      106.70606,
+      10.78233
+     ],
+     [
+      106.70608,
+      10.78217
+     ],
+     [
+      106.70399,
+      10.77979
+     ],
+     [
+      106.70348,
+      10.77913
+     ],
+     [
+      106.69901,
+      10.77408
+     ],
+     [
+      106.69482,
+      10.77133
+     ],
+     [
+      106.69478,
+      10.7712
+     ],
+     [
+      106.69503,
+      10.7706
+     ],
+     [
+      106.695,
+      10.77051
+     ],
+     [
+      106.68897,
+      10.76806
+     ],
+     [
+      106.68849,
+      10.76684
+     ],
+     [
+      106.68836,
+      10.76668
+     ],
+     [
+      106.68825,
+      10.76668
+     ],
+     [
+      106.68702,
+      10.76721
+     ],
+     [
+      106.6847,
+      10.7683
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "d1-3",
+   "no": "3",
+   "name_en": "West bank of the Saigon River",
+   "name_vi": "Bờ Tây sông Sài Gòn",
+   "area_ha": 274.8,
+   "residents": null,
+   "text_en": "New mixed-use development with a riverside park. Buildings step down towards the river. The sub-area runs from Sài Gòn bridge to Tân Thuận bridge, and only its District 1 part is drawn.",
+   "text_vi": "Khu phức hợp mới với công viên ven sông, công trình thấp dần về phía sông. Phân khu kéo dài từ cầu Sài Gòn đến cầu Tân Thuận, bản đồ chỉ vẽ phần thuộc Quận 1 cũ.",
+   "label": [
+    106.7094,
+    10.7843
+   ],
+   "outlines": [
+    [
+     [
+      106.7064,
+      10.78257
+     ],
+     [
+      106.70849,
+      10.78501
+     ],
+     [
+      106.70881,
+      10.78565
+     ],
+     [
+      106.70871,
+      10.78589
+     ],
+     [
+      106.70927,
+      10.78725
+     ],
+     [
+      106.70991,
+      10.78719
+     ],
+     [
+      106.71207,
+      10.78743
+     ],
+     [
+      106.71269,
+      10.78722
+     ],
+     [
+      106.7132,
+      10.78691
+     ],
+     [
+      106.71343,
+      10.78671
+     ],
+     [
+      106.71345,
+      10.78666
+     ],
+     [
+      106.71335,
+      10.78659
+     ],
+     [
+      106.71338,
+      10.78645
+     ],
+     [
+      106.71334,
+      10.78637
+     ],
+     [
+      106.71278,
+      10.78577
+     ],
+     [
+      106.71069,
+      10.78399
+     ],
+     [
+      106.71053,
+      10.78391
+     ],
+     [
+      106.71033,
+      10.78394
+     ],
+     [
+      106.70972,
+      10.78329
+     ],
+     [
+      106.70972,
+      10.78296
+     ],
+     [
+      106.70966,
+      10.78281
+     ],
+     [
+      106.70954,
+      10.78272
+     ],
+     [
+      106.70927,
+      10.78271
+     ],
+     [
+      106.70887,
+      10.78229
+     ],
+     [
+      106.70853,
+      10.78078
+     ],
+     [
+      106.70837,
+      10.78033
+     ],
+     [
+      106.7081,
+      10.78032
+     ],
+     [
+      106.70806,
+      10.78019
+     ],
+     [
+      106.70799,
+      10.78023
+     ],
+     [
+      106.70796,
+      10.78034
+     ],
+     [
+      106.70806,
+      10.78076
+     ],
+     [
+      106.70801,
+      10.78096
+     ],
+     [
+      106.70642,
+      10.78234
+     ],
+     [
+      106.70637,
+      10.78246
+     ],
+     [
+      106.7064,
+      10.78257
+     ]
+    ],
+    [
+     [
+      106.70629,
+      10.77079
+     ],
+     [
+      106.70676,
+      10.77613
+     ],
+     [
+      106.70728,
+      10.77817
+     ],
+     [
+      106.7074,
+      10.7783
+     ],
+     [
+      106.7075,
+      10.77833
+     ],
+     [
+      106.70698,
+      10.7764
+     ],
+     [
+      106.70696,
+      10.77598
+     ],
+     [
+      106.70727,
+      10.77598
+     ],
+     [
+      106.70726,
+      10.77572
+     ],
+     [
+      106.70719,
+      10.77478
+     ],
+     [
+      106.70694,
+      10.77479
+     ],
+     [
+      106.70696,
+      10.77432
+     ],
+     [
+      106.70702,
+      10.77415
+     ],
+     [
+      106.70651,
+      10.77086
+     ],
+     [
+      106.70658,
+      10.76983
+     ],
+     [
+      106.70646,
+      10.76963
+     ],
+     [
+      106.70621,
+      10.76952
+     ],
+     [
+      106.70619,
+      10.77059
+     ],
+     [
+      106.70621,
+      10.77072
+     ],
+     [
+      106.70629,
+      10.77079
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "d1-4",
+   "no": "4",
+   "name_en": "Low-rise homes and villas",
+   "name_vi": "Khu thấp tầng, biệt thự",
+   "area_ha": 232.3,
+   "residents": 74400,
+   "text_en": "Homes, schools, culture and small shops, with French-era villas. Height and density are kept low to moderate. Only its District 1 part is drawn.",
+   "text_vi": "Nhà ở, giáo dục, văn hóa và thương mại nhỏ, có nhiều biệt thự thời Pháp. Chiều cao và mật độ ở mức thấp đến vừa phải. Bản đồ chỉ vẽ phần thuộc Quận 1 cũ.",
+   "label": [
+    106.6972,
+    10.7893
+   ],
+   "outlines": [
+    [
+     [
+      106.69197,
+      10.78789
+     ],
+     [
+      106.69566,
+      10.79162
+     ],
+     [
+      106.69593,
+      10.79183
+     ],
+     [
+      106.69596,
+      10.79242
+     ],
+     [
+      106.69605,
+      10.7926
+     ],
+     [
+      106.69543,
+      10.79325
+     ],
+     [
+      106.69675,
+      10.79345
+     ],
+     [
+      106.69964,
+      10.79325
+     ],
+     [
+      106.70045,
+      10.79302
+     ],
+     [
+      106.70258,
+      10.79269
+     ],
+     [
+      106.70267,
+      10.79263
+     ],
+     [
+      106.70455,
+      10.79219
+     ],
+     [
+      106.70552,
+      10.79181
+     ],
+     [
+      106.70568,
+      10.79172
+     ],
+     [
+      106.70606,
+      10.79147
+     ],
+     [
+      106.70613,
+      10.79142
+     ],
+     [
+      106.7016,
+      10.78667
+     ],
+     [
+      106.70156,
+      10.78653
+     ],
+     [
+      106.69886,
+      10.78376
+     ],
+     [
+      106.69811,
+      10.7829
+     ],
+     [
+      106.69599,
+      10.78468
+     ],
+     [
+      106.69197,
+      10.78789
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "d1-5",
+   "no": "5",
+   "name_en": "Next to the core",
+   "name_vi": "Khu kế cận lõi trung tâm",
+   "area_ha": 117.5,
+   "residents": 42800,
+   "text_en": "Offices and shops next to the core. Near Bến Thành station, buildings may be more than 200 m high. Only its District 1 part is drawn.",
+   "text_vi": "Thương mại và văn phòng cạnh lõi trung tâm. Gần ga Bến Thành, công trình có thể cao hơn 200 m. Bản đồ chỉ vẽ phần thuộc Quận 1 cũ.",
+   "label": [
+    106.7012,
+    10.7683
+   ],
+   "outlines": [
+    [
+     [
+      106.6885,
+      10.76658
+     ],
+     [
+      106.68842,
+      10.76672
+     ],
+     [
+      106.68851,
+      10.76684
+     ],
+     [
+      106.69064,
+      10.76759
+     ],
+     [
+      106.69463,
+      10.76918
+     ],
+     [
+      106.69473,
+      10.76916
+     ],
+     [
+      106.69479,
+      10.76925
+     ],
+     [
+      106.6971,
+      10.77014
+     ],
+     [
+      106.69735,
+      10.77026
+     ],
+     [
+      106.6985,
+      10.77137
+     ],
+     [
+      106.69891,
+      10.77118
+     ],
+     [
+      106.69913,
+      10.77114
+     ],
+     [
+      106.69922,
+      10.77096
+     ],
+     [
+      106.69936,
+      10.77091
+     ],
+     [
+      106.70608,
+      10.77059
+     ],
+     [
+      106.70621,
+      10.77048
+     ],
+     [
+      106.70621,
+      10.76952
+     ],
+     [
+      106.70528,
+      10.76918
+     ],
+     [
+      106.70444,
+      10.76867
+     ],
+     [
+      106.70351,
+      10.76824
+     ],
+     [
+      106.70338,
+      10.76809
+     ],
+     [
+      106.70342,
+      10.76801
+     ],
+     [
+      106.70319,
+      10.76788
+     ],
+     [
+      106.70315,
+      10.76795
+     ],
+     [
+      106.7029,
+      10.76788
+     ],
+     [
+      106.7023,
+      10.7673
+     ],
+     [
+      106.70143,
+      10.76595
+     ],
+     [
+      106.70092,
+      10.76539
+     ],
+     [
+      106.70011,
+      10.76483
+     ],
+     [
+      106.69874,
+      10.7641
+     ],
+     [
+      106.69805,
+      10.76356
+     ],
+     [
+      106.69799,
+      10.76371
+     ],
+     [
+      106.69807,
+      10.76392
+     ],
+     [
+      106.69773,
+      10.76429
+     ],
+     [
+      106.69729,
+      10.76508
+     ],
+     [
+      106.69705,
+      10.76532
+     ],
+     [
+      106.69552,
+      10.76792
+     ],
+     [
+      106.69554,
+      10.76805
+     ],
+     [
+      106.69579,
+      10.76835
+     ],
+     [
+      106.69575,
+      10.76845
+     ],
+     [
+      106.69563,
+      10.76844
+     ],
+     [
+      106.69547,
+      10.76827
+     ],
+     [
+      106.69529,
+      10.76823
+     ],
+     [
+      106.69522,
+      10.76797
+     ],
+     [
+      106.691,
+      10.76321
+     ],
+     [
+      106.69089,
+      10.76322
+     ],
+     [
+      106.69083,
+      10.76331
+     ],
+     [
+      106.69065,
+      10.76454
+     ],
+     [
+      106.68961,
+      10.766
+     ],
+     [
+      106.68948,
+      10.76616
+     ],
+     [
+      106.6885,
+      10.76658
+     ]
+    ]
+   ]
+  }
+ ],
+ "projects": [
+  {
+   "id": "uoa",
+   "name_en": "UOA Parc Tower",
+   "name_vi": "UOA Parc Tower",
+   "status": "building",
+   "date": "2028-06",
+   "at": [
+    106.69275,
+    10.78905
+   ],
+   "approx": 1,
+   "floors": 22,
+   "height_note": 1,
+   "volumes": [
+    {
+     "at": [
+      106.69275,
+      10.78905
+     ],
+     "size": [
+      32,
+      36,
+      45
+     ],
+     "to": 79.2
+    }
+   ],
+   "text_en": "A 22-storey office building with three basements at 72 Võ Thị Sáu. Work started on 16 March 2026. The owner gives the second quarter of 2028 for completion, while the contractor says the end of 2027.",
+   "text_vi": "Tòa nhà văn phòng 22 tầng và ba tầng hầm tại 72 Võ Thị Sáu. Khởi công ngày 16/3/2026. Chủ đầu tư dự kiến hoàn thành quý II/2028, nhà thầu nêu cuối năm 2027.",
+   "sources": [
+    {
+     "label": "UOA Vietnam",
+     "url": "https://uoa.com.vn/projects/commercial/uoaparctower/"
+    },
+    {
+     "label": "Cofico, contractor",
+     "url": "https://www.cofico.com.vn/en/cofico-khoi-cong-du-an-toa-nha-van-phong-uoa-parc-tower/"
+    }
+   ]
+  },
+  {
+   "id": "onecentral",
+   "name_en": "One Central Saigon",
+   "name_vi": "One Central Saigon",
+   "status": "building",
+   "date": "2029",
+   "at": [
+    106.6984,
+    10.77018
+   ],
+   "label": 1,
+   "floors": 55,
+   "height": 240,
+   "approx": 1,
+   "volumes": [
+    {
+     "outline": [
+      [
+       106.698991,
+       10.770747
+      ],
+      [
+       106.697652,
+       10.770211
+      ],
+      [
+       106.697626,
+       10.770098
+      ],
+      [
+       106.698047,
+       10.769544
+      ],
+      [
+       106.698156,
+       10.769515
+      ],
+      [
+       106.69917,
+       10.770421
+      ],
+      [
+       106.699202,
+       10.770512
+      ],
+      [
+       106.699101,
+       10.770686
+      ],
+      [
+       106.698991,
+       10.770747
+      ]
+     ],
+     "to": 30
+    },
+    {
+     "at": [
+      106.69805,
+      10.76998
+     ],
+     "size": [
+      38,
+      38,
+      42
+     ],
+     "from": 30,
+     "to": 240
+    },
+    {
+     "at": [
+      106.69878,
+      10.77042
+     ],
+     "size": [
+      38,
+      38,
+      42
+     ],
+     "from": 30,
+     "to": 173
+    }
+   ],
+   "text_en": "Two towers of 55 and about 48 storeys on a shared base, facing Bến Thành market. Both are above ground and nearing full height in late 2026. The developer's site gives 2028 to 2029 for completion. The tower shapes here are simplified.",
+   "text_vi": "Hai tháp 55 tầng và khoảng 48 tầng trên cùng khối đế, đối diện chợ Bến Thành. Cả hai đang xây phần thân và gần đủ chiều cao vào cuối năm 2026. Trang của chủ đầu tư nêu mốc hoàn thành 2028 đến 2029. Hình khối tháp ở đây đã được đơn giản hóa.",
+   "sources": [
+    {
+     "label": "One Central Saigon, progress",
+     "url": "https://one-central.vn/tien-do/"
+    },
+    {
+     "label": "Tuổi Trẻ, 13 May 2026",
+     "url": "https://tuoitre.vn/tp-hcm-sap-co-toa-thap-doi-thuong-mai-dich-vu-one-central-saigon-sieu-sang-doi-dien-cho-ben-thanh-20260513133840726.htm"
+    }
+   ],
+   "anchor": "top"
+  },
+  {
+   "id": "malang",
+   "name_en": "Mả Lạng renewal",
+   "name_vi": "Chỉnh trang khu Mả Lạng",
+   "status": "building",
+   "date": "2029",
+   "at": [
+    106.6891,
+    10.7649
+   ],
+   "approx": 1,
+   "floors": 38,
+   "height_note": 1,
+   "volumes": [
+    {
+     "at": [
+      106.6891,
+      10.7649
+     ],
+     "size": [
+      50,
+      28,
+      20
+     ],
+     "to": 136.8
+    }
+   ],
+   "text_en": "Renewal of about 3.8 ha in the block between Nguyễn Trãi, Cống Quỳnh, Trần Đình Xu and Nguyễn Cư Trinh. It has a 38-storey tower with about 1,400 social homes, 93 low-rise houses and a school. Work started on 29 August 2026, with 2029 as the target. Only the tower is drawn, at a guessed place in the block, and the homes to be cleared still show.",
+   "text_vi": "Chỉnh trang khoảng 3,8 ha trong tứ giác Nguyễn Trãi, Cống Quỳnh, Trần Đình Xu và Nguyễn Cư Trinh, gồm một tháp 38 tầng với khoảng 1.400 căn nhà ở xã hội, 93 nhà thấp tầng và một trường học. Khởi công ngày 29/8/2026, dự kiến hoàn thành năm 2029. Bản đồ chỉ vẽ tòa tháp ở vị trí phỏng đoán trong khu, và vẫn hiện các nhà sẽ giải tỏa.",
+   "sources": [
+    {
+     "label": "Báo Đầu tư, 29 Aug 2026",
+     "url": "https://baodautu.vn/tphcm-khoi-cong-du-an-chinh-trang-khu-ma-lang-va-cho-ga---gao-d687995.html"
+    },
+    {
+     "label": "VnExpress, 28 Aug 2026",
+     "url": "https://vnexpress.net/tai-sinh-3-cong-trinh-trong-diem-o-tp-hcm-sau-gan-ba-thap-ky-cho-doi-5114116.html"
+    }
+   ]
+  },
+  {
+   "id": "choga",
+   "name_en": "Gà – Gạo market renewal",
+   "name_vi": "Chỉnh trang chợ Gà – Gạo",
+   "status": "building",
+   "date": "2029",
+   "at": [
+    106.69745,
+    10.76475
+   ],
+   "approx": 1,
+   "floors": 35,
+   "height_note": 1,
+   "volumes": [
+    {
+     "at": [
+      106.69745,
+      10.76475
+     ],
+     "size": [
+      46,
+      28,
+      -60
+     ],
+     "to": 126
+    }
+   ],
+   "text_en": "A 35-storey tower with about 760 social homes on 4,350 m² by Yersin, Võ Văn Kiệt and Nguyễn Thái Học. Work started on 29 August 2026, with 2029 as the target.",
+   "text_vi": "Tháp 35 tầng với khoảng 760 căn nhà ở xã hội trên khu đất 4.350 m² cạnh các đường Yersin, Võ Văn Kiệt và Nguyễn Thái Học. Khởi công ngày 29/8/2026, dự kiến hoàn thành năm 2029.",
+   "sources": [
+    {
+     "label": "Báo Đầu tư, 29 Aug 2026",
+     "url": "https://baodautu.vn/tphcm-khoi-cong-du-an-chinh-trang-khu-ma-lang-va-cho-ga---gao-d687995.html"
+    },
+    {
+     "label": "VnExpress, 28 Aug 2026",
+     "url": "https://vnexpress.net/tai-sinh-3-cong-trinh-trong-diem-o-tp-hcm-sau-gan-ba-thap-ky-cho-doi-5114116.html"
+    }
+   ]
+  },
+  {
+   "id": "bachdangpark",
+   "name_en": "Bạch Đằng Wharf park and Tôn Đức Thắng underpass",
+   "name_vi": "Công viên Bến Bạch Đằng và hầm Tôn Đức Thắng",
+   "brief_en": "Bạch Đằng Wharf park",
+   "brief_vi": "Công viên Bến Bạch Đằng",
+   "status": "approved",
+   "date": "2029-06",
+   "at": [
+    106.70685,
+    10.7742
+   ],
+   "label": 1,
+   "label_en": "Bạch Đằng park",
+   "label_vi": "Công viên Bạch Đằng",
+   "approx": 1,
+   "parks": [
+    "Công viên Bến Bạch Đằng"
+   ],
+   "text_en": "A wider riverside park with an underground car park and shopping centre, and part of Tôn Đức Thắng street moved underground. The City Council approved the investment on 19 June 2026, with work planned until the second quarter of 2029. The map shows today's park outline because no detailed drawing was found.",
+   "text_vi": "Mở rộng công viên ven sông, thêm bãi đậu xe và trung tâm thương mại ngầm, đưa một phần đường Tôn Đức Thắng xuống ngầm. HĐND Thành phố thông qua chủ trương ngày 19/6/2026, dự kiến thi công đến quý II/2029. Bản đồ dùng ranh công viên hiện nay vì chưa tìm thấy bản vẽ chi tiết.",
+   "sources": [
+    {
+     "label": "Znews, 24 Jun 2026",
+     "url": "https://znews.vn/dien-mao-ben-bach-dang-truoc-khi-co-trung-tam-thuong-mai-ngam-post1662477.html"
+    },
+    {
+     "label": "Thể thao & Văn hóa, 19 Jun 2026",
+     "url": "https://thethaovanhoa.vn/thong-qua-du-an-cong-vien-ben-nha-rong-ben-bach-dang-gan-30000-ty-dong-20260619215132711.htm"
+    }
+   ]
+  },
+  {
+   "id": "metro2w",
+   "name_en": "Metro Line 2, Bến Thành to Tham Lương",
+   "name_vi": "Metro số 2, Bến Thành – Tham Lương",
+   "brief_en": "Metro Line 2, to Tham Lương",
+   "brief_vi": "Metro số 2, đi Tham Lương",
+   "status": "building",
+   "date": "2030",
+   "at": [
+    106.6904,
+    10.7731
+   ],
+   "line_key": "m2w",
+   "text_en": "About 11 km from Bến Thành along Cách Mạng Tháng Tám and Trường Chinh. Work started on 15 January 2026. The approved target is 2030, and the city said in August 2026 that it wants to finish in 2029.",
+   "text_vi": "Khoảng 11 km từ Bến Thành dọc đường Cách Mạng Tháng Tám và Trường Chinh. Khởi công ngày 15/1/2026. Mốc hoàn thành là năm 2030; tháng 8/2026 Thành phố đặt mục tiêu xong trong năm 2029.",
+   "sources": [
+    {
+     "label": "Tiền Phong, 27 Dec 2026",
+     "url": "https://tienphong.vn/tien-do-du-an-metro-so-2-tphcm-hien-ra-sao-post1906777.tpo"
+    },
+    {
+     "label": "Tuổi Trẻ, 6 Aug 2026",
+     "url": "https://tuoitre.vn/hoan-thanh-metro-ben-thanh-tham-luong-vao-nam-2029-som-hon-ke-hoach-1-nam-100260806203434232.htm"
+    },
+    {
+     "label": "Dân trí, station locations",
+     "url": "https://dantri.com.vn/thoi-su/lo-dien-11-vi-tri-nha-ga-tuyen-metro-so-2-tu-ben-thanh-den-tham-luong-20260124230140908.htm"
+    }
+   ]
+  },
+  {
+   "id": "tdtbridges",
+   "name_en": "Two footbridges over Tôn Đức Thắng",
+   "name_vi": "Hai cầu đi bộ qua đường Tôn Đức Thắng",
+   "brief_en": "Tôn Đức Thắng footbridges",
+   "brief_vi": "Cầu đi bộ Tôn Đức Thắng",
+   "status": "approved",
+   "date": null,
+   "at": [
+    106.7063,
+    10.7717
+   ],
+   "approx": 1,
+   "kind": "bridge",
+   "lines": [
+    [
+     [
+      106.70595,
+      10.77172
+     ],
+     [
+      106.70668,
+      10.77165
+     ]
+    ],
+    [
+     [
+      106.70695,
+      10.77793
+     ],
+     [
+      106.70745,
+      10.77778
+     ]
+    ]
+   ],
+   "text_en": "Walkways from Nguyễn Huệ and Thái Văn Lung streets to the riverside park. The city approved them in March 2026. In November 2026 pipes and cables were still being moved, and no finish date was given.",
+   "text_vi": "Lối đi bộ từ đường Nguyễn Huệ và Thái Văn Lung ra công viên bờ sông. Thành phố duyệt tháng 3/2026. Đến tháng 11/2026 vẫn đang di dời hạ tầng kỹ thuật, chưa có ngày hoàn thành.",
+   "sources": [
+    {
+     "label": "VOH, 4 Nov 2026",
+     "url": "https://voh.com.vn/giao-thong/tphcm-xay-them-hai-cau-di-bo-qua-duong-ton-duc-thang-677764.html"
+    }
+   ]
+  },
+  {
+   "id": "saigoncentre3",
+   "name_en": "Saigon Centre, last phase",
+   "name_vi": "Saigon Centre, giai đoạn cuối",
+   "status": "planned",
+   "date": null,
+   "at": [
+    106.7012,
+    10.77345
+   ],
+   "approx": 1,
+   "text_en": "The final part of Saigon Centre at 92-94 Nam Kỳ Khởi Nghĩa. In October 2026 the city told the investor to prepare a detailed site plan, so it has not started. No height was found.",
+   "text_vi": "Phần cuối của Saigon Centre tại 92-94 Nam Kỳ Khởi Nghĩa. Tháng 10/2026, Thành phố yêu cầu chủ đầu tư lập quy hoạch tổng mặt bằng 1/500, nên dự án chưa khởi công. Chưa tìm thấy chiều cao.",
+   "sources": [
+    {
+     "label": "Vietstock, 24 Oct 2026",
+     "url": "https://vietstock.vn/2026/10/tien-do-moi-nhat-du-an-saigon-centre-cua-keppel-4222-1506515.htm"
+    }
+   ]
+  },
+  {
+   "id": "tax",
+   "name_en": "Former Tax Trade Centre site",
+   "name_vi": "Khu đất Thương xá Tax",
+   "brief_en": "Tax Trade Centre site",
+   "status": "stalled",
+   "date": null,
+   "at": [
+    106.70225,
+    10.77482
+   ],
+   "approx": 1,
+   "text_en": "The old department store at 135 Nguyễn Huệ was pulled down in 2016 for a 40-storey tower that was never built. In October 2025 the city was reviewing whether the owner can keep the land. It was used as a temporary garden in early 2026.",
+   "text_vi": "Thương xá cũ tại 135 Nguyễn Huệ bị tháo dỡ năm 2016 để xây tháp 40 tầng nhưng chưa thực hiện. Tháng 10/2025, Thành phố rà soát việc chủ đầu tư có được giữ đất hay không. Đầu năm 2026, khu đất làm vườn hoa tạm.",
+   "sources": [
+    {
+     "label": "DNSE, 31 Oct 2025",
+     "url": "https://www.dnse.com.vn/senses/tin-tuc/loat-du-an-at-vang-trung-tam-tphcm-dan-khoi-ong-sau-nhieu-nam-quay-ton-35151366"
+    },
+    {
+     "label": "CafeBiz, 15 Mar 2026",
+     "url": "https://cafebiz.vn/chi-dao-moi-nhat-ve-11-khu-dat-vang-tphcm-chuyen-lam-cong-vien-17626031509523444.chn"
+    }
+   ]
+  },
+  {
+   "id": "sjc",
+   "name_en": "SJC Tower site",
+   "name_vi": "Khu đất tháp SJC",
+   "status": "stalled",
+   "date": null,
+   "at": [
+    106.6993,
+    10.77365
+   ],
+   "approx": 1,
+   "text_en": "A 3,791 m² block between Lê Thánh Tôn, Nam Kỳ Khởi Nghĩa, Lê Lợi and Nguyễn Trung Trực. It was a temporary garden in early 2026 while the planned tower waits. No start date was found.",
+   "text_vi": "Khu đất 3.791 m² giữa các đường Lê Thánh Tôn, Nam Kỳ Khởi Nghĩa, Lê Lợi và Nguyễn Trung Trực. Đầu năm 2026 làm vườn hoa tạm trong khi chờ dự án tháp. Chưa tìm thấy ngày khởi công.",
+   "sources": [
+    {
+     "label": "CafeBiz, 15 Mar 2026",
+     "url": "https://cafebiz.vn/chi-dao-moi-nhat-ve-11-khu-dat-vang-tphcm-chuyen-lam-cong-vien-17626031509523444.chn"
+    }
+   ]
+  },
+  {
+   "id": "hbt246",
+   "name_en": "2-4-6 Hai Bà Trưng site",
+   "name_vi": "Khu đất 2-4-6 Hai Bà Trưng",
+   "status": "stalled",
+   "date": null,
+   "at": [
+    106.7056,
+    10.77645
+   ],
+   "approx": 1,
+   "text_en": "Prime land at Mê Linh square, empty for nearly ten years. In July 2026 the city proposed handing it over as part payment for building the Cần Giờ bridge. No building plan was found.",
+   "text_vi": "Khu đất vàng cạnh công trường Mê Linh, bỏ trống gần mười năm. Tháng 7/2026, Thành phố đề xuất dùng khu đất để thanh toán một phần cho dự án cầu Cần Giờ. Chưa tìm thấy phương án xây dựng.",
+   "sources": [
+    {
+     "label": "Tiền Phong, 24 Jul 2026",
+     "url": "https://tienphong.vn/can-canh-2-khu-dat-vang-tphcm-du-kien-thanh-toan-doi-ung-cau-can-gio-post1862168.tpo"
+    }
+   ]
+  },
+  {
+   "id": "leduan812",
+   "name_en": "8-12 Lê Duẩn site",
+   "name_vi": "Khu đất 8-12 Lê Duẩn",
+   "status": "stalled",
+   "date": null,
+   "at": [
+    106.70075,
+    10.7821
+   ],
+   "approx": 1,
+   "text_en": "More than 4,800 m² of city-owned land, used as a car park. In July 2026 the city proposed handing it over as part payment for building the Cần Giờ bridge. No building plan was found.",
+   "text_vi": "Hơn 4.800 m² đất công, đang làm bãi giữ xe. Tháng 7/2026, Thành phố đề xuất dùng khu đất để thanh toán một phần cho dự án cầu Cần Giờ. Chưa tìm thấy phương án xây dựng.",
+   "sources": [
+    {
+     "label": "Tiền Phong, 24 Jul 2026",
+     "url": "https://tienphong.vn/can-canh-2-khu-dat-vang-tphcm-du-kien-thanh-toan-doi-ung-cau-can-gio-post1862168.tpo"
+    }
+   ]
+  }
+ ],
+ "stations": {
+  "m2w": [
+   {
+    "name": "Bến Thành",
+    "at": [
+     106.69766,
+     10.77088
+    ],
+    "note_en": "Underground. Change here for Line 1",
+    "note_vi": "Đi ngầm. Trung chuyển với tuyến số 1",
+    "open": 1
+   },
+   {
+    "name": "Tao Đàn",
+    "at": [
+     106.69039,
+     10.77314
+    ],
+    "note_en": "Underground, Cách Mạng Tháng Tám street beside Tao Đàn park",
+    "note_vi": "Đi ngầm, đường Cách Mạng Tháng Tám, cạnh công viên Tao Đàn"
+   },
+   {
+    "name": "Dân Chủ",
+    "at": null,
+    "note_en": "Underground",
+    "note_vi": "Đi ngầm"
+   },
+   {
+    "name": "Hòa Hưng",
+    "at": null,
+    "note_en": "Underground",
+    "note_vi": "Đi ngầm"
+   },
+   {
+    "name": "Lê Thị Riêng",
+    "at": null,
+    "note_en": "Underground",
+    "note_vi": "Đi ngầm"
+   },
+   {
+    "name": "Phạm Văn Hai",
+    "at": null,
+    "note_en": "Underground",
+    "note_vi": "Đi ngầm"
+   },
+   {
+    "name": "Bảy Hiền",
+    "at": null,
+    "note_en": "Underground",
+    "note_vi": "Đi ngầm"
+   },
+   {
+    "name": "Nguyễn Hồng Đào",
+    "at": null,
+    "note_en": "Underground",
+    "note_vi": "Đi ngầm"
+   },
+   {
+    "name": "Bà Quẹo",
+    "at": null,
+    "note_en": "Underground",
+    "note_vi": "Đi ngầm"
+   },
+   {
+    "name": "Phạm Văn Bạch",
+    "at": null,
+    "note_en": "Underground",
+    "note_vi": "Đi ngầm"
+   },
+   {
+    "name": "Tân Bình",
+    "at": null,
+    "note_en": "Elevated",
+    "note_vi": "Trên cao"
+   },
+   {
+    "name": "Tham Lương",
+    "at": null,
+    "note_en": "Depot",
+    "note_vi": "Depot"
+   }
+  ]
+ }
+}
